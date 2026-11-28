@@ -14,6 +14,7 @@ Los valores se han tomado de las pantallas del prototipo (`docs/mockups`), dise�
 |---|---|---|
 | `--primary` | `#4338CA` | Botones principales, enlaces y elementos activos |
 | `--primary-dark` | `#3730A3` | Botón principal al pasar el ratón |
+| `--gradient-start` | `#4F46E5` | Inicio del degradado del banner «Crea tu primer proyecto» (termina en `--primary-dark`) |
 | `--primary-light` | `#EEF2FF` | Fondo del elemento activo del menú lateral y de los avatares |
 | `--primary-soft` | `#E9E8FC` | Avisos destacados (por ejemplo, «Café Natura ha completado su briefing») y tarjeta del plan |
 | `--accent` | `#6366F1` | Detalles sobre fondo morado |
@@ -23,12 +24,12 @@ Los valores se han tomado de las pantallas del prototipo (`docs/mockups`), dise�
 
 | Variable | Color | Uso |
 |---|---|---|
-| `--bg` | `#F8F9FC` | Fondo general de la aplicación |
+| `--bg` | `#F9FAFB` | Fondo general de la aplicación |
 | `--surface` | `#FFFFFF` | Tarjetas, menú lateral, cabecera y formularios |
 | `--heading` | `#312999` | Título principal de cada pantalla |
-| `--text` | `#1F2937` | Texto normal |
+| `--text` | `#313131` | Texto normal |
 | `--muted` | `#6B7280` | Texto secundario, descripciones y fechas |
-| `--border` | `#E5E7EB` | Bordes de tarjetas y campos, separadores |
+| `--border` | `#D1D5DB` | Bordes de tarjetas y campos, separadores |
 
 ### Estados
 
@@ -44,10 +45,10 @@ Los valores se han tomado de las pantallas del prototipo (`docs/mockups`), dise�
 
 | Variable | Color | Tarjeta |
 |---|---|---|
-| `--card-blue` | `#EFF6FF` | Proyectos activos |
+| `--card-blue` | `#DBEAFE` | Proyectos activos |
 | `--card-purple` | `#F5F3FF` | Briefings pendientes |
-| `--card-green` | `#ECFDF5` | Resultados listos |
-| `--card-orange` | `#FFF7ED` | Clientes |
+| `--card-green` | `#D1FAE5` | Resultados listos |
+| `--card-orange` | `#FFEDD5` | Clientes |
 
 ## 2. Tipografía
 
