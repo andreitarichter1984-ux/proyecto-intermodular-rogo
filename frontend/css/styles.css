@@ -5,18 +5,19 @@
     /* ----- Colores principales ----- */
     --primary: #4338CA;          /* Botones, enlaces y elementos activos */
     --primary-dark: #3730A3;     /* Hover de los botones principales */
+    --gradient-start: #4F46E5;   /* Inicio del degradado del banner "Crea tu primer proyecto" */
     --primary-light: #EEF2FF;    /* Fondo del menú activo y de los avatares */
     --primary-soft: #E9E8FC;     /* Avisos destacados y tarjeta del plan */
     --accent: #6366F1;           /* Detalles sobre fondo morado */
     --on-primary: #FFFFFF;       /* Texto sobre fondo morado */
 
     /* ----- Fondos y texto ----- */
-    --bg: #F8F9FC;               /* Fondo general de la aplicación */
+    --bg: #F9FAFB;               /* Fondo general de la aplicación */
     --surface: #FFFFFF;          /* Tarjetas, menú lateral y formularios */
     --heading: #312999;          /* Título principal de cada pantalla */
-    --text: #1F2937;             /* Texto normal */
+    --text: #313131;             /* Texto normal */
     --muted: #6B7280;            /* Texto secundario y descripciones */
-    --border: #E5E7EB;           /* Bordes y separadores */
+    --border: #D1D5DB;           /* Bordes y separadores */
     --panel-gray: #F0F0F3;       /* Fondo gris de las pantallas de acceso */
 
     /* ----- Estados ----- */
@@ -32,10 +33,10 @@
     --purple-light: #F3E8FF;
 
     /* ----- Fondos de las tarjetas de resumen del panel ----- */
-    --card-blue: #EFF6FF;
+    --card-blue: #DBEAFE;
     --card-purple: #F5F3FF;
-    --card-green: #ECFDF5;
-    --card-orange: #FFF7ED;
+    --card-green: #D1FAE5;
+    --card-orange: #FFEDD5;
 
     /* ----- Tipografía ----- */
     --font: 'Inter', system-ui, sans-serif;
@@ -1153,7 +1154,7 @@ h3 {
     padding: var(--space-5);
     border-radius: var(--radius-lg);
     color: var(--on-primary);
-    background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.14) 0, transparent 30%), linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.14) 0, transparent 30%), linear-gradient(135deg, var(--gradient-start), var(--primary-dark));
 }
 
 .hero-card h2 {
