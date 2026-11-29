@@ -18,7 +18,7 @@ if (empty($_SESSION['usuario_id'])) {
 }
 
 $pdo= getConnection();
-$usuarioID=(int) $_SESSION['usuario_id'];
+$usuarioId=(int) $_SESSION['usuario_id'];
 
 $accion = $_GET['action'] ?? 'list';
 
@@ -33,7 +33,7 @@ if($accion=='list'){
          WHERE p.id_usuario = ? OR p.id_disenador = ?
          ORDER BY p.fecha_creacion DESC'
     );
-    $stmt->execute([$usuarioID, $usuarioID]);
+    $stmt->execute([$usuarioId, $usuarioId]);
     echo json_encode(['ok' => true, 'proyectos' => $stmt->fetchAll()], JSON_UNESCAPED_UNICODE);
     exit;
 }

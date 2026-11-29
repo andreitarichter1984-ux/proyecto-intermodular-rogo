@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGO · Proyectos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-logo">R</span>
+            <span class="brand-name">Soluciones ROGO</span>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="dashboard.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
+            <a href="proyectos.html" class="nav-link active" aria-current="page"><span class="icon" style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
+        </nav>
+
+        <div class="plan-card">
+            <strong>Plan <span id="user-plan">—</span></strong>
+            <span class="plan-link">Gestionar plan</span>
+        </div>
+
+        <div class="user-box">
+            <span class="avatar" id="user-initials">…</span>
+            <div class="user-box-text">
+                <strong id="user-name-side">…</strong>
+                <span class="muted">Diseñador</span>
+            </div>
+            <button id="logout" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">Salir</button>
+        </div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <span class="muted" id="user-name-top"></span>
+            <span class="avatar" id="user-initials-top">…</span>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="dashboard.html">Inicio</a><span aria-hidden="true">›</span><strong>Proyectos</strong>
+            </nav>
+
+            <!-- Pantalla 04: lista de proyectos -->
+            <div class="dash-head">
+                <div>
+                    <h1>Proyectos</h1>
+                    <p class="muted dash-sub">Todos tus proyectos y en qué fase está cada uno.</p>
+                </div>
+                <a class="btn-primary" href="crear-proyecto.html">+ Nuevo proyecto</a>
+            </div>
+
+            <div class="filters" id="filtros" role="group" aria-label="Filtrar por estado"></div>
+
+            <div class="search">
+                <input type="search" id="buscar" placeholder="Buscar proyectos..." aria-label="Buscar proyectos">
+            </div>
+
+            <ul class="proj-list" id="lista"></ul>
+            <p class="proj-empty" id="vacio" hidden></p>
+            <p class="muted proj-count" id="contador"></p>
+
+            <p class="muted" id="dash-error" hidden></p>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="js/comun.js"></script>
+    <script src="js/proyectos.js"></script>
+</body>
+</html>

@@ -1472,8 +1472,572 @@ h3 {
     color: var(--primary);
 }
 
+/* ---------- Proyectos y Crear proyecto (pantallas 04 y 05 del Figma) ---------- */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-caption);
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.breadcrumb strong {
+    color: var(--text);
+}
+
+.dash-head .btn-primary {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* 04 · Filtros por estado y buscador */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.chip {
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--bg);
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.chip:hover {
+    color: var(--primary);
+}
+
+.chip.active {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.search {
+    margin: var(--space-4) 0 var(--space-5);
+}
+
+.search input {
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font: inherit;
+    font-size: var(--fs-small);
+}
+
+.search input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -1px;
+}
+
+/* 04 · Lista de proyectos */
+.proj-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.proj-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.proj-row .avatar {
+    width: 48px;
+    height: 48px;
+    font-size: var(--fs-small);
+}
+
+.proj-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1;
+    min-width: 0;
+}
+
+.proj-info strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+.proj-info .muted {
+    font-size: var(--fs-caption);
+}
+
+.menu-btn {
+    width: 44px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.menu-btn:hover, .menu-btn[aria-expanded="true"] {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.row-menu {
+    position: absolute;
+    top: calc(100% - var(--space-2));
+    right: var(--space-4);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    min-width: 230px;
+    padding: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.row-menu[hidden] {
+    display: none;
+}
+
+.row-menu button, .row-menu a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 10px var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-small);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.row-menu button:hover:not(:disabled), .row-menu a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.row-menu button:disabled {
+    color: var(--muted);
+    cursor: default;
+}
+
+.row-menu .danger {
+    margin-top: var(--space-1);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    color: var(--error);
+}
+
+.proj-empty {
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: var(--muted);
+}
+
+.proj-empty a, .proj-empty a:visited {
+    color: var(--primary);
+    font-weight: var(--fw-semibold);
+}
+
+.proj-count {
+    margin: var(--space-5) 0 0;
+    font-size: var(--fs-small);
+}
+
+.toast {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    z-index: 20;
+    padding: var(--space-3) var(--space-5);
+    background: var(--success-light);
+    border: 1px solid var(--success);
+    border-radius: var(--radius);
+    color: var(--success);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    box-shadow: var(--shadow-md);
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+/* 05 · Formulario de proyecto */
+.stepper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-5);
+    padding: var(--space-3) var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-small);
+}
+
+.stepper[hidden] {
+    display: none;
+}
+
+.stepper ol {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stepper li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-weight: var(--fw-semibold);
+}
+
+.stepper li + li::before {
+    content: "";
+    width: 40px;
+    height: 1px;
+    margin-right: var(--space-2);
+    background: var(--border);
+}
+
+.stepper li.current {
+    color: var(--primary);
+}
+
+.step-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    font-size: var(--fs-caption);
+}
+
+.stepper li.current .step-dot {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: var(--space-5);
+    align-items: start;
+}
+
+.form-card {
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.form-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+}
+
+.form-title h2 {
+    margin: 0;
+    font-size: var(--fs-h2);
+}
+
+.form-title .muted {
+    font-size: var(--fs-caption);
+}
+
+.form-divider {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-5);
+}
+
+.req {
+    color: var(--error);
+}
+
+.form-card .field input[type="tel"], .form-card .field select, .form-card .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: var(--fs-small);
+    min-height: var(--control-height);
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-card .field textarea {
+    resize: vertical;
+}
+
+.form-card .field input:focus, .form-card .field select:focus, .form-card .field textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -1px;
+}
+
+.form-card .field select.invalid {
+    border-color: var(--error);
+    background: var(--error-light);
+}
+
+.input-tag {
+    position: relative;
+}
+
+.input-tag input {
+    padding-right: 120px;
+}
+
+.tag-new {
+    position: absolute;
+    top: 50%;
+    right: var(--space-3);
+    transform: translateY(-50%);
+    padding: var(--space-1) 10px;
+    border-radius: var(--radius-full);
+    background: var(--success-light);
+    color: var(--success);
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-semibold);
+}
+
+.tag-new[hidden] {
+    display: none;
+}
+
+.form-error {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--error-light);
+    border: 1px solid var(--error-border);
+    border-radius: var(--radius);
+    color: var(--error);
+    font-size: var(--fs-small);
+}
+
+.form-error[hidden] {
+    display: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    font-size: var(--fs-small);
+}
+
+.form-actions .btn-primary:disabled {
+    cursor: wait;
+}
+
+.form-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.form-side h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-body);
+}
+
+.side-info {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    font-size: var(--fs-small);
+}
+
+.side-info h2 {
+    color: var(--heading);
+}
+
+.side-info p {
+    margin: 0 0 var(--space-3);
+}
+
+.side-info ul, .side-steps ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-info li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+}
+
+.side-info .icon {
+    width: 14px;
+    height: 14px;
+    color: var(--success);
+}
+
+.side-steps {
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-small);
+}
+
+.side-steps li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.side-steps .step-num {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-bold);
+}
+
+/* 05B · Ventana "¿Descartar este proyecto?" */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: rgba(17, 24, 39, 0.5);
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 480px;
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.modal-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: var(--warning-light);
+    color: var(--warning);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+}
+
+.modal-box h2 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--fs-h2);
+}
+
+.modal-box p {
+    margin: 0 0 var(--space-5);
+    font-size: var(--fs-small);
+}
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+.btn-danger {
+    min-height: var(--control-height);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--error);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: var(--error-light);
+}
+
 /* ---------- Adaptación a pantallas pequeñas ---------- */
 @media (max-width: 1000px) {
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+
     .stat-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1529,6 +2093,28 @@ h3 {
 }
 
 @media (max-width: 760px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .proj-row {
+        flex-wrap: wrap;
+    }
+
+    .proj-info {
+        flex-basis: calc(100% - 72px);
+    }
+
+    .stepper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
     .dashboard-page {
         grid-template-columns: 1fr;
     }
