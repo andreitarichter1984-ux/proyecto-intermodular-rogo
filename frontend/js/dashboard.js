@@ -7,15 +7,15 @@ const API_AUTH = '../backend/auth.php';
 const API_PROYECTOS = '../backend/controllers/ProjectController.php';
 
 const ESTADOS = {
-    pendiente: { texto: 'Enviado al cliente', clase: 'enviado', icono: 'briefings' },
-    en_progreso: { texto: 'En progreso', clase: 'en_progreso', icono: 'lapiz' },
+    pendiente: { texto: 'Borrador', clase: 'pendiente', icono: 'lapiz' },
+    en_progreso: { texto: 'Enviado al cliente', clase: 'enviado', icono: 'briefings' },
     completado: { texto: 'Briefing completado', clase: 'completado', icono: 'check' },
 };
 
 const PROYECTOS_DEMO = [
     { nombre_logo: 'Identidad Visual', cliente: 'Café Natura', estado: 'completado', fecha_creacion: '2026-09-15' },
-    { nombre_logo: 'Diseño de Packaging', cliente: 'EcoLife', estado: 'pendiente', fecha_creacion: '2026-09-12' },
-    { nombre_logo: 'Branding Completo', cliente: 'Natura', estado: 'en_progreso', fecha_creacion: '2026-09-10' },
+    { nombre_logo: 'Diseño de Packaging', cliente: 'EcoLife', estado: 'en_progreso', fecha_creacion: '2026-09-12' },
+    { nombre_logo: 'Branding Completo', cliente: 'Natura', estado: 'pendiente', fecha_creacion: '2026-09-10' },
 ];
 
 function escapar(texto) {
@@ -63,7 +63,7 @@ function pintarConProyectos(proyectos) {
     document.getElementById('view-projects').hidden = false;
 
     const completados = proyectos.filter((p) => p.estado === 'completado');
-    const pendientes = proyectos.filter((p) => p.estado === 'pendiente');
+    const pendientes = proyectos.filter((p) => p.estado === 'pendiente' || p.estado === 'en_progreso');
     const clientes = new Set(proyectos.map((p) => p.cliente).filter(Boolean));
 
     document.getElementById('stat-activos').textContent = proyectos.length - completados.length;
