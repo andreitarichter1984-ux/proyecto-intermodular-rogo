@@ -1,0 +1,353 @@
+<?php
+// Briefing: enlace único para el cliente, preguntas y guardado de respuestas.
+//
+// Acciones del diseñador (necesitan sesión iniciada):
+//   GET  BriefingController.php?action=contenido&tipo_briefing=completo
+//   POST BriefingController.php?action=regenerar   {id_proyecto}
+//   POST BriefingController.php?action=generar     {id_proyecto, tipo_briefing}
+//   GET  BriefingController.php?action=enlace&id_proyecto=N
+//
+// Acciones del cliente (públicas, se identifica con el token del enlace):
+//   GET  BriefingController.php?action=cuestionario&token=XXXX
+//   POST BriefingController.php?action=responder   {token, respuestas:[{id_pregunta, opciones:[ids], texto}]}
+//
+// Las respuestas se guardan en la tabla respuesta, una fila por pregunta.
+// El campo valor es un JSON: {"opciones":[ids de opciones_pregunta],"texto":"texto libre"}
+
+session_start();
+header('Content-Type: application/json; charset=utf-8');
+
+require_once __DIR__ . '/../config/db.php';
+
+const TIPOS_BRIEFING = ['sencillo', 'intermedio', 'completo'];
+
+function responder(int $codigo, array $datos): void
+{
+    http_response_code($codigo);
+    echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function fallo(int $codigo, string $mensaje): void
+{
+    responder($codigo, ['ok' => false, 'error' => $mensaje]);
+}
+
+$accion = $_GET['action'] ?? '';
+$datos = json_decode(file_get_contents('php://input'), true) ?? [];
+
+try {
+    $pdo = getConnection();
+} catch (Throwable $e) {
+    fallo(500, 'No se pudo conectar con la base de datos.');
+}
+
+// Acciones públicas del cliente
+if ($accion === 'cuestionario' || $accion === 'responder') {
+    $token = trim($_GET['token'] ?? ($datos['token'] ?? ''));
+    if (!preg_match('/^[a-f0-9]{32}$/', $token)) {
+        fallo(404, 'Este enlace no es válido.');
+    }
+
+    $stmt = $pdo->prepare(
+        'SELECT b.id, b.id_proyecto, b.tipo_briefing, b.estado, p.nombre_logo, c.nombre AS cliente
+         FROM briefing b
+         JOIN proyecto p ON p.id = b.id_proyecto
+         LEFT JOIN cliente c ON c.id = p.id_cliente
+         WHERE b.enlaceUnico = ?'
+    );
+    $stmt->execute([$token]);
+    $briefing = $stmt->fetch();
+    if (!$briefing) {
+        fallo(404, 'Este enlace no es válido o ha caducado.');
+    }
+
+    // Preguntas que corresponden al tipo de briefing de este proyecto
+    $stmt = $pdo->prepare(
+        'SELECT q.id, q.pregunta, q.descripcion, q.orden, q.tipo_respuesta, q.seccion
+         FROM preguntas q
+         JOIN preguntas_briefing pb ON pb.pregunta_id = q.id
+         WHERE pb.tipo_briefing = ? AND q.activa = 1
+         ORDER BY q.orden'
+    );
+    $stmt->execute([$briefing['tipo_briefing']]);
+    $preguntas = $stmt->fetchAll();
+
+    if ($accion === 'cuestionario') {
+        if ($briefing['estado'] === 'completado') {
+            responder(200, [
+                'ok' => true,
+                'completado' => true,
+                'proyecto' => $briefing['nombre_logo'],
+                'cliente' => $briefing['cliente'],
+            ]);
+        }
+
+        $stmt = $pdo->query(
+            'SELECT id, pregunta_id, texto, descripcion, icono, imagen, es_personalizada
+             FROM opciones_pregunta ORDER BY pregunta_id, orden'
+        );
+        $opciones = [];
+        foreach ($stmt->fetchAll() as $o) {
+            $opciones[(int) $o['pregunta_id']][] = [
+                'id' => (int) $o['id'],
+                'texto' => $o['texto'],
+                'descripcion' => $o['descripcion'],
+                'icono' => $o['icono'],
+                'imagen' => $o['imagen'],
+                'personalizada' => (bool) $o['es_personalizada'],
+            ];
+        }
+        foreach ($preguntas as &$q) {
+            $q['id'] = (int) $q['id'];
+            $q['opciones'] = $opciones[$q['id']] ?? [];
+        }
+        unset($q);
+
+        responder(200, [
+            'ok' => true,
+            'completado' => false,
+            'proyecto' => $briefing['nombre_logo'],
+            'cliente' => $briefing['cliente'],
+            'tipo_briefing' => $briefing['tipo_briefing'],
+            'preguntas' => $preguntas,
+        ]);
+    }
+
+    // Guardar respuestas
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        fallo(405, 'Método no permitido.');
+    }
+    if ($briefing['estado'] === 'completado') {
+        fallo(409, 'Este briefing ya se ha enviado.');
+    }
+
+    $enviadas = $datos['respuestas'] ?? [];
+    if (!is_array($enviadas) || count($enviadas) === 0) {
+        fallo(400, 'No hay respuestas que guardar.');
+    }
+
+    // Opciones válidas de cada pregunta
+    $validas = [];
+    foreach ($pdo->query('SELECT id, pregunta_id FROM opciones_pregunta')->fetchAll() as $o) {
+        $validas[(int) $o['pregunta_id']][(int) $o['id']] = true;
+    }
+    $porId = [];
+    foreach ($preguntas as $q) {
+        $porId[(int) $q['id']] = $q;
+    }
+
+    $filas = [];
+    foreach ($enviadas as $r) {
+        $idPregunta = (int) ($r['id_pregunta'] ?? 0);
+        if (!isset($porId[$idPregunta])) {
+            fallo(400, 'Hay una respuesta a una pregunta que no pertenece a este briefing.');
+        }
+        $tipo = $porId[$idPregunta]['tipo_respuesta'];
+
+        $ids = [];
+        foreach ((array) ($r['opciones'] ?? []) as $idOpcion) {
+            $idOpcion = (int) $idOpcion;
+            if (!isset($validas[$idPregunta][$idOpcion])) {
+                fallo(400, 'Hay una opción que no corresponde a su pregunta.');
+            }
+            $ids[] = $idOpcion;
+        }
+        $ids = array_values(array_unique($ids));
+        if ($tipo !== 'multiple' && count($ids) > 1) {
+            fallo(400, 'Una de las preguntas solo admite una opción.');
+        }
+        $texto = mb_substr(trim((string) ($r['texto'] ?? '')), 0, 1000);
+
+        if (count($ids) === 0 && $texto === '') {
+            continue; // pregunta sin contestar
+        }
+        $filas[$idPregunta] = json_encode(['opciones' => $ids, 'texto' => $texto], JSON_UNESCAPED_UNICODE);
+    }
+    if (count($filas) === 0) {
+        fallo(400, 'Contesta al menos una pregunta antes de enviar.');
+    }
+
+    try {
+        $pdo->beginTransaction();
+        $pdo->prepare('DELETE FROM respuesta WHERE id_briefing = ?')->execute([$briefing['id']]);
+        $ins = $pdo->prepare('INSERT INTO respuesta (id_briefing, id_pregunta, valor) VALUES (?, ?, ?)');
+        foreach ($filas as $idPregunta => $valor) {
+            $ins->execute([$briefing['id'], $idPregunta, $valor]);
+        }
+        $pdo->prepare("UPDATE briefing SET estado = 'completado', fechaRespuesta = NOW() WHERE id = ?")
+            ->execute([$briefing['id']]);
+        $pdo->prepare("UPDATE proyecto SET estado = 'completado' WHERE id = ?")
+            ->execute([$briefing['id_proyecto']]);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        fallo(500, 'No se pudieron guardar las respuestas.');
+    }
+
+    responder(201, ['ok' => true, 'mensaje' => 'Respuestas guardadas.', 'guardadas' => count($filas)]);
+}
+
+// Acciones del diseñador
+if (empty($_SESSION['usuario_id'])) {
+    fallo(401, 'No has iniciado sesión.');
+}
+$usuarioId = (int) $_SESSION['usuario_id'];
+
+// Devuelve el proyecto solo si pertenece al usuario (lo creó o lo tiene asignado)
+function proyectoDelUsuario(PDO $pdo, int $idProyecto, int $usuarioId): array
+{
+    $stmt = $pdo->prepare(
+        'SELECT id, nombre_logo, estado FROM proyecto
+         WHERE id = ? AND (id_usuario = ? OR id_disenador = ?)'
+    );
+    $stmt->execute([$idProyecto, $usuarioId, $usuarioId]);
+    $proyecto = $stmt->fetch();
+    if (!$proyecto) {
+        fallo(404, 'Proyecto no encontrado.');
+    }
+    return $proyecto;
+}
+
+if ($accion === 'enlace') {
+    $idProyecto = (int) ($_GET['id_proyecto'] ?? 0);
+    proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+
+    $stmt = $pdo->prepare(
+        'SELECT id, enlaceUnico, tipo_briefing, estado, fechaEnvio, fechaRespuesta
+         FROM briefing WHERE id_proyecto = ? ORDER BY id DESC LIMIT 1'
+    );
+    $stmt->execute([$idProyecto]);
+    $briefing = $stmt->fetch();
+
+    responder(200, ['ok' => true, 'briefing' => $briefing ?: null]);
+}
+
+// Contenido del briefing por secciones, para que el diseñador lo revise antes de generar el enlace
+if ($accion === 'contenido') {
+    $tipo = $_GET['tipo_briefing'] ?? 'completo';
+    if (!in_array($tipo, TIPOS_BRIEFING, true)) {
+        fallo(400, 'El tipo de briefing no es válido.');
+    }
+    $stmt = $pdo->prepare(
+        'SELECT q.id, q.pregunta, q.seccion
+         FROM preguntas q
+         JOIN preguntas_briefing pb ON pb.pregunta_id = q.id
+         WHERE pb.tipo_briefing = ? AND q.activa = 1
+         ORDER BY q.orden'
+    );
+    $stmt->execute([$tipo]);
+
+    $secciones = [];
+    foreach ($stmt->fetchAll() as $q) {
+        $nombre = $q['seccion'] ?: 'General';
+        $secciones[$nombre][] = ['id' => (int) $q['id'], 'pregunta' => $q['pregunta']];
+    }
+    $lista = [];
+    foreach ($secciones as $nombre => $preguntas) {
+        $lista[] = ['seccion' => $nombre, 'preguntas' => $preguntas];
+    }
+    responder(200, [
+        'ok' => true,
+        'tipo_briefing' => $tipo,
+        'total_preguntas' => array_sum(array_map(fn($s) => count($s['preguntas']), $lista)),
+        'secciones' => $lista,
+    ]);
+}
+
+// Nuevo enlace: el anterior deja de funcionar. Solo si el cliente aún no ha respondido.
+if ($accion === 'regenerar') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        fallo(405, 'Método no permitido.');
+    }
+    $idProyecto = (int) ($datos['id_proyecto'] ?? 0);
+    proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+
+    $stmt = $pdo->prepare('SELECT id, tipo_briefing, estado FROM briefing WHERE id_proyecto = ? ORDER BY id DESC LIMIT 1');
+    $stmt->execute([$idProyecto]);
+    $briefing = $stmt->fetch();
+    if (!$briefing) {
+        fallo(404, 'Este proyecto todavía no tiene briefing.');
+    }
+    if ($briefing['estado'] === 'completado') {
+        fallo(409, 'El cliente ya ha respondido: el enlace no se puede regenerar.');
+    }
+
+    $token = bin2hex(random_bytes(16));
+    $pdo->prepare("UPDATE briefing SET enlaceUnico = ?, estado = 'enviado', fechaEnvio = NOW() WHERE id = ?")
+        ->execute([$token, $briefing['id']]);
+
+    responder(200, [
+        'ok' => true,
+        'briefing' => [
+            'id' => (int) $briefing['id'],
+            'enlaceUnico' => $token,
+            'tipo_briefing' => $briefing['tipo_briefing'],
+            'estado' => 'enviado',
+        ],
+    ]);
+}
+
+if ($accion === 'generar') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        fallo(405, 'Método no permitido.');
+    }
+    $idProyecto = (int) ($datos['id_proyecto'] ?? 0);
+    $tipo = $datos['tipo_briefing'] ?? 'sencillo';
+    if (!in_array($tipo, TIPOS_BRIEFING, true)) {
+        fallo(400, 'El tipo de briefing no es válido.');
+    }
+    $proyecto = proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+
+    // Si ya hay un briefing, se reutiliza el mismo enlace
+    $stmt = $pdo->prepare(
+        'SELECT id, enlaceUnico, tipo_briefing, estado FROM briefing
+         WHERE id_proyecto = ? ORDER BY id DESC LIMIT 1'
+    );
+    $stmt->execute([$idProyecto]);
+    $existente = $stmt->fetch();
+
+    if ($existente) {
+        if ($existente['estado'] === 'completado') {
+            responder(200, ['ok' => true, 'nuevo' => false, 'briefing' => $existente]);
+        }
+        if ($existente['tipo_briefing'] !== $tipo) {
+            $pdo->prepare('UPDATE briefing SET tipo_briefing = ? WHERE id = ?')->execute([$tipo, $existente['id']]);
+            $existente['tipo_briefing'] = $tipo;
+        }
+        responder(200, ['ok' => true, 'nuevo' => false, 'briefing' => $existente]);
+    }
+
+    $token = bin2hex(random_bytes(16));
+    try {
+        $pdo->beginTransaction();
+        $pdo->prepare(
+            "INSERT INTO briefing (id_proyecto, titulo, tipo_briefing, enlaceUnico, estado, fechaEnvio)
+             VALUES (?, ?, ?, ?, 'enviado', NOW())"
+        )->execute([$idProyecto, 'Briefing ' . $proyecto['nombre_logo'], $tipo, $token]);
+        $idBriefing = (int) $pdo->lastInsertId();
+        $pdo->prepare("UPDATE proyecto SET estado = 'en_progreso' WHERE id = ? AND estado = 'pendiente'")
+            ->execute([$idProyecto]);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        fallo(500, 'No se pudo generar el enlace.');
+    }
+
+    responder(201, [
+        'ok' => true,
+        'nuevo' => true,
+        'briefing' => [
+            'id' => $idBriefing,
+            'enlaceUnico' => $token,
+            'tipo_briefing' => $tipo,
+            'estado' => 'enviado',
+        ],
+    ]);
+}
+
+fallo(400, 'Acción no válida.');

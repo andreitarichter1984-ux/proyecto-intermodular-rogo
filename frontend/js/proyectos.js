@@ -53,7 +53,7 @@ function pintarLista() {
             <div class="row-menu" hidden>
                 <button type="button" disabled title="Próximamente"><span class="icon" style="--icon:url('../img/icons/proyectos.svg')"></span>Abrir proyecto</button>
                 <a href="crear-proyecto.html?id=${Number(p.id)}"><span class="icon" style="--icon:url('../img/icons/lapiz.svg')"></span>Editar proyecto</a>
-                <button type="button" disabled title="Próximamente"><span class="icon" style="--icon:url('../img/icons/enlace.svg')"></span>Copiar enlace del briefing</button>
+                <a href="briefing.html?id=${Number(p.id)}"><span class="icon" style="--icon:url('../img/icons/enlace.svg')"></span>Copiar enlace del briefing</a>
                 <button type="button" class="danger" disabled title="Próximamente">Eliminar proyecto</button>
             </div>
         </li>`;
