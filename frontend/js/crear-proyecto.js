@@ -93,7 +93,10 @@ form.addEventListener('submit', async (e) => {
             boton.disabled = false;
             return;
         }
-        window.location.href = `proyectos.html?msg=${editando ? 'editado' : 'creado'}`;
+        // Al crear se sigue con el paso 2 (briefing y enlace); al editar se vuelve a la lista.
+        window.location.href = editando
+            ? 'proyectos.html?msg=editado'
+            : `briefing.html?id=${encodeURIComponent(datos.id_proyecto)}&msg=creado`;
     } catch (err) {
         mostrarErrorGeneral('No se pudo conectar con el servidor.');
         boton.disabled = false;

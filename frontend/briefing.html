@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGO · Briefing del proyecto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-logo">R</span>
+            <span class="brand-name">Soluciones ROGO</span>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="dashboard.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
+            <a href="proyectos.html" class="nav-link active" aria-current="page"><span class="icon" style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
+        </nav>
+
+        <div class="plan-card">
+            <strong>Plan <span id="user-plan">—</span></strong>
+            <span class="plan-link">Gestionar plan</span>
+        </div>
+
+        <div class="user-box">
+            <span class="avatar" id="user-initials">…</span>
+            <div class="user-box-text">
+                <strong id="user-name-side">…</strong>
+                <span class="muted">Diseñador</span>
+            </div>
+            <button id="logout" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">Salir</button>
+        </div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <span class="muted" id="user-name-top"></span>
+            <span class="avatar" id="user-initials-top">…</span>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="proyectos.html">Proyectos</a><span aria-hidden="true">›</span><span id="migas-proyecto">…</span><span aria-hidden="true">›</span><strong>Briefing</strong>
+            </nav>
+
+            <!-- Pantallas 06, 06A y 06B: revisar el briefing y generar el enlace -->
+            <h1>Briefing del proyecto</h1>
+            <p class="muted dash-sub">Revisa el briefing que recibirá tu cliente y genera un enlace para compartirlo.</p>
+
+            <p class="form-error" id="error-general" role="alert" hidden></p>
+
+            <div class="stepper">
+                <ol>
+                    <li class="done"><span class="step-dot"></span>Proyecto</li>
+                    <li id="paso-briefing" class="current"><span class="step-dot">2</span>Briefing</li>
+                    <li id="paso-enlace"><span class="step-dot">3</span>Enlace</li>
+                </ol>
+                <span class="muted" id="paso-texto">Paso 2 de 3</span>
+            </div>
+
+            <div class="form-layout">
+                <div class="briefing-main">
+                    <!-- Tarjeta del proyecto -->
+                    <section class="project-card">
+                        <span class="avatar avatar-soft" id="proy-iniciales">…</span>
+                        <div class="proj-info">
+                            <strong id="proy-titulo">Cargando…</strong>
+                            <span class="muted" id="proy-detalle"></span>
+                        </div>
+                        <span class="badge badge-completado" id="proy-badge" hidden>Enlace listo</span>
+                        <a class="btn-outline" id="editar" href="crear-proyecto.html">Editar proyecto</a>
+                    </section>
+
+                    <!-- Contenido del briefing por secciones -->
+                    <section class="content-card" id="contenido">
+                        <div class="content-head">
+                            <div>
+                                <h2 id="contenido-titulo">Contenido del briefing</h2>
+                                <p class="muted" id="contenido-sub">Puedes consultar las preguntas antes de generar el enlace.</p>
+                            </div>
+                            <button type="button" class="link-btn" id="ver-contenido" aria-expanded="false" hidden>Ver ▾</button>
+                            <div class="content-tools" id="contenido-tools">
+                                <button type="button" class="link-btn" id="expandir">Expandir todas</button>
+                                <span aria-hidden="true">|</span>
+                                <button type="button" class="link-btn" id="contraer">Contraer todas</button>
+                            </div>
+                        </div>
+                        <ul class="section-list" id="secciones"></ul>
+                    </section>
+
+                    <!-- Enlace del briefing -->
+                    <section class="link-card" id="enlace-card">
+                        <h2>Enlace del briefing</h2>
+                        <p class="muted" id="enlace-sub">Genera un enlace para que tu cliente complete este briefing.</p>
+
+                        <p class="link-status" id="enlace-estado" hidden>
+                            <span class="badge badge-completado" id="enlace-badge">Enlace generado</span>
+                            <span class="muted" id="enlace-badge-texto">· Listo para compartir</span>
+                        </p>
+
+                        <div class="link-row">
+                            <div class="link-box" id="enlace-caja">
+                                <span class="icon" style="--icon:url('../img/icons/enlace.svg')"></span>
+                                <span id="enlace-url" class="muted">Aún no se ha generado ningún enlace</span>
+                            </div>
+                            <button type="button" class="btn-primary" id="generar">Generar enlace</button>
+                        </div>
+
+                        <div class="link-actions" id="enlace-acciones" hidden>
+                            <button type="button" class="btn-primary" id="copiar">Copiar enlace</button>
+                            <button type="button" class="btn-outline" id="compartir">Compartir</button>
+                            <button type="button" class="btn-outline btn-outline-danger" id="regenerar">Regenerar</button>
+                        </div>
+                        <p class="muted link-note" id="enlace-nota" hidden></p>
+                    </section>
+
+                    <div class="page-actions" id="pie-enlace" hidden>
+                        <a class="btn-outline" href="proyectos.html">Ir a proyectos →</a>
+                        <span class="muted">Podrás volver a este enlace desde Proyectos</span>
+                    </div>
+                </div>
+
+                <aside class="form-side">
+                    <!-- Antes de generar el enlace -->
+                    <section class="side-info" id="lateral-antes">
+                        <h2>Tu briefing</h2>
+                        <p>ROGO generará un briefing estándar según tu proyecto.</p>
+                        <ul>
+                            <li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span><span id="lateral-preguntas">— preguntas en total</span></li>
+                            <li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span>Opciones visuales y claras</li>
+                            <li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span>Fácil y rápido para tu cliente</li>
+                            <li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span>Listo para compartir</li>
+                        </ul>
+                    </section>
+
+                    <section class="example-card" id="lateral-ejemplo" aria-label="Ejemplo de pregunta">
+                        <div class="example-head">
+                            <span class="example-icon"><span class="icon" style="--icon:url('../img/icons/bombilla.svg')"></span></span>
+                            <div>
+                                <h2>Ejemplo de pregunta</h2>
+                                <p class="muted">Así se verán las preguntas para tu cliente:</p>
+                            </div>
+                        </div>
+                        <div class="example-box">
+                            <strong>¿Qué estilo visual te representa más?</strong>
+                            <div class="example-options">
+                                <div class="example-option">
+                                    <span class="example-thumb"><span class="icon" style="--icon:url('../img/icons/gota.svg')"></span></span>
+                                    <strong>Minimalista</strong>
+                                    <span class="muted">Limpio y ordenado</span>
+                                    <span class="example-radio"></span>
+                                </div>
+                                <div class="example-option selected">
+                                    <span class="example-thumb"><span class="icon" style="--icon:url('../img/icons/corona.svg')"></span></span>
+                                    <strong>Elegante</strong>
+                                    <span class="muted">Sofisticado y atemporal</span>
+                                    <span class="example-radio"></span>
+                                </div>
+                                <div class="example-option">
+                                    <span class="example-thumb"><span class="icon" style="--icon:url('../img/icons/bombilla.svg')"></span></span>
+                                    <strong>Creativo</strong>
+                                    <span class="muted">Original y expresivo</span>
+                                    <span class="example-radio"></span>
+                                </div>
+                            </div>
+                            <div class="example-other">
+                                <span><strong>Otra respuesta</strong><span class="muted">Quiero describir mi propia idea</span></span>
+                                <span class="example-radio"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Después de generarlo -->
+                    <section class="side-info" id="lateral-despues" hidden>
+                        <h2>Estado del proyecto</h2>
+                        <ol class="timeline" id="linea">
+                            <li class="done"><strong>Proyecto creado</strong><span id="t-creado"></span></li>
+                            <li class="done"><strong>Enlace generado</strong><span id="t-enlace"></span></li>
+                            <li id="t-cliente"><strong>Esperando al cliente</strong><span id="t-cliente-texto">En curso</span></li>
+                            <li><strong>Resultados del análisis</strong><span>Pendiente</span></li>
+                        </ol>
+                    </section>
+                    <section class="side-steps" id="lateral-pasos" hidden>
+                        <h2>Qué hacer ahora</h2>
+                        <ol>
+                            <li><span class="step-num">1</span>Envía el enlace a tu cliente</li>
+                            <li><span class="step-num">2</span>Cuando responda, verás su estado aquí</li>
+                            <li><span class="step-num">3</span>Revisa las recomendaciones</li>
+                        </ol>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <!-- Confirmar regenerar el enlace -->
+    <div class="modal" id="modal-regenerar" role="dialog" aria-modal="true" aria-labelledby="modal-regenerar-titulo" hidden>
+        <div class="modal-box">
+            <span class="modal-icon" aria-hidden="true">!</span>
+            <h2 id="modal-regenerar-titulo">¿Regenerar el enlace?</h2>
+            <p class="muted">El enlace anterior dejará de funcionar.<br>Tendrás que enviar el nuevo a tu cliente.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-primary" id="regenerar-no">Cancelar</button>
+                <button type="button" class="btn-danger" id="regenerar-si">Regenerar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/comun.js"></script>
+    <script src="js/briefing.js"></script>
+</body>
+</html>
