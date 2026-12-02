@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-11-2026 a las 11:56:29
+-- Tiempo de generación: 02-12-2026 a las 18:54:38
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.5.12
 
@@ -203,17 +203,18 @@ CREATE TABLE `plan` (
   `id` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `descripcion` text DEFAULT NULL,
-  `precio_mensual` decimal(8,2) DEFAULT 0.00
+  `precio_mensual` decimal(8,2) DEFAULT 0.00,
+  `nivel_briefing` tinyint(4) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `plan`
 --
 
-INSERT INTO `plan` (`id`, `nombre`, `descripcion`, `precio_mensual`) VALUES
-(1, 'Basic', 'Plan básico con funciones esenciales', 0.00),
-(2, 'Medium', 'Plan intermedio con más opciones', 9.99),
-(3, 'Premium', 'Acceso completo a todas las funciones', 19.99);
+INSERT INTO `plan` (`id`, `nombre`, `descripcion`, `precio_mensual`, `nivel_briefing`) VALUES
+(1, 'Basic', 'Plan básico con funciones esenciales', 0.00, 1),
+(2, 'Medium', 'Plan intermedio con más opciones', 9.99, 2),
+(3, 'Premium', 'Acceso completo a todas las funciones', 19.99, 3);
 
 -- --------------------------------------------------------
 
