@@ -197,6 +197,38 @@ if (empty($_SESSION['usuario_id'])) {
 $usuarioId = (int) $_SESSION['usuario_id'];
 
 // Devuelve el proyecto solo si pertenece al usuario (lo creó o lo tiene asignado)
+function obtenerNivelPlanProyecto(PDO $pdo, int $idProyecto): int
+{
+    $stmt = $pdo->prepare(
+        'SELECT pl.nivel_briefing
+         FROM proyecto p
+         INNER JOIN usuario u ON u.id = p.id_usuario
+         INNER JOIN plan pl ON pl.id = u.id_plan
+         WHERE p.id = ? AND u.activo = 1'
+    );
+    $stmt->execute([$idProyecto]);
+    $nivel = $stmt->fetchColumn();
+
+    if ($nivel === false || $nivel === null) {
+        fallo(403, 'No se ha podido determinar el plan del propietario del proyecto.');
+    }
+
+    return (int) $nivel;
+}
+
+function comprobarTipoPermitido(string $tipo, int $nivelMaximo): void
+{
+    $niveles = [
+        'sencillo' => 1,
+        'intermedio' => 2,
+        'completo' => 3
+    ];
+
+    if (!isset($niveles[$tipo]) || $niveles[$tipo] > $nivelMaximo) {
+        fallo(403, 'Tu plan no permite utilizar este tipo de briefing. Consulta las opciones de tu suscripción.');
+    }
+}
+
 function proyectoDelUsuario(PDO $pdo, int $idProyecto, int $usuarioId): array
 {
     $stmt = $pdo->prepare(
@@ -271,6 +303,10 @@ if ($accion === 'regenerar') {
     if (!$briefing) {
         fallo(404, 'Este proyecto todavía no tiene briefing.');
     }
+
+    $nivelMaximo = obtenerNivelPlanProyecto($pdo, $idProyecto);
+    comprobarTipoPermitido($briefing['tipo_briefing'], $nivelMaximo);
+
     if ($briefing['estado'] === 'completado') {
         fallo(409, 'El cliente ya ha respondido: el enlace no se puede regenerar.');
     }
@@ -300,6 +336,11 @@ if ($accion === 'generar') {
         fallo(400, 'El tipo de briefing no es válido.');
     }
     $proyecto = proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+
+    // El plan que se comprueba es el del propietario del proyecto,
+    // no el plan personal del diseñador que genera el enlace.
+    $nivelMaximo = obtenerNivelPlanProyecto($pdo, $idProyecto);
+    comprobarTipoPermitido($tipo, $nivelMaximo);
 
     // Si ya hay un briefing, se reutiliza el mismo enlace
     $stmt = $pdo->prepare(
