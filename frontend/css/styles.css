@@ -2531,6 +2531,118 @@ h3 {
 }
 
 /* ---------- Adaptación a pantallas pequeñas ---------- */
+/* ---------- Pantalla de planes ---------- */
+.plan-link {
+    text-decoration: none;
+}
+
+.plan-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    align-items: stretch;
+}
+
+.plan-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.plan-box p {
+    margin: 0;
+}
+
+.plan-destacado {
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.plan-actual {
+    background: var(--primary-light);
+}
+
+.plan-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.plan-box-head h2 {
+    margin: 0;
+    font-size: var(--fs-h2);
+    color: var(--heading);
+}
+
+.plan-precio strong {
+    font-size: var(--fs-stat);
+    font-weight: var(--fw-bold);
+}
+
+.plan-precio span {
+    margin-left: var(--space-1);
+    color: var(--muted);
+    font-size: var(--fs-small);
+}
+
+.plan-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+}
+
+.plan-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.plan-lista .icon {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: var(--success);
+}
+
+.plan-prueba {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+}
+
+.plan-box .btn-primary, .plan-box .btn-outline {
+    margin-top: auto;
+    justify-content: center;
+}
+
+.plan-nota {
+    margin-top: var(--space-5);
+    font-size: var(--fs-caption);
+}
+
+@media (max-width: 1000px) {
+    .plan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 1000px) {
     .form-layout {
         grid-template-columns: 1fr;
