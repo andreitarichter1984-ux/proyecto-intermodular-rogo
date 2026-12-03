@@ -164,7 +164,7 @@ function mostrarPregunta() {
             <div class="progreso" aria-hidden="true">
                 <div class="progreso-barra" style="width: ${porcentaje}%"></div>
             </div>
-            <p class="muted progreso-texto">Pregunta ${indice + 1} de ${total}</p>
+            
 
             <h1>${escapar(pregunta.pregunta)}</h1>
             ${pregunta.descripcion ? `<p class="muted">${escapar(pregunta.descripcion)}</p>` : ''}
@@ -181,6 +181,8 @@ function mostrarPregunta() {
                 </button>
             </div>
         </section>`;
+
+    document.getElementById('cabecera-progreso').textContent = `Pregunta ${indice + 1} de ${total}`;
 
     // Eventos según el tipo de pregunta
     if (!esTexto) {
@@ -310,6 +312,7 @@ async function enviarRespuestas() {
 
 // Pantalla de confirmación
 function mostrarConfirmacion() {
+    document.getElementById('cabecera-progreso').textContent = '';
     app.innerHTML = `
         <section class="cliente-card confirmacion">
             <span class="confirmacion-icono" aria-hidden="true">✓</span>

@@ -2784,6 +2784,11 @@ h3 {
     display: block;
 }
 
+#cabecera-progreso {
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-small);
+}
+
 .cliente-card {
     background: var(--surface);
     border: 1px solid var(--border);
