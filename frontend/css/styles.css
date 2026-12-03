@@ -2893,3 +2893,12 @@ h3 {
     outline: none;
     border-color: var(--primary);
 }
+
+.pregunta-acciones {
+    display: flex;
+    gap: var(--space-3);
+}
+
+#siguiente {
+    margin-left: auto;
+}
