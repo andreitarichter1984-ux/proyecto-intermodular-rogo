@@ -2770,10 +2770,10 @@ h3 {
 }
 
 .cliente-card {
-   background: var(--surface); 
-   border: 1px solid var(--border);
-   border-radius: var(--radius-lg);
-   padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
 }
 
 .cliente-card.pregunta {
@@ -2782,11 +2782,19 @@ h3 {
     padding: 0;
 }
 
+.pregunta h1 {
+    color: var(--text);
+}
+
+.pregunta h1 + .muted {
+    font-size: var(--fs-h3);
+}
+
 .opciones {
-   display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   gap: var(--space-4);
-   margin: var(--space-5) 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin: var(--space-5) 0;
 }
 
 .opcion-card {
@@ -2797,7 +2805,8 @@ h3 {
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: var(--space-2);
     position: relative;
 }
@@ -2826,6 +2835,15 @@ h3 {
     height: 20px;
 }
 
+.opcion-texto {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.opcion-desc {
+    font-size: var(--fs-badge);
+}
+
 .opcion-card:has(input:checked) {
     border-color: var(--primary);
     background: var(--primary-light);
@@ -2838,6 +2856,7 @@ h3 {
     grid-template-columns: auto 1fr;
     gap: 0 var(--space-3);
     align-items: center;
+    text-align: left;
 }
 
 .opcion-card:has(input[data-personalizada="true"]) .opcion-icono {
@@ -2851,6 +2870,6 @@ h3 {
     font-weight: 600;
 }
 
-.opcion-card:has(input[data-personalizada="true"]) .opcion-texto { 
+.opcion-card:has(input[data-personalizada="true"]) .opcion-texto {
     font-weight: 700;
 }
