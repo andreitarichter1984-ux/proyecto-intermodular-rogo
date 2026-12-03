@@ -2873,3 +2873,23 @@ h3 {
 .opcion-card:has(input[data-personalizada="true"]) .opcion-texto {
     font-weight: 700;
 }
+
+.opcion-card:has(input[data-personalizada="true"]) input {
+    opacity: 0;
+}
+
+.respuesta-texto {
+    width: 100%;
+    min-height: 120px;
+    font-family: inherit;
+    font-size: var(--fs-body);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    resize: vertical;
+}
+
+.respuesta-texto:focus {
+    outline: none;
+    border-color: var(--primary);
+}
