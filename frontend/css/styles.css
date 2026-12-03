@@ -2770,6 +2770,20 @@ h3 {
     padding-bottom: 120px;
 }
 
+.cliente-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-4) var(--space-7);
+}
+
+.cliente-logo {
+    height: 24px;
+    display: block;
+}
+
 .cliente-card {
     background: var(--surface);
     border: 1px solid var(--border);
