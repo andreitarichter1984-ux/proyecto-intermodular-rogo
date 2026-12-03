@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 02-12-2026 a las 18:54:38
+-- Tiempo de generación: 03-12-2026 a las 12:08:35
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.5.12
 
@@ -170,10 +170,9 @@ INSERT INTO `opciones_pregunta` (`id`, `pregunta_id`, `texto`, `imagen`, `orden`
 (95, 11, 'Marca de referencia 3 (opcional)', NULL, 3, 0, 'Campo de texto. Ejemplo: Nombre de marca o enlace', 'star'),
 (96, 11, 'No tengo marcas de referencia', NULL, 4, 1, 'Casilla. Puedes dejar los campos vacíos y continuar con el briefing.', NULL),
 (97, 19, 'Enlace a una web (opcional)', NULL, 1, 0, 'Campo de texto. Ejemplo: https://ejemplo.com', 'link'),
-(98, 19, 'Imagen o referencia visual (opcional)', 'frontend/img/icons/descargar.svg', 2, 0, 'Subida de archivo. JPG o PNG, máximo 5 MB', 'descargar'),
+(98, 19, 'Enlace a una imagen (opcional)', 'frontend/img/icons/descargar.svg', 2, 0, 'Campo de texto. Ejemplo: enlace a Pinterest, Behance o Drive', 'link'),
 (99, 20, 'No, eso es todo', NULL, 1, 0, 'Ya he indicado lo necesario', 'check'),
-(100, 20, 'Sí, tengo algo que añadir', NULL, 2, 0, 'Quiero escribir un detalle. Abre el campo «Tu comentario» (máximo 500 caracteres)', 'plus'),
-(101, 20, 'Tu comentario', 'frontend/img/icons/texto.svg', 3, 1, 'Campo de texto condicional; máximo 500 caracteres', 'texto'),
+(100, 20, 'Sí, tengo algo que añadir', NULL, 2, 1, 'Quiero escribir un detalle', 'plus'),
 (102, 1, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
 (103, 2, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
 (104, 3, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
@@ -190,8 +189,7 @@ INSERT INTO `opciones_pregunta` (`id`, `pregunta_id`, `texto`, `imagen`, `orden`
 (115, 15, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
 (116, 16, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
 (117, 17, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
-(118, 18, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil'),
-(119, 20, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil');
+(118, 18, 'Ninguna de estas opciones', NULL, 99, 1, 'Escribir mi propia respuesta', 'pencil');
 
 -- --------------------------------------------------------
 
@@ -508,7 +506,7 @@ ALTER TABLE `recomendacion`
 ALTER TABLE `respuesta`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_respuesta_briefing` (`id_briefing`),
-  ADD KEY `fk_respuesta_pregunta` (`id_pregunta`);
+  ADD KEY `fk_respuesta_preguntas` (`id_pregunta`);
 
 --
 -- Indices de la tabla `usuario`
@@ -635,7 +633,7 @@ ALTER TABLE `recomendacion`
 --
 ALTER TABLE `respuesta`
   ADD CONSTRAINT `fk_respuesta_briefing` FOREIGN KEY (`id_briefing`) REFERENCES `briefing` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_respuesta_pregunta` FOREIGN KEY (`id_pregunta`) REFERENCES `pregunta` (`id`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_respuesta_preguntas` FOREIGN KEY (`id_pregunta`) REFERENCES `preguntas` (`id`);
 
 --
 -- Filtros para la tabla `usuario`
