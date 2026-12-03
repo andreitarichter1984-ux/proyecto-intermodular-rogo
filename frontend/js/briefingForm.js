@@ -27,11 +27,11 @@ const ICONOS_TRADUCIDOS = {
     'star': 'estrella',
 };
 
-// Devuelve la ruta del SVG de una opción, o null si no tiene icono
+// Devuelve la ruta completa (absoluta) del SVG de una opción, o null si no tiene icono
 function rutaIcono(nombre) {
     if (!nombre) return null;                              // opción sin icono (NULL)
     const archivo = ICONOS_TRADUCIDOS[nombre] ?? nombre;   // si no está en la tabla, se usa tal cual
-    return `img/icons/${archivo}.svg`;
+    return new URL(`img/icons/${archivo}.svg`, window.location.href).href;
 }
 
 // Evita que un texto de la base de datos se interprete como HTML
@@ -81,7 +81,7 @@ function pintarOpcion(opcion, tipoInput, guardada) {
         <label class="opcion-card">
             <input type="${tipoInput}" name="opcion" value="${opcion.id}"
                    data-personalizada="${opcion.personalizada}" ${marcada}>
-            ${icono ? `<img class="opcion-icono" src="${icono}" alt="" onerror="this.remove()">` : ''}
+                ${icono ? `<span class="opcion-icono"><span class="icon" style="--icon: url('${icono}')"></span></span>` : ''}
             <span class="opcion-texto">${escapar(opcion.texto)}</span>
             ${opcion.descripcion ? `<span class="opcion-desc muted">${escapar(opcion.descripcion)}</span>` : ''}
         </label>`;

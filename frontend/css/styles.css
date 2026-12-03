@@ -2764,7 +2764,7 @@ h3 {
 /* ---------- Briefing del cliente (briefing-cliente.html) ---------- */
 
 #briefing-app {
-    max-width: 820px;
+    max-width: 1032px;
     margin: 0 auto;
     padding: var(--space-5) var(--space-4);
 }
@@ -2776,9 +2776,15 @@ h3 {
    padding: var(--space-5);
 }
 
+.cliente-card.pregunta {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
 .opciones {
    display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+   grid-template-columns: repeat(3, 1fr);
    gap: var(--space-4);
    margin: var(--space-5) 0;
 }
@@ -2804,14 +2810,47 @@ h3 {
 }
 
 .opcion-icono {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     background: var(--panel-gray);
-    padding: var(--space-2);
     border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    color: var(--muted);
+}
+
+.opcion-icono .icon {
+    width: 20px;
+    height: 20px;
 }
 
 .opcion-card:has(input:checked) {
     border-color: var(--primary);
     background: var(--primary-light);
+}
+
+.opcion-card:has(input[data-personalizada="true"]) {
+    grid-column: 1 / -1;
+    border-style: dashed;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--space-3);
+    align-items: center;
+}
+
+.opcion-card:has(input[data-personalizada="true"]) .opcion-icono {
+    grid-row: span 2;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.opcion-card:has(input[data-personalizada="true"]) .opcion-desc {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.opcion-card:has(input[data-personalizada="true"]) .opcion-texto { 
+    font-weight: 700;
 }
