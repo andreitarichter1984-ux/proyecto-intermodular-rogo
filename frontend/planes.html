@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGO · Planes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-logo">R</span>
+            <span class="brand-name">Soluciones ROGO</span>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="dashboard.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
+            <a href="proyectos.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
+        </nav>
+
+        <div class="plan-card">
+            <strong>Plan <span id="user-plan">—</span></strong>
+            <a class="plan-link" href="planes.html">Gestionar plan</a>
+        </div>
+
+        <div class="user-box">
+            <span class="avatar" id="user-initials">…</span>
+            <div class="user-box-text">
+                <strong id="user-name-side">…</strong>
+                <span class="muted">Diseñador</span>
+            </div>
+            <button id="logout" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">Salir</button>
+        </div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <span class="muted" id="user-name-top"></span>
+            <span class="avatar" id="user-initials-top">…</span>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="dashboard.html">Inicio</a><span aria-hidden="true">›</span><strong>Planes</strong>
+            </nav>
+
+            <h1>Planes</h1>
+            <p class="muted dash-sub">Cada plan incluye un tipo de briefing distinto. Elige el que mejor encaje con tus proyectos.</p>
+
+            <div class="plan-grid" id="planes"></div>
+
+            <p class="muted plan-nota">El cambio de plan estará disponible próximamente.</p>
+
+            <p class="muted" id="dash-error" hidden></p>
+        </main>
+    </div>
+
+    <script src="js/comun.js"></script>
+    <script src="js/planes.js"></script>
+</body>
+</html>
