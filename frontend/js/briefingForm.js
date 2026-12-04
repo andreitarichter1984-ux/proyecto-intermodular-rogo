@@ -316,12 +316,19 @@ async function enviarRespuestas() {
 function mostrarConfirmacion() {
     document.getElementById('cabecera-progreso').textContent = '';
     app.innerHTML = `
-        <section class="cliente-card confirmacion">
-            <span class="confirmacion-icono" aria-hidden="true">✓</span>
-            <h1>¡Respuestas enviadas!</h1>
-            <p>Gracias. Tu diseñador ya tiene tus respuestas sobre
-               <strong>${escapar(cuestionario.proyecto)}</strong> y se pondrá en contacto contigo.</p>
-            <p class="muted">Ya puedes cerrar esta página.</p>
+            <section class="cliente-card confirmacion">
+            <span class="confirmacion-icono"><span class="icon" style="--icon: url('${rutaIcono('check')}')"></span></span>
+            <h1>¡Gracias! Hemos recibido tus respuestas</h1>
+            <p class="muted">Tu diseñador revisará la información y la usará para crear la propuesta de <strong>${escapar(cuestionario.proyecto)}</strong>.</p>
+            <div class="pasos-siguientes">
+                <p class="pasos-titulo">¿Qué pasa ahora?</p>
+                <ol>
+                    <li><span class="paso-num">1</span>Tu diseñador revisa tus respuestas.</li>
+                    <li><span class="paso-num">2</span>Prepara las recomendaciones de diseño.</li>
+                    <li><span class="paso-num">3</span>Se pondrá en contacto contigo con la propuesta.</li>
+                </ol>
+            </div>
+            <p class="muted confirmacion-pie">Ya puedes cerrar esta ventana.</p>
         </section>`;
     window.scrollTo(0, 0);
 }
