@@ -3,7 +3,8 @@
 
 const API_BRIEFING = '../backend/controllers/BriefingController.php';
 const PAGINA_CLIENTE = 'briefing-cliente.html'; // pantalla del cliente (tarea "Briefing del cliente")
-const TIPO_BRIEFING = 'completo'; // por ahora todos los proyectos usan el briefing de 20 preguntas
+const NIVEL_A_TIPO = { 1: 'sencillo', 2: 'intermedio', 3: 'completo' }; // nivel_briefing del plan -> tipo de briefing
+let tipoPlan = 'sencillo'; // el tipo más completo que permite el plan del diseñador
 
 const params = new URLSearchParams(window.location.search);
 const idProyecto = params.get('id');
@@ -185,6 +186,17 @@ async function copiarTexto(texto) {
     }
 }
 
+// Lee el plan del diseñador (PlanController) y deja en tipoPlan el briefing más completo que incluye.
+async function cargarPlan() {
+    try {
+        const resp = await fetch('../backend/controllers/PlanController.php?action=actual', { credentials: 'same-origin' });
+        const datos = await resp.json();
+        if (datos.ok) tipoPlan = NIVEL_A_TIPO[datos.plan.nivel_briefing] || 'sencillo';
+    } catch (err) {
+        tipoPlan = 'sencillo';
+    }
+}
+
 async function generarEnlace() {
     mostrarError('');
     const boton = el('generar');
@@ -192,7 +204,7 @@ async function generarEnlace() {
     boton.classList.add('cargando');
     boton.textContent = 'Generando...';
     try {
-        const datos = await llamarBriefing('generar', { cuerpo: { id_proyecto: Number(idProyecto), tipo_briefing: TIPO_BRIEFING } });
+        const datos = await llamarBriefing('generar', { cuerpo: { id_proyecto: Number(idProyecto), tipo_briefing: briefing?.tipo_briefing ?? tipoPlan } });
         if (!datos.ok) throw new Error(datos.error || 'No se pudo generar el enlace.');
         // Volvemos a pedir el briefing para tener también las fechas.
         briefing = (await llamarBriefing('enlace', { consulta: `&id_proyecto=${encodeURIComponent(idProyecto)}` })).briefing;
@@ -276,8 +288,9 @@ async function iniciar() {
     }
 
     // El contenido que se enseña es el del tipo de briefing que tiene el proyecto (si aún no hay enlace, el estándar).
+    await cargarPlan();
     const enl = await llamarBriefing('enlace', { consulta: `&id_proyecto=${encodeURIComponent(idProyecto)}` });
-    const tipo = enl.briefing?.tipo_briefing ?? TIPO_BRIEFING;
+    const tipo = enl.briefing?.tipo_briefing ?? tipoPlan;
     const [proy, cont] = await Promise.all([
         llamarApi('detail', { id: idProyecto }),
         llamarBriefing('contenido', { consulta: `&tipo_briefing=${tipo}` }),
