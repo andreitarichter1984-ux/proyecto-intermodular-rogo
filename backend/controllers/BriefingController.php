@@ -187,6 +187,15 @@ if ($accion === 'cuestionario' || $accion === 'responder') {
         fallo(500, 'No se pudieron guardar las respuestas.');
     }
 
+    // Con las respuestas ya guardadas se calcula la recomendación. Si fallara, las respuestas del cliente
+    // no se pierden: el diseñador puede generarla después (RecommendController, acción generar).
+    try {
+        require_once __DIR__ . '/RecommendEngine.php';
+        recomendacion_generar($pdo, (int) $briefing['id']);
+    } catch (Throwable $e) {
+        // se ignora a propósito
+    }
+
     responder(201, ['ok' => true, 'mensaje' => 'Respuestas guardadas.', 'guardadas' => count($filas)]);
 }
 
@@ -196,7 +205,20 @@ if (empty($_SESSION['usuario_id'])) {
 }
 $usuarioId = (int) $_SESSION['usuario_id'];
 
-// Devuelve el proyecto solo si pertenece al usuario (lo creó o lo tiene asignado)
+$stmtUsuario = $pdo->prepare('SELECT rol FROM usuario WHERE id = ? AND activo = 1');
+$stmtUsuario->execute([$usuarioId]);
+$usuarioActual = $stmtUsuario->fetch(PDO::FETCH_ASSOC);
+if (!$usuarioActual) {
+    fallo(401, 'El usuario no existe o está inactivo.');
+}
+
+// Un diseñador solo puede gestionar proyectos que tenga asignados.
+// Otros roles conservan el acceso a los proyectos que han creado.
+$condicionAccesoBriefing = ($usuarioActual['rol'] === 'disenador')
+    ? 'id_disenador = ?'
+    : 'id_usuario = ?';
+
+// Devuelve el proyecto únicamente si el usuario tiene permisos sobre él.
 function obtenerNivelPlanProyecto(PDO $pdo, int $idProyecto): int
 {
     $stmt = $pdo->prepare(
@@ -229,13 +251,13 @@ function comprobarTipoPermitido(string $tipo, int $nivelMaximo): void
     }
 }
 
-function proyectoDelUsuario(PDO $pdo, int $idProyecto, int $usuarioId): array
+function proyectoDelUsuario(PDO $pdo, int $idProyecto, int $usuarioId, string $condicionAccesoBriefing): array
 {
     $stmt = $pdo->prepare(
         'SELECT id, nombre_logo, estado FROM proyecto
-         WHERE id = ? AND (id_usuario = ? OR id_disenador = ?)'
+         WHERE id = ? AND ' . $condicionAccesoBriefing
     );
-    $stmt->execute([$idProyecto, $usuarioId, $usuarioId]);
+    $stmt->execute([$idProyecto, $usuarioId]);
     $proyecto = $stmt->fetch();
     if (!$proyecto) {
         fallo(404, 'Proyecto no encontrado.');
@@ -245,7 +267,7 @@ function proyectoDelUsuario(PDO $pdo, int $idProyecto, int $usuarioId): array
 
 if ($accion === 'enlace') {
     $idProyecto = (int) ($_GET['id_proyecto'] ?? 0);
-    proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+    proyectoDelUsuario($pdo, $idProyecto, $usuarioId, $condicionAccesoBriefing);
 
     $stmt = $pdo->prepare(
         'SELECT id, enlaceUnico, tipo_briefing, estado, fechaEnvio, fechaRespuesta
@@ -295,7 +317,7 @@ if ($accion === 'regenerar') {
         fallo(405, 'Método no permitido.');
     }
     $idProyecto = (int) ($datos['id_proyecto'] ?? 0);
-    proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+    proyectoDelUsuario($pdo, $idProyecto, $usuarioId, $condicionAccesoBriefing);
 
     $stmt = $pdo->prepare('SELECT id, tipo_briefing, estado FROM briefing WHERE id_proyecto = ? ORDER BY id DESC LIMIT 1');
     $stmt->execute([$idProyecto]);
@@ -335,7 +357,7 @@ if ($accion === 'generar') {
     if (!in_array($tipo, TIPOS_BRIEFING, true)) {
         fallo(400, 'El tipo de briefing no es válido.');
     }
-    $proyecto = proyectoDelUsuario($pdo, $idProyecto, $usuarioId);
+    $proyecto = proyectoDelUsuario($pdo, $idProyecto, $usuarioId, $condicionAccesoBriefing);
 
     // El plan que se comprueba es el del propietario del proyecto,
     // no el plan personal del diseñador que genera el enlace.
