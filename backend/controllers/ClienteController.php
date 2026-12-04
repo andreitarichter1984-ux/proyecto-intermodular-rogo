@@ -27,7 +27,7 @@ if ($accion === 'list') {
 
     // Comprobar que el usuario es diseñador
     $stmt = $pdo->prepare(
-        'SELECT rol FROM Usuario WHERE id = ?'
+        'SELECT rol FROM Usuario WHERE id = ? AND activo = 1'
     );
 
     $stmt->execute([$usuarioId]);
