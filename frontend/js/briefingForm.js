@@ -167,8 +167,10 @@ function mostrarPregunta() {
             
 
             <h1>${escapar(pregunta.pregunta)}</h1>
-            ${pregunta.descripcion ? `<p class="muted">${escapar(pregunta.descripcion)}</p>` : ''}
-            ${esMultiple ? '<p class="pista">Puedes elegir varias</p>' : ''}
+            <div class="pregunta-subtitulo">
+                <p class="muted">${escapar(pregunta.descripcion)}</p>
+                ${esTexto ? '' : `<span class="pista">${esMultiple ? 'Puedes elegir varias' : 'Elige una opción'}</span>`}
+            </div>
 
             ${cuerpo}
 
