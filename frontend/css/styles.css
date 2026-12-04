@@ -2938,6 +2938,12 @@ h3 {
     min-height: auto;
 }
 
+.campo-texto:disabled {
+    background: var(--panel-gray);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
 .campos-texto {
     display: flex;
     flex-direction: column;
@@ -2981,8 +2987,29 @@ h3 {
     .opciones {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
     .cliente-header {
         /* espacio interior: 12px arriba/abajo y 16px a los lados */
         padding: var(--space-3) var(--space-4);
     }
+}
+
+.opcion-ninguna {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.opcion-ninguna input {
+    accent-color: var(--primary);
+}
+
+.opcion-ninguna:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
 }
