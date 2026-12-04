@@ -48,16 +48,19 @@ if ($accion === 'list') {
 
     // Obtener los clientes relacionados con los proyectos del disenador
     $stmt = $pdo->prepare(
-        'SELECT DISTINCT
+        'SELECT
             c.id,
             c.nombre,
             c.email,
             c.telefono,
-            c.empresa
+            c.empresa,
+            COUNT(p.id) AS num_proyectos,
+            MIN(p.fecha_creacion) AS fecha_alta
          FROM Cliente c
          INNER JOIN Proyecto p
             ON p.id_cliente = c.id
          WHERE p.id_disenador = ?
+         GROUP BY c.id
          ORDER BY c.nombre ASC'
     );
 
