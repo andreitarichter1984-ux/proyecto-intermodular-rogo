@@ -187,6 +187,15 @@ if ($accion === 'cuestionario' || $accion === 'responder') {
         fallo(500, 'No se pudieron guardar las respuestas.');
     }
 
+    // Con las respuestas ya guardadas se calcula la recomendación. Si fallara, las respuestas del cliente
+    // no se pierden: el diseñador puede generarla después (RecommendController, acción generar).
+    try {
+        require_once __DIR__ . '/RecommendEngine.php';
+        recomendacion_generar($pdo, (int) $briefing['id']);
+    } catch (Throwable $e) {
+        // se ignora a propósito
+    }
+
     responder(201, ['ok' => true, 'mensaje' => 'Respuestas guardadas.', 'guardadas' => count($filas)]);
 }
 
