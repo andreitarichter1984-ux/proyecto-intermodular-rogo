@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGO · Clientes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-logo">R</span>
+            <span class="brand-name">Soluciones ROGO</span>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="dashboard.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
+            <a href="proyectos.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
+            <a href="clientes.html" class="nav-link active" aria-current="page"><span class="icon" style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
+        </nav>
+
+        <div class="plan-card">
+            <strong>Plan <span id="user-plan">—</span></strong>
+            <a class="plan-link" href="planes.html">Gestionar plan</a>
+        </div>
+
+        <div class="user-box">
+            <span class="avatar" id="user-initials">…</span>
+            <div class="user-box-text">
+                <strong id="user-name-side">…</strong>
+                <span class="muted">Diseñador</span>
+            </div>
+            <button id="logout" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">Salir</button>
+        </div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <span class="muted" id="user-name-top"></span>
+            <span class="avatar" id="user-initials-top">…</span>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="dashboard.html">Inicio</a><span aria-hidden="true">›</span><strong>Clientes</strong>
+            </nav>
+
+            <!-- Pantalla 08: lista de clientes -->
+            <div class="dash-head">
+                <div>
+                    <h1>Clientes</h1>
+                    <p class="muted dash-sub">Las personas y empresas para las que trabajas.</p>
+                </div>
+            </div>
+
+            <div class="search">
+                <input type="search" id="buscar" placeholder="Buscar clientes..." aria-label="Buscar clientes">
+            </div>
+
+            <div class="tabla-wrap">
+                <table class="tabla-clientes">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Proyectos</th>
+                            <th>Alta</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-clientes"></tbody>
+                </table>
+            </div>
+
+            <p class="proj-empty" id="vacio" hidden></p>
+            <p class="muted proj-count" id="contador"></p>
+
+            <p class="aviso-info">Los clientes se añaden solos al crear un proyecto. Aquí puedes consultar y corregir sus datos.</p>
+
+            <p class="muted" id="dash-error" hidden></p>
+        </main>
+    </div>
+
+    <!-- Pantalla 08A: panel lateral "Editar datos del cliente" -->
+    <div class="drawer-fondo" id="drawer-fondo" hidden></div>
+    <aside class="drawer" id="drawer" aria-labelledby="drawer-titulo" hidden>
+        <form id="form-editar" novalidate>
+            <div class="drawer-cabecera">
+                <h2 id="drawer-titulo">Editar datos del cliente</h2>
+                <button type="button" class="drawer-cerrar" id="drawer-cerrar" aria-label="Cerrar">×</button>
+            </div>
+
+            <input type="hidden" id="campo-id">
+
+            <label class="drawer-campo">
+                <span>Nombre del cliente *</span>
+                <input type="text" id="campo-nombre" required>
+            </label>
+
+            <label class="drawer-campo">
+                <span>Empresa <span class="muted">(opcional)</span></span>
+                <input type="text" id="campo-empresa">
+            </label>
+
+            <label class="drawer-campo">
+                <span>Email *</span>
+                <input type="email" id="campo-email" required>
+            </label>
+
+            <label class="drawer-campo">
+                <span>Teléfono <span class="muted">(opcional)</span></span>
+                <input type="tel" id="campo-telefono">
+            </label>
+
+            <p class="aviso-info">Los cambios se aplican a todos los proyectos de este cliente.</p>
+
+            <p class="drawer-error" id="drawer-error" hidden></p>
+
+            <div class="drawer-acciones">
+                <button type="button" class="btn-secundario" id="drawer-cancelar">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar cambios</button>
+            </div>
+        </form>
+    </aside>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="js/comun.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+</html>
