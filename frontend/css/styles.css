@@ -2965,3 +2965,36 @@ h3 {
     font-weight: var(--fw-semibold);
     cursor: pointer;
 }
+
+.brand-img {
+    height: 24px;
+    display: block;
+}
+
+.btn-editar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-1) var(--space-3);
+    font: inherit;
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.btn-editar:hover {
+    background: var(--primary-light);
+}
+
+.btn-editar .icon {
+    width: 12px;
+    height: 12px;
+}
+
+.celda-acciones .btn-editar + .link-btn {
+    margin-left: var(--space-4);
+}

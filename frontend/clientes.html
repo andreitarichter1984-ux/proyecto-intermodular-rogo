@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,21 +9,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="dashboard-page">
 
     <!-- Menú lateral -->
     <aside class="sidebar">
         <div class="brand">
-            <span class="brand-logo">R</span>
-            <span class="brand-name">Soluciones ROGO</span>
+            <img src="img/logo.svg" alt="Soluciones ROGO" class="brand-img">
         </div>
-
+        
         <nav aria-label="Navegación principal">
-            <a href="dashboard.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
-            <a href="proyectos.html" class="nav-link"><span class="icon" style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
-            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
-            <a href="clientes.html" class="nav-link active" aria-current="page"><span class="icon" style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
-            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon" style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
+            <a href="dashboard.html" class="nav-link"><span class="icon"
+                    style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
+            <a href="proyectos.html" class="nav-link"><span class="icon"
+                    style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon"
+                    style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
+            <a href="clientes.html" class="nav-link active" aria-current="page"><span class="icon"
+                    style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
+            <a href="#" class="nav-link disabled" aria-disabled="true"><span class="icon"
+                    style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
         </nav>
 
         <div class="plan-card">
@@ -82,7 +88,8 @@
             <p class="proj-empty" id="vacio" hidden></p>
             <p class="muted proj-count" id="contador"></p>
 
-            <p class="aviso-info">Los clientes se añaden solos al crear un proyecto. Aquí puedes consultar y corregir sus datos.</p>
+            <p class="aviso-info">Los clientes se añaden solos al crear un proyecto. Aquí puedes consultar y corregir
+                sus datos.</p>
 
             <p class="muted" id="dash-error" hidden></p>
         </main>
@@ -135,4 +142,5 @@
     <script src="js/comun.js"></script>
     <script src="js/clientes.js"></script>
 </body>
+
 </html>

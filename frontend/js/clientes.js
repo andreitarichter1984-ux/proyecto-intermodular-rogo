@@ -43,7 +43,7 @@ function pintarLista() {
             <td>${Number(c.num_proyectos)}</td>
             <td>${escapar(formatearFecha(c.fecha_alta))}</td>
             <td class="celda-acciones">
-                <button type="button" class="link-btn" data-editar="${Number(c.id)}">Editar datos</button>
+                <button type="button" class="btn-editar" data-editar="${Number(c.id)}"><span class="icon" style="--icon:url('../img/icons/lapiz.svg')"></span>Editar datos</button>
                 <a class="link-btn" href="crear-proyecto.html">Crear proyecto →</a>
             </td>
         </tr>`).join('');
