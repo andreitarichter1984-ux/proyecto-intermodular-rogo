@@ -18,7 +18,24 @@ if (empty($_SESSION['usuario_id'])) {
 }
 
 $pdo= getConnection();
-$usuarioId=(int) $_SESSION['usuario_id'];
+$usuarioId = (int) $_SESSION['usuario_id'];
+
+// Recuperar el rol y comprobar que la cuenta sigue activa.
+$stmtUsuario = $pdo->prepare('SELECT rol FROM Usuario WHERE id = ? AND activo = 1');
+$stmtUsuario->execute([$usuarioId]);
+$usuarioActual = $stmtUsuario->fetch(PDO::FETCH_ASSOC);
+
+if (!$usuarioActual) {
+    http_response_code(401);
+    echo json_encode(['ok' => false, 'error' => 'El usuario no existe o está inactivo.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Los diseñadores solo acceden a proyectos asignados a su usuario.
+// Otros roles conservan el acceso a los proyectos que han creado.
+$condicionAccesoProyecto = ($usuarioActual['rol'] === 'disenador')
+    ? 'p.id_disenador = ?'
+    : 'p.id_usuario = ?';
 
 $accion = $_GET['action'] ?? 'list';
 
@@ -27,13 +44,15 @@ $datos=json_decode(file_get_contents('php://input'), true)??[];
 
 //listado de proyectos
 if($accion=='list'){
-    $stmt=$pdo->prepare('SELECT p.id, p.nombre_logo, p.descripcion, p.sector, p.estilo, p.estado,
+    $stmt = $pdo->prepare(
+        'SELECT p.id, p.nombre_logo, p.descripcion, p.sector, p.estilo, p.estado,
                 p.fecha_creacion, c.nombre AS cliente
-         FROM Proyecto p LEFT JOIN Cliente c ON c.id = p.id_cliente
-         WHERE p.id_usuario = ? OR p.id_disenador = ?
+         FROM Proyecto p
+         LEFT JOIN Cliente c ON c.id = p.id_cliente
+         WHERE ' . $condicionAccesoProyecto . '
          ORDER BY p.fecha_creacion DESC'
     );
-    $stmt->execute([$usuarioId, $usuarioId]);
+    $stmt->execute([$usuarioId]);
     echo json_encode(['ok' => true, 'proyectos' => $stmt->fetchAll()], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -86,7 +105,7 @@ if ($accion === 'create') {
             exit;
         }
 
-        $idDisenador = ($usuario['rol'] === 'diseñador')
+        $idDisenador = ($usuario['rol'] === 'disenador')
             ? $usuarioId
             : null;
 
@@ -185,14 +204,10 @@ if ($accion === 'detail') {
          FROM Proyecto p
          LEFT JOIN Cliente c ON c.id = p.id_cliente
          WHERE p.id = ?
-         AND (p.id_usuario = ? OR p.id_disenador = ?)'
+         AND ' . $condicionAccesoProyecto
     );
 
-    $stmt->execute([
-        $idProyecto,
-        $usuarioId,
-        $usuarioId
-    ]);
+    $stmt->execute([$idProyecto, $usuarioId]);
 
     $proyecto = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -243,14 +258,10 @@ if ($accion === 'update') {
              FROM Proyecto p
              LEFT JOIN Cliente c ON c.id = p.id_cliente
              WHERE p.id = ?
-             AND (p.id_usuario = ? OR p.id_disenador = ?)'
+             AND ' . $condicionAccesoProyecto
         );
 
-        $stmt->execute([
-            $idProyecto,
-            $usuarioId,
-            $usuarioId
-        ]);
+        $stmt->execute([$idProyecto, $usuarioId]);
 
         $proyecto = $stmt->fetch(PDO::FETCH_ASSOC);
 
