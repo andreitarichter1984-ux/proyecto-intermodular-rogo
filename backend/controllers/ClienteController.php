@@ -22,29 +22,29 @@ $usuarioId = (int) $_SESSION['usuario_id'];
 
 $accion = $_GET['action'] ?? 'list';
 
+// Comprobar que el usuario es diseñador
+$stmt = $pdo->prepare(
+    'SELECT rol FROM Usuario WHERE id = ? AND activo = 1'
+);
+
+$stmt->execute([$usuarioId]);
+
+$usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$usuario || $usuario['rol'] !== 'disenador') {
+
+    http_response_code(403);
+
+    echo json_encode([
+        'ok' => false,
+        'error' => 'No tienes permisos para consultar esta lista.'
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
+}
+
 //Lista clientes del diseñador
 if ($accion === 'list') {
-
-    // Comprobar que el usuario es diseñador
-    $stmt = $pdo->prepare(
-        'SELECT rol FROM Usuario WHERE id = ? AND activo = 1'
-    );
-
-    $stmt->execute([$usuarioId]);
-
-    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$usuario || $usuario['rol'] !== 'disenador') {
-
-        http_response_code(403);
-
-        echo json_encode([
-            'ok' => false,
-            'error' => 'No tienes permisos para consultar esta lista.'
-        ], JSON_UNESCAPED_UNICODE);
-
-        exit;
-    }
 
     // Obtener los clientes relacionados con los proyectos del disenador
     $stmt = $pdo->prepare(
@@ -77,6 +77,11 @@ if ($accion === 'list') {
     ], JSON_UNESCAPED_UNICODE);
 
     exit;
+}
+
+// Editar los datos de un cliente
+if ($accion === 'update') {
+
 }
 
 // Accion no valida
