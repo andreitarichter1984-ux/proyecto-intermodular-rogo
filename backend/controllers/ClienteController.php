@@ -81,7 +81,58 @@ if ($accion === 'list') {
 
 // Editar los datos de un cliente
 if ($accion === 'update') {
+    // Leer los datos que envía el panel "Editar datos"
+    $datos = json_decode(file_get_contents('php://input'), true) ?? [];
 
+    $id       = (int) ($datos['id'] ?? 0);
+    $nombre   = trim($datos['nombre'] ?? '');
+    $email    = trim($datos['email'] ?? '');
+    $telefono = trim($datos['telefono'] ?? '');
+    $empresa  = trim($datos['empresa'] ?? '');
+
+    // Comprobar que los datos son correctos
+    if ($id <= 0 || $nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(400);
+
+        echo json_encode([
+            'ok' => false,
+            'error' => 'Revisa los datos: el nombre y un email válido son obligatorios.'
+        ], JSON_UNESCAPED_UNICODE);
+
+        exit;
+    }
+
+    // Comprobar que el cliente tiene algún proyecto de esta diseñadora
+    $stmt = $pdo->prepare(
+        'SELECT COUNT(*) FROM Proyecto WHERE id_cliente = ? AND id_disenador = ?'
+    );
+    $stmt->execute([$id, $usuarioId]);
+
+    if ($stmt->fetchColumn() == 0) {
+        http_response_code(403);
+
+        echo json_encode([
+            'ok' => false,
+            'error' => 'No tienes permisos para editar este cliente.'
+        ], JSON_UNESCAPED_UNICODE);
+
+        exit;
+    }
+
+    // Guardar los cambios del cliente
+    $stmt = $pdo->prepare(
+        'UPDATE Cliente
+            SET nombre = ?, email = ?, telefono = ?, empresa = ?
+          WHERE id = ?'
+    );
+    $stmt->execute([$nombre, $email, $telefono, $empresa, $id]);
+
+    // Responder que todo ha ido bien
+    echo json_encode([
+        'ok' => true
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
 }
 
 // Accion no valida
