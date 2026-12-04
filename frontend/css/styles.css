@@ -2856,6 +2856,10 @@ h3 {
     accent-color: var(--primary);
 }
 
+.opcion-card:not(:has(.opcion-icono)) {
+    padding-top: var(--space-6);
+}
+
 .opcion-icono {
     width: 44px;
     height: 44px;

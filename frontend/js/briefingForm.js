@@ -186,6 +186,11 @@ function mostrarPregunta() {
 
     document.getElementById('cabecera-progreso').textContent = `Pregunta ${indice + 1} de ${total}`;
 
+    // Esconder el aviso de error en cuanto el cliente elige o escribe algo
+    const seccion = app.querySelector('.pregunta');
+    seccion.addEventListener('change', ocultarError);
+    seccion.addEventListener('input', ocultarError);
+    
     // Eventos según el tipo de pregunta
     if (!esTexto) {
         app.querySelectorAll('input[name="opcion"]').forEach(input => {
@@ -200,6 +205,12 @@ function mostrarPregunta() {
     if (indice > 0) {
         document.getElementById('anterior').addEventListener('click', irAnterior);
     }
+}
+
+// Esconde el aviso de error en cuanto el cliente elige o escribe algo
+function ocultarError() {
+    console.log('ocultarError se ha ejecutado');
+    document.getElementById('error-pregunta').hidden = true;
 }
 
 // Muestra el cuadro de texto solo si está marcada la opción personalizada
