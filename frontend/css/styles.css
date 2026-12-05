@@ -2790,3 +2790,227 @@ h3 {
         grid-template-columns: 1fr;
     }
 }
+
+/* ========================================
+   Clientes (pantallas 08 y 08A)
+   ======================================== */
+
+/* --- Tabla --- */
+.tabla-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    margin-top: var(--space-4);
+}
+
+.tabla-clientes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+}
+
+.tabla-clientes th {
+    text-align: left;
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    background: var(--bg);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.tabla-clientes td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tabla-clientes tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cliente-celda {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.cliente-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.celda-acciones .link-btn + .link-btn {
+    margin-left: var(--space-4);
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    color: var(--primary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.link-btn:hover {
+    text-decoration: underline;
+}
+
+.aviso-info {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: var(--fs-small);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    margin-top: var(--space-4);
+}
+
+/* --- Panel lateral "Editar datos" --- */
+.drawer-fondo {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 90;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, 100%);
+    background: var(--surface);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+    padding: var(--space-5);
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.drawer[hidden],
+.drawer-fondo[hidden] {
+    display: none;
+}
+
+#form-editar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.drawer-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer-cabecera h2 {
+    margin: 0;
+    font-size: var(--fs-h2);
+}
+
+.drawer-cerrar {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.drawer-campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+}
+
+.drawer-campo input {
+    font: inherit;
+    font-weight: var(--fw-regular);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.drawer-campo input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.drawer-error {
+    color: #B91C1C;
+    font-size: var(--fs-small);
+    margin: 0;
+}
+
+.drawer-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
+
+.btn-secundario {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-4);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.brand-img {
+    height: 24px;
+    display: block;
+}
+
+.btn-editar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-1) var(--space-3);
+    font: inherit;
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.btn-editar:hover {
+    background: var(--primary-light);
+}
+
+.btn-editar .icon {
+    width: 12px;
+    height: 12px;
+}
+
+.celda-acciones .btn-editar + .link-btn {
+    margin-left: var(--space-4);
+}
+
+/* --- Briefings (pantalla 09): badges de estado --- */
+.badge-b-sin {
+    background: var(--panel-gray);
+    color: var(--muted);
+}
+
+.badge-b-pendiente {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.badge-b-respondido {
+    background: var(--success-light);
+    color: var(--success);
+}
