@@ -2998,3 +2998,19 @@ h3 {
 .celda-acciones .btn-editar + .link-btn {
     margin-left: var(--space-4);
 }
+
+/* --- Briefings (pantalla 09): badges de estado --- */
+.badge-b-sin {
+    background: var(--panel-gray);
+    color: var(--muted);
+}
+
+.badge-b-pendiente {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.badge-b-respondido {
+    background: var(--success-light);
+    color: var(--success);
+}
