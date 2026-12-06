@@ -70,7 +70,6 @@ function mostrarInvitacion() {
         mostrarPregunta();
     });
 }
-
 // Una tarjeta de opción. El <label> envuelve al input: pulsar en cualquier parte de la tarjeta la marca.
 function pintarOpcion(opcion, tipoInput, guardada) {
     const marcada = guardada.opciones.includes(opcion.id) ? 'checked' : '';
@@ -100,13 +99,31 @@ function actualizarNinguna(evento) {
     });
 }
 
+// Barra de pasos de arriba (Figma B02): un círculo por cada sección del briefing
+function pintarPasos(secciones, pasoActual) {
+    const pasos = secciones.map((nombre, i) => {
+        let estado = '';
+        if (i < pasoActual) estado = 'done';        // secciones ya terminadas
+        if (i === pasoActual) estado = 'current';   // la sección en la que está
+
+        return `
+            <li class="${estado}">
+                ${i === pasoActual ? `<span class="pasos-etiqueta">${escapar(nombre)}</span>` : ''}
+                <span class="step-dot">${i + 1}</span>
+                <span class="paso-nombre">${escapar(nombre)}</span>
+            </li>`;
+    });
+    return `<ol class="pasos-cliente">${pasos.join('')}</ol>`;
+}
+
 // Pantalla de una pregunta
 function mostrarPregunta() {
     const pregunta = cuestionario.preguntas[indice];
     const total = cuestionario.preguntas.length;
     const guardada = respuestas[pregunta.id] ?? { opciones: [], texto: '', campos: [] };
-    const porcentaje = Math.round(((indice + 1) / total) * 100);
-
+    // Secciones del briefing, en orden y sin repetir (salen de la columna "seccion" de cada pregunta)
+    const secciones = [...new Set(cuestionario.preguntas.map(p => p.seccion))];
+    const pasoActual = secciones.indexOf(pregunta.seccion);
     // El tipo de pregunta lo decide la base de datos (columna tipo_respuesta), no el código
     const esTexto = pregunta.tipo_respuesta === 'texto';
     const esMultiple = pregunta.tipo_respuesta === 'multiple';
@@ -160,11 +177,7 @@ function mostrarPregunta() {
 
     app.innerHTML = `
         <section class="cliente-card pregunta">
-            <div class="progreso" aria-hidden="true">
-                <div class="progreso-barra" style="width: ${porcentaje}%"></div>
-            </div>
-            
-
+            ${pintarPasos(secciones, pasoActual)}            
             <h1>${escapar(pregunta.pregunta)}</h1>
             <div class="pregunta-subtitulo">
                 <p class="muted">${escapar(pregunta.descripcion)}</p>

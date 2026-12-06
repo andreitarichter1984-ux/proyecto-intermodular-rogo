@@ -3695,3 +3695,82 @@ h3 {
     min-width: 280px;
     margin: 0 auto;
 }
+
+/* ---------- Briefing cliente: pasos por sección (Figma B02) ---------- */
+.pasos-cliente {
+    display: flex;
+    margin: 0 calc(var(--space-6) * -1) var(--space-7);
+    padding: 22px 0 0;
+    list-style: none;
+}
+
+.pasos-cliente li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-caption);
+    text-align: center;
+}
+
+.pasos-cliente li + li::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+.pasos-cliente .step-dot {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+}
+
+.pasos-cliente li.current {
+    color: var(--primary);
+    font-weight: var(--fw-semibold);
+}
+
+.pasos-cliente li.current .step-dot {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.pasos-cliente li.done .step-dot {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.pasos-cliente li.done::before,
+.pasos-cliente li.current::before {
+    background: var(--primary);
+}
+
+.pasos-etiqueta {
+    position: absolute;
+    top: -22px;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .paso-nombre {
+        display: none;
+    }
+    
+    .pasos-cliente {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
