@@ -1,0 +1,172 @@
+// Pantalla R01: resultados del briefing (resumen, respuestas del cliente e informe en PDF).
+// Se abre con resultados.html?id=ID_DEL_PROYECTO. Necesita js/comun.js.
+
+const API_BRIEFINGS = '../backend/controllers/BriefingController.php';
+const API_RECOMENDACION = '../backend/controllers/RecommendController.php';
+
+async function pedir(url) {
+    const respuesta = await fetch(url);
+    return respuesta.json();
+}
+
+function idProyecto() {
+    return Number(new URLSearchParams(window.location.search).get('id'));
+}
+
+// "personalidad y expresión" → "Personalidad y expresión"
+function capitalizar(texto) {
+    return texto ? texto.charAt(0).toUpperCase() + texto.slice(1) : '';
+}
+
+function rutaIcono(nombre) {
+    return `../img/icons/${nombre}.svg`;
+}
+
+// ---------- Cabecera: datos del proyecto ----------
+
+function pintarProyecto(proyecto, briefing) {
+    const nombre = proyecto?.nombre_logo ?? 'Proyecto';
+    document.getElementById('miga-proyecto').textContent = nombre;
+    document.getElementById('res-nombre').textContent = nombre;
+    document.getElementById('res-iniciales').textContent = iniciales(nombre);
+    document.getElementById('res-detalle').textContent =
+        `Cliente: ${proyecto?.cliente || '—'} · Briefing ${briefing.tipo_briefing}`;
+}
+
+// ---------- Pestaña Resumen ----------
+
+function pintarResumen(datos) {
+    if (!datos.ok) {
+        document.getElementById('res-direccion').textContent = datos.error;
+        return;
+    }
+    const rec = datos.recomendacion;
+
+    // enfoqueConceptual trae varias frases separadas por saltos de línea (\n):
+    // la 1ª es el enfoque y la dirección creativa; las demás, el "por qué" de cada recomendación.
+    const lineas = (rec.enfoqueConceptual ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const primera = (lineas[0] ?? '').replace(/^Enfoque conceptual:\s*/i, '');
+    const [enfoque, ...resto] = primera.split(':');
+    const direccion = resto.join(':').trim() || primera;
+
+    const tarjetas = [
+        { icono: 'estrella', titulo: 'Estilo visual', valor: rec.estiloVisual },
+        { icono: 'texto', titulo: 'Tipografía', valor: rec.tipografia },
+        { icono: 'sol', titulo: 'Paleta de colores', valor: rec.paletaColores },
+        { icono: 'rayo', titulo: 'Enfoque', valor: capitalizar(enfoque.trim()) },
+    ];
+
+    document.getElementById('res-tarjetas').innerHTML = tarjetas.map((t) => `
+        <article class="res-tarjeta">
+            <span class="opcion-icono res-icono"><span class="icon" style="--icon:url('${rutaIcono(t.icono)}')"></span></span>
+            <h3>${escapar(t.titulo)}</h3>
+            <p class="muted">${escapar(t.valor || '—')}</p>
+        </article>`).join('');
+
+    document.getElementById('res-direccion').textContent = capitalizar(direccion);
+    document.getElementById('res-porque').innerHTML =
+        lineas.slice(1).map((l) => `<li>${escapar(l)}</li>`).join('');
+}
+
+// ---------- Panel "Ver respuestas" ----------
+
+function textoRespuesta(r) {
+    const partes = [...(r?.opciones ?? []), r?.texto].filter(Boolean);
+    return partes.length ? partes.join(' · ') : 'Sin respuesta';
+}
+
+function pintarRespuestas(secciones, respuestas) {
+    const porPregunta = new Map(respuestas.map((r) => [r.id_pregunta, r]));
+
+    document.getElementById('lista-respuestas').innerHTML = secciones.map((s) => `
+        <div class="res-seccion">
+            <p class="res-seccion-titulo">${escapar(s.seccion)}</p>
+            ${s.preguntas.map((p) => `
+                <div class="res-item">
+                    <p class="res-pregunta">${escapar(p.pregunta)}</p>
+                    <p class="res-valor">${escapar(textoRespuesta(porPregunta.get(p.id)))}</p>
+                </div>`).join('')}
+        </div>`).join('');
+}
+
+function abrirPanel() {
+    document.getElementById('drawer-fondo').hidden = false;
+    document.getElementById('drawer').hidden = false;
+}
+
+function cerrarPanel() {
+    document.getElementById('drawer-fondo').hidden = true;
+    document.getElementById('drawer').hidden = true;
+}
+
+// ---------- Pestañas ----------
+
+function cambiarPestana(nombre) {
+    document.querySelectorAll('.res-tab[data-tab]').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.tab === nombre);
+    });
+    document.getElementById('tab-resumen').hidden = nombre !== 'resumen';
+    document.getElementById('tab-pdf').hidden = nombre !== 'pdf';
+
+    // "Sección X de 6" y la barrita de progreso
+    const todas = [...document.querySelectorAll('.res-tab')];
+    const numero = todas.findIndex((tab) => tab.dataset.tab === nombre) + 1;
+    document.getElementById('res-progreso-texto').textContent = `Sección ${numero} de ${todas.length}`;
+    document.getElementById('res-barra').style.width = `${(numero / todas.length) * 100}%`;
+}
+
+// ---------- Eventos ----------
+
+document.querySelector('.res-tabs').addEventListener('click', (e) => {
+    const tab = e.target.closest('.res-tab[data-tab]');
+    if (tab) cambiarPestana(tab.dataset.tab);
+});
+
+document.getElementById('ver-respuestas').addEventListener('click', abrirPanel);
+document.getElementById('drawer-cerrar').addEventListener('click', cerrarPanel);
+document.getElementById('drawer-fondo').addEventListener('click', cerrarPanel);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarPanel();
+});
+
+// Al abrir la página, marcar la pestaña Resumen (sección 1)
+cambiarPestana('resumen');
+
+function mostrarError(mensaje) {
+    const el = document.getElementById('dash-error');
+    el.textContent = mensaje;
+    el.hidden = false;
+}
+
+async function iniciar() {
+    activarSalir();
+    if (!(await cargarSesion())) return;
+
+    const id = idProyecto();
+    if (!id) {
+        mostrarError('Falta el proyecto. Abre los resultados desde la pantalla Briefings.');
+        return;
+    }
+
+    // 1) El proyecto (de la lista de briefings) y las respuestas, a la vez
+    const [lista, resp] = await Promise.all([
+        pedir(`${API_BRIEFINGS}?action=list`),
+        pedir(`${API_BRIEFINGS}?action=respuestas&id_proyecto=${id}`),
+    ]);
+    if (!resp.ok) {
+        mostrarError(resp.error);
+        return;
+    }
+    const proyecto = lista.ok ? lista.briefings.find((b) => Number(b.id_proyecto) === id) : null;
+    pintarProyecto(proyecto, resp.briefing);
+
+    // 2) Las preguntas (para los títulos) y la recomendación, a la vez
+    const [contenido, recomendacion] = await Promise.all([
+        pedir(`${API_BRIEFINGS}?action=contenido&tipo_briefing=${encodeURIComponent(resp.briefing.tipo_briefing)}`),
+        pedir(`${API_RECOMENDACION}?action=obtener&id_briefing=${resp.briefing.id}`),
+    ]);
+    pintarRespuestas(contenido.ok ? contenido.secciones : [], resp.respuestas);
+    pintarResumen(recomendacion);
+}
+
+iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));

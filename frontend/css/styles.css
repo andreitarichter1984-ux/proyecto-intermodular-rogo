@@ -3437,3 +3437,205 @@ h3 {
     background: var(--success-light);
     color: var(--success);
 }
+
+/* ========================================
+   Resultados (pantalla R01)
+   ======================================== */
+.res-proyecto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.res-tabs {
+    display: flex;
+    gap: var(--space-5);
+    border-bottom: 1px solid var(--border);
+    margin-top: var(--space-5);
+    overflow-x: auto;
+}
+
+.res-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: var(--space-3) 0;
+    font: inherit;
+    font-size: var(--fs-small);
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.res-tab.active {
+    color: var(--primary);
+    font-weight: var(--fw-semibold);
+    border-bottom-color: var(--primary);
+}
+
+.res-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.res-progreso {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.res-barra {
+    width: 64px;
+    height: 4px;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.res-barra-relleno {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: var(--radius-full);
+    transition: width 0.2s;
+}
+
+.res-panel {
+    margin-top: var(--space-5);
+}
+
+.res-panel h2 {
+    font-size: var(--fs-h2);
+    margin: 0 0 var(--space-1);
+}
+
+.res-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.res-tarjeta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+}
+
+.res-tarjeta h3 {
+    font-size: var(--fs-h3);
+    margin: var(--space-3) 0 var(--space-1);
+}
+
+.res-tarjeta p {
+    margin: 0;
+}
+
+.res-icono {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.res-direccion {
+    background: var(--primary-soft);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-top: var(--space-5);
+}
+
+.res-direccion h3 {
+    color: var(--primary);
+    font-size: var(--fs-h2);
+    margin: 0 0 var(--space-2);
+}
+
+.res-direccion p {
+    margin: 0;
+}
+
+.res-porque {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.res-porque h3 {
+    font-size: var(--fs-h2);
+    margin: 0 0 var(--space-3);
+}
+
+.res-porque ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding-left: var(--space-5);
+}
+
+.res-porque li::marker {
+    color: var(--success);
+}
+
+.res-nota {
+    font-size: var(--fs-small);
+    margin-top: var(--space-3);
+}
+
+/* Panel "Ver respuestas" */
+.res-respuestas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.res-seccion-titulo {
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-semibold);
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-2);
+}
+
+.res-item {
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-2) 0;
+}
+
+.res-pregunta {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    margin: 0 0 var(--space-1);
+}
+
+.res-valor {
+    font-weight: var(--fw-semibold);
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .res-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .res-proyecto {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

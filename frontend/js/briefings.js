@@ -31,8 +31,7 @@ function fecha(valor) {
 }
 
 function enlaceCliente(token) {
-    return new URL(`briefing-cliente.html?token=${token}`, window.location.href).href;
-}
+    return new URL(`briefing-cliente.html?t=${token}`, window.location.href).href;}
 
 function pintarFiltros() {
     document.getElementById('filtros').innerHTML = FILTROS.map((f) => {
@@ -66,8 +65,7 @@ function acciones(b) {
             <button type="button" class="btn-editar" data-copiar="${escapar(b.enlaceUnico)}"><span class="icon" style="--icon:url('../img/icons/enlace.svg')"></span>Copiar enlace</button>
             <a class="link-btn" href="briefing.html?id=${id}">Reenviar</a>`;
     }
-    return `<button type="button" class="link-btn" disabled title="Próximamente">Ver resultados →</button>`;
-}
+    return `<a class="link-btn" href="resultados.html?id=${id}">Ver resultados →</a>`;}
 
 function pintarLista() {
     const lista = visibles();
