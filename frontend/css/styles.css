@@ -3794,3 +3794,32 @@ h3 {
     line-height: 1.2;
     color: var(--text);
 }
+
+/* ---------- Briefing cliente: barra de abajo (Figma B02) ---------- */
+.pregunta-acciones {
+    align-items: flex-end;
+}
+
+.siguiente-grupo {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+}
+
+.siguiente-aviso {
+    margin: 0;
+    font-size: var(--fs-caption);
+}
+
+.siguiente-aviso[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
+#siguiente:disabled {
+    background: var(--border);
+    color: var(--muted);
+    opacity: 1;
+}

@@ -228,14 +228,18 @@ function mostrarPregunta() {
             <p class="form-error" id="error-pregunta" role="alert" hidden></p>
 
             <div class="pregunta-acciones">
-                ${indice > 0 ? '<button type="button" class="btn-outline" id="anterior">Anterior</button>' : ''}
-                <button type="button" class="btn-primary" id="siguiente">
-                    ${indice === total - 1 ? 'Enviar respuestas' : 'Siguiente'}
-                </button>
-            </div>
-        </section>`;
+                ${indice > 0 ? '<button type="button" class="btn-outline" id="anterior">← Atrás</button>' : ''}
+                <div class="siguiente-grupo">
+                    <p class="siguiente-aviso muted" id="aviso-siguiente" hidden>Elige una opción para continuar</p>
+                    <button type="button" class="btn-primary" id="siguiente">
+                        ${indice === total - 1 ? 'Enviar respuestas' : 'Siguiente →'}
+                    </button>
+                </div>
+            </div>       
+            </section>`;
 
     document.getElementById('cabecera-progreso').textContent = `Pregunta ${indice + 1} de ${total}`;
+
 
     // Esconder el aviso de error en cuanto el cliente elige o escribe algo
     const seccion = app.querySelector('.pregunta');
@@ -256,6 +260,20 @@ function mostrarPregunta() {
     if (indice > 0) {
         document.getElementById('anterior').addEventListener('click', irAnterior);
     }
+
+    // "Siguiente" en gris hasta que se elija una opción (Figma B02)
+    seccion.addEventListener('change', actualizarSiguiente);
+    actualizarSiguiente();
+}
+
+// Activa o desactiva "Siguiente" según si hay alguna opción marcada
+function actualizarSiguiente() {
+    const pregunta = cuestionario.preguntas[indice];
+    if (pregunta.tipo_respuesta === 'texto') return;   // las preguntas de texto son opcionales
+
+    const hayMarcada = app.querySelector('input[name="opcion"]:checked') !== null;
+    document.getElementById('siguiente').disabled = !hayMarcada;
+    document.getElementById('aviso-siguiente').hidden = hayMarcada;
 }
 
 // Esconde el aviso de error en cuanto el cliente elige o escribe algo
