@@ -70,18 +70,57 @@ function mostrarInvitacion() {
         mostrarPregunta();
     });
 }
+
+// Muestras de la B13 (colores) y la B15 (tipografías): en la base de datos estas opciones no tienen icono.
+// La clave es el id de la opción en la tabla opciones_pregunta.
+const MUESTRAS_COLOR = {
+    59: ['#6B8F4E', '#A7B48F', '#D2B48C'],   // Tonos naturales
+    60: ['#F2C14E', '#EF8B3C', '#E0483E'],   // Tonos cálidos
+    61: ['#6EC1E4', '#3B82F6', '#6D5BD0'],   // Tonos fríos
+    62: ['#F7C5D5', '#D9C9F2', '#A8E6D8'],   // Tonos pastel
+    63: ['#4338CA', '#F59E0B', '#EF4444'],   // Contraste y energía
+    64: ['#111827', '#9CA3AF', '#FFFFFF'],   // Blanco y negro
+};
+
+const FUENTES_AA = {
+    70: "'Poppins', sans-serif",            // Moderna
+    71: "'Playfair Display', serif",        // Elegante
+    72: "'Righteous', sans-serif",          // Creativa
+    73: "'Libre Baskerville', serif",       // Clásica
+    74: "'Inter', sans-serif",              // Minimalista
+    75: "'Dancing Script', cursive",        // Manuscrita
+};
+
+// Lo que va arriba de la tarjeta: muestras de color, "Aa" o el icono de siempre
+function dibujoOpcion(opcion) {
+    if (MUESTRAS_COLOR[opcion.id]) {
+        const cuadros = MUESTRAS_COLOR[opcion.id]
+            .map(color => `<span style="background: ${color}"></span>`)
+            .join('');
+        return `<span class="opcion-colores">${cuadros}</span>`;
+    }
+    if (FUENTES_AA[opcion.id]) {
+        return `<span class="opcion-aa" style="font-family: ${FUENTES_AA[opcion.id]}">Aa</span>`;
+    }
+    const icono = rutaIcono(opcion.icono);
+    return icono ? `<span class="opcion-icono"><span class="icon" style="--icon: url('${icono}')"></span></span>` : '';
+}
+
 // Una tarjeta de opción. El <label> envuelve al input: pulsar en cualquier parte de la tarjeta la marca.
 function pintarOpcion(opcion, tipoInput, guardada) {
     const marcada = guardada.opciones.includes(opcion.id) ? 'checked' : '';
-    const icono = rutaIcono(opcion.icono);
+    // quitamos la nota interna "(Aa en una …)" de las descripciones de tipografía
+    const descripcion = (opcion.descripcion ?? '').replace(/\s*\(Aa en[^)]*\)/, '');
+    // en la B15 el nombre de la opción también va con su tipo de letra
+    const fuente = FUENTES_AA[opcion.id] ? ` style="font-family: ${FUENTES_AA[opcion.id]}"` : '';
 
     return `
         <label class="opcion-card">
             <input type="${tipoInput}" name="opcion" value="${opcion.id}"
                    data-personalizada="${opcion.personalizada}" ${marcada}>
-                ${icono ? `<span class="opcion-icono"><span class="icon" style="--icon: url('${icono}')"></span></span>` : ''}
-            <span class="opcion-texto">${escapar(opcion.texto)}</span>
-            ${opcion.descripcion ? `<span class="opcion-desc muted">${escapar(opcion.descripcion)}</span>` : ''}
+            ${dibujoOpcion(opcion)}
+            <span class="opcion-texto"${fuente}>${escapar(opcion.texto)}</span>
+            ${descripcion ? `<span class="opcion-desc muted">${escapar(descripcion)}</span>` : ''}
         </label>`;
 }
 
@@ -202,7 +241,7 @@ function mostrarPregunta() {
     const seccion = app.querySelector('.pregunta');
     seccion.addEventListener('change', ocultarError);
     seccion.addEventListener('input', ocultarError);
-    
+
     // Eventos según el tipo de pregunta
     if (!esTexto) {
         app.querySelectorAll('input[name="opcion"]').forEach(input => {
