@@ -209,7 +209,6 @@ function mostrarPregunta() {
 
 // Esconde el aviso de error en cuanto el cliente elige o escribe algo
 function ocultarError() {
-    console.log('ocultarError se ha ejecutado');
     document.getElementById('error-pregunta').hidden = true;
 }
 
