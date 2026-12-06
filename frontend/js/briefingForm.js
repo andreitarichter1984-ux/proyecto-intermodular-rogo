@@ -50,20 +50,19 @@ function mostrarError(mensaje) {
         </section>`;
 }
 
-// Pantalla de invitación
+// Pantalla de invitación (Figma B00)
 function mostrarInvitacion() {
     const total = cuestionario.preguntas.length;
     const minutos = Math.ceil(total / 2);   // calculamos unos 30 segundos por pregunta
-    const saludo = cuestionario.cliente ? `Hola, ${escapar(cuestionario.cliente)}` : 'Hola';
 
     app.innerHTML = `
-        <section class="cliente-card">
-            <span class="brand-logo">R</span>
-            <h1>${saludo} 👋</h1>
-            <p>Tu diseñador te ha preparado un briefing para el proyecto
-               <strong>${escapar(cuestionario.proyecto)}</strong>.</p>
-            <p class="muted">${total} preguntas · unos ${minutos} minutos · no necesitas crear una cuenta</p>
-            <button type="button" class="btn-primary" id="empezar">Empezar</button>
+        <section class="cliente-card invitacion">
+            <span class="confirmacion-icono invitacion-icono"><span class="icon" style="--icon: url('${rutaIcono('enviar')}')"></span></span>
+            <h1>Tu diseñador te ha invitado a responder un breve briefing</h1>
+            <p class="muted invitacion-proyecto">Para el proyecto «${escapar(cuestionario.proyecto)}»</p>
+            <p class="invitacion-texto">Tus respuestas ayudarán al equipo de diseño a entender mejor tu marca. No necesitas conocimientos de diseño: elige la opción que más se parezca a lo que imaginas.</p>
+            <p class="invitacion-pastilla"><span class="icon" style="--icon: url('${rutaIcono('reloj')}')"></span>${total} preguntas · unos ${minutos} minutos</p>
+            <button type="button" class="btn-primary invitacion-boton" id="empezar">Comenzar →</button>
         </section>`;
 
     document.getElementById('empezar').addEventListener('click', () => {
