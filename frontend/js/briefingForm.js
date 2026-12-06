@@ -148,7 +148,7 @@ function pintarPasos(secciones, pasoActual) {
         return `
             <li class="${estado}">
                 ${i === pasoActual ? `<span class="pasos-etiqueta">${escapar(nombre)}</span>` : ''}
-                <span class="step-dot">${i + 1}</span>
+                <span class="step-dot">${i < pasoActual ? '' : i + 1}</span>
                 <span class="paso-nombre">${escapar(nombre)}</span>
             </li>`;
     });

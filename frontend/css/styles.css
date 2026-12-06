@@ -3748,6 +3748,15 @@ h3 {
     color: var(--on-primary);
 }
 
+.pasos-cliente li.done .step-dot::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: url('../img/icons/check.svg') center / contain no-repeat;
+    mask: url('../img/icons/check.svg') center / contain no-repeat;
+}
+
 .pasos-cliente li.done::before,
 .pasos-cliente li.current::before {
     background: var(--primary);
