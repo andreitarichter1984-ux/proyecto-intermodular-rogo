@@ -121,6 +121,10 @@ function pintarOpcion(opcion, tipoInput, guardada) {
             ${dibujoOpcion(opcion)}
             <span class="opcion-texto"${fuente}>${escapar(opcion.texto)}</span>
             ${descripcion ? `<span class="opcion-desc muted">${escapar(descripcion)}</span>` : ''}
+            ${opcion.personalizada ? `
+                <textarea id="texto-libre" class="respuesta-texto" rows="3" maxlength="1000"
+                    placeholder="Escribe tu propia respuesta…"
+                    ${marcada ? '' : 'hidden'}>${escapar(guardada.texto)}</textarea>` : ''}
         </label>`;
 }
 
@@ -171,17 +175,11 @@ function mostrarPregunta() {
     let cuerpo;
 
     if (!esTexto) {
-        // Tarjetas de opciones (+ cuadro de texto si se marca "Ninguna de estas opciones")
-        const personalizadaMarcada = pregunta.opciones.some(
-            op => op.personalizada && guardada.opciones.includes(op.id)
-        );
+        // Tarjetas de opciones (el cuadro de texto va dentro de la tarjeta "Ninguna de estas opciones")
         cuerpo = `
             <div class="opciones">
                 ${pregunta.opciones.map(op => pintarOpcion(op, tipoInput, guardada)).join('')}
-            </div>
-            <textarea id="texto-libre" class="respuesta-texto" rows="4" maxlength="1000"
-                placeholder="Escribe tu propia respuesta…"
-                ${personalizadaMarcada ? '' : 'hidden'}>${escapar(guardada.texto)}</textarea>`;
+            </div>`;
 
     } else if (pregunta.opciones.some(op => !op.personalizada)) {
         // Pregunta de texto con varios campos (ej.: marcas de referencia 1, 2 y 3)

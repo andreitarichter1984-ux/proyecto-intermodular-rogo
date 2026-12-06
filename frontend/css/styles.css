@@ -3832,3 +3832,11 @@ h3 {
     color: var(--muted);
     opacity: 1;
 }
+
+/* ---------- Briefing cliente: cuadro de texto dentro de "Ninguna de estas opciones" ---------- */
+.opcion-card .respuesta-texto {
+    grid-column: 1 / -1;
+    margin-top: var(--space-3);
+    min-height: 80px;
+    cursor: text;
+}
