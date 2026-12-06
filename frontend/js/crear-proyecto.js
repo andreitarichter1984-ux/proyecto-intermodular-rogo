@@ -14,6 +14,20 @@ const campos = {
     email: document.getElementById('email'),
     telefono: document.getElementById('telefono'),
 };
+const API_PLANES = '../backend/controllers/PlanController.php';
+
+// Briefing que se recomienda para cada tipo de proyecto (1 = sencillo, 2 = intermedio, 3 = completo).
+// Los tipos que no salen aquí se contentan con el sencillo.
+const NIVEL_RECOMENDADO = {
+    'Identidad visual': 2,
+    'Rediseño de marca': 2,
+    'Web y entorno digital': 2,
+    'Branding completo': 3,
+};
+
+let planActual = null;
+let planes = [];
+
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 let valoresIniciales = '';
@@ -51,6 +65,42 @@ function validar() {
     return !primero;
 }
 
+// El briefing que recibe el cliente depende del plan, no del tipo de proyecto.
+// Si el tipo elegido pide un briefing más completo que el del plan, se avisa antes de continuar.
+function actualizarAviso() {
+    const aviso = document.getElementById('aviso-plan');
+    const tipo = campos.tipo.value;
+    const nivel = NIVEL_RECOMENDADO[tipo] || 1;
+    const recomendado = planes.find((p) => p.nivel_briefing >= nivel);
+    if (editando || !planActual || !recomendado || nivel <= planActual.nivel_briefing) {
+        aviso.hidden = true;
+        return;
+    }
+    document.getElementById('aviso-plan-texto').innerHTML =
+        `Con tu plan ${escapar(planActual.nombre)} el briefing tendrá ${planActual.preguntas_disponibles} preguntas. ` +
+        `Para ${escapar(tipo.toLowerCase())} te recomendamos el plan ${escapar(recomendado.nombre)} ` +
+        `(${recomendado.preguntas_disponibles} preguntas).`;
+    aviso.hidden = false;
+}
+
+async function cargarPlanes() {
+    try {
+        const [actual, lista] = await Promise.all([
+            fetch(`${API_PLANES}?action=actual`, { credentials: 'same-origin' }).then((r) => r.json()),
+            fetch(`${API_PLANES}?action=list`, { credentials: 'same-origin' }).then((r) => r.json()),
+        ]);
+        if (actual.ok) planActual = actual.plan;
+        if (lista.ok) planes = lista.planes;
+    } catch (err) {
+        return; // sin datos del plan no se muestra ningún aviso
+    }
+    if (planActual && !editando) {
+        document.getElementById('info-briefing').textContent =
+            `Con tu plan ${planActual.nombre} el briefing tiene ${planActual.preguntas_disponibles} preguntas.`;
+    }
+    actualizarAviso();
+}
+
 function mostrarErrorGeneral(mensaje) {
     const el = document.getElementById('error-general');
     el.textContent = mensaje || '';
@@ -63,6 +113,8 @@ Object.keys(campos).forEach((campo) => {
         if (document.getElementById(`error-${campo}`)) ponerError(campo, '');
     });
 });
+
+campos.tipo.addEventListener('change', actualizarAviso);
 
 function cuerpo() {
     return {
@@ -156,6 +208,7 @@ async function cargarProyecto() {
 async function iniciar() {
     activarSalir();
     if (!(await cargarSesion())) return;
+    await cargarPlanes();
     if (editando) {
         prepararEdicion();
         await cargarProyecto();

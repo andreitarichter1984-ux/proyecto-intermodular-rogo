@@ -3290,6 +3290,33 @@ h3 {
     text-decoration: underline;
 }
 
+.aviso-plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--warning);
+    border-radius: var(--radius-md);
+    background: var(--warning-light);
+    font-size: var(--fs-small);
+}
+
+.aviso-plan p {
+    margin: 0;
+}
+
+.aviso-plan a {
+    flex: none;
+    font-weight: var(--fw-semibold);
+    color: var(--warning);
+}
+
+.aviso-plan[hidden] {
+    display: none;
+}
+
 .aviso-info {
     background: var(--primary-light);
     color: var(--primary);
