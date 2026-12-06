@@ -279,6 +279,27 @@ if ($accion === 'enlace') {
     responder(200, ['ok' => true, 'briefing' => $briefing ?: null]);
 }
 
+// Lista de briefings del diseñador (pantalla 09)
+if ($accion === 'list') {
+    $stmt = $pdo->prepare(
+        'SELECT p.id AS id_proyecto,
+                p.nombre_logo,
+                c.nombre AS cliente,
+                b.estado,
+                b.enlaceUnico,
+                b.fechaEnvio,
+                b.fechaRespuesta
+         FROM proyecto p
+         LEFT JOIN cliente c  ON c.id = p.id_cliente
+         LEFT JOIN briefing b ON b.id_proyecto = p.id
+         WHERE p.id_disenador = ? OR p.id_usuario = ?
+         ORDER BY p.fecha_creacion DESC'
+    );
+    $stmt->execute([$usuarioId, $usuarioId]);
+
+    responder(200, ['ok' => true, 'briefings' => $stmt->fetchAll()]);
+}
+
 // Contenido del briefing por secciones, para que el diseñador lo revise antes de generar el enlace
 if ($accion === 'contenido') {
     $tipo = $_GET['tipo_briefing'] ?? 'completo';
