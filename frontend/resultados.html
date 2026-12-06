@@ -80,11 +80,11 @@
 
             <nav class="res-tabs" aria-label="Secciones de los resultados">
                 <button type="button" class="res-tab active" data-tab="resumen">Resumen</button>
-                <button type="button" class="res-tab" disabled title="Próximamente">Colores</button>
-                <button type="button" class="res-tab" disabled title="Próximamente">Estilo visual</button>
-                <button type="button" class="res-tab" disabled title="Próximamente">Tipografía</button>
-                <button type="button" class="res-tab" disabled title="Próximamente">Formas e iconos</button>
-                <button type="button" class="res-tab" data-tab="pdf">Informe en PDF</button>
+                <button type="button" class="res-tab" data-tab="colores">Colores</button>
+                <button type="button" class="res-tab" data-tab="estilo">Estilo visual</button>
+                <button type="button" class="res-tab" data-tab="tipografia">Tipografía</button>
+                <button type="button" class="res-tab" data-tab="formas">Formas e iconos</button> <button type="button"
+                    class="res-tab" data-tab="pdf">Informe en PDF</button>
                 <span class="res-progreso">
                     <span id="res-progreso-texto">Sección 1 de 6</span>
                     <span class="res-barra"><span class="res-barra-relleno" id="res-barra"></span></span>
@@ -107,6 +107,19 @@
                     <h3>Por qué estas recomendaciones</h3>
                     <ul id="res-porque"></ul>
                 </div>
+            </section>
+            <!-- Pestañas R02–R05: el contenido lo pinta resultViewer.js -->
+            <section class="res-panel" id="tab-colores" hidden>
+                <h2>Colores</h2>
+            </section>
+            <section class="res-panel" id="tab-estilo" hidden>
+                <h2>Estilo visual</h2>
+            </section>
+            <section class="res-panel" id="tab-tipografia" hidden>
+                <h2>Tipografía</h2>
+            </section>
+            <section class="res-panel" id="tab-formas" hidden>
+                <h2>Formas e iconos</h2>
             </section>
 
             <!-- Pestaña Informe en PDF -->

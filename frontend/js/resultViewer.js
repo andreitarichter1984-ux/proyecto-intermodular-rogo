@@ -105,9 +105,10 @@ function cambiarPestana(nombre) {
     document.querySelectorAll('.res-tab[data-tab]').forEach((tab) => {
         tab.classList.toggle('active', tab.dataset.tab === nombre);
     });
-    document.getElementById('tab-resumen').hidden = nombre !== 'resumen';
-    document.getElementById('tab-pdf').hidden = nombre !== 'pdf';
-
+    // Enseñar solo el panel de la pestaña elegida (id = "tab-" + nombre) y esconder los demás
+    document.querySelectorAll('.res-panel').forEach((panel) => {
+        panel.hidden = panel.id !== `tab-${nombre}`;
+    });
     // "Sección X de 6" y la barrita de progreso
     const todas = [...document.querySelectorAll('.res-tab')];
     const numero = todas.findIndex((tab) => tab.dataset.tab === nombre) + 1;
