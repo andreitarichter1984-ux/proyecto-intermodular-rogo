@@ -1,0 +1,108 @@
+// Catálogo visual de la pantalla Resultados (Figma R02–R05).
+// El motor de recomendaciones solo devuelve nombres ("Tonos naturales", "Serif fina"…).
+// Aquí guardamos lo que se dibuja para cada nombre. Para cambiar un color, solo se toca este archivo.
+
+const CATALOGO_PALETAS = {
+    'Tonos naturales': {
+        principal: [
+            { nombre: 'Verde hoja', hex: '#2E703C', claves: 'Naturaleza · Frescura' },
+            { nombre: 'Verde salvia', hex: '#A8B995', claves: 'Equilibrio · Bienestar' },
+            { nombre: 'Beige natural', hex: '#F0E2CC', claves: 'Calidez · Simplicidad' },
+            { nombre: 'Marrón café', hex: '#5B3A30', claves: 'Confianza · Calidad' },
+            { nombre: 'Crema', hex: '#F8F5EF', claves: 'Limpieza · Amplitud' },
+        ],
+        secundaria: [
+            { nombre: 'Terracota', hex: '#D9826A', claves: 'Energía · Cercanía' },
+            { nombre: 'Mostaza suave', hex: '#EBBE5A', claves: 'Optimismo · Calidez' },
+            { nombre: 'Azul suave', hex: '#5E9BCB', claves: 'Serenidad · Confianza' },
+            { nombre: 'Rosa tierra', hex: '#D9A39A', claves: 'Suavidad · Cuidado' },
+            { nombre: 'Gris piedra', hex: '#8E8C88', claves: 'Neutralidad · Solidez' },
+        ],
+        uso: 'Usar verde hoja como color principal, crema como fondo y marrón café para aportar contraste. Reservar los tonos secundarios para campañas y acentos.',
+    },
+    'Tonos cálidos': {
+        principal: [
+            { nombre: 'Naranja mandarina', hex: '#EF8B3C', claves: 'Entusiasmo · Cercanía' },
+            { nombre: 'Amarillo sol', hex: '#F2C14E', claves: 'Optimismo · Energía' },
+            { nombre: 'Rojo teja', hex: '#C8553D', claves: 'Pasión · Fuerza' },
+            { nombre: 'Arena', hex: '#F3E3C3', claves: 'Calidez · Suavidad' },
+            { nombre: 'Marrón tostado', hex: '#6B3E26', claves: 'Solidez · Tradición' },
+        ],
+        secundaria: [
+            { nombre: 'Coral', hex: '#F28C7A', claves: 'Alegría · Frescura' },
+            { nombre: 'Melocotón', hex: '#F7C59F', claves: 'Amabilidad · Calma' },
+            { nombre: 'Oliva', hex: '#8A8B4A', claves: 'Naturalidad · Equilibrio' },
+            { nombre: 'Burdeos', hex: '#7A2E3A', claves: 'Elegancia · Intensidad' },
+            { nombre: 'Gris cálido', hex: '#A39E93', claves: 'Neutralidad · Calma' },
+        ],
+        uso: 'Usar naranja mandarina como color principal, arena como fondo y marrón tostado para los textos. Dejar el rojo teja y los secundarios para botones y detalles.',
+    },
+    'Tonos fríos': {
+        principal: [
+            { nombre: 'Azul océano', hex: '#1F5F99', claves: 'Confianza · Profesionalidad' },
+            { nombre: 'Azul cielo', hex: '#6EC1E4', claves: 'Claridad · Frescura' },
+            { nombre: 'Violeta', hex: '#6D5BD0', claves: 'Creatividad · Innovación' },
+            { nombre: 'Gris azulado', hex: '#E6EDF3', claves: 'Limpieza · Orden' },
+            { nombre: 'Azul noche', hex: '#14213D', claves: 'Seriedad · Solidez' },
+        ],
+        secundaria: [
+            { nombre: 'Turquesa', hex: '#2BB3A3', claves: 'Energía · Modernidad' },
+            { nombre: 'Lavanda', hex: '#B8B1E8', claves: 'Calma · Suavidad' },
+            { nombre: 'Verde menta', hex: '#A8E6CF', claves: 'Frescura · Salud' },
+            { nombre: 'Plata', hex: '#C0C6CC', claves: 'Tecnología · Precisión' },
+            { nombre: 'Coral suave', hex: '#F29E8E', claves: 'Cercanía · Contraste' },
+        ],
+        uso: 'Usar azul océano como color principal, gris azulado como fondo y azul noche para los textos. El violeta y los secundarios funcionan bien en botones y gráficos.',
+    },
+    'Tonos pastel': {
+        principal: [
+            { nombre: 'Rosa empolvado', hex: '#F7C5D5', claves: 'Dulzura · Cuidado' },
+            { nombre: 'Lila', hex: '#D9C9F2', claves: 'Calma · Creatividad' },
+            { nombre: 'Menta', hex: '#A8E6D8', claves: 'Frescura · Bienestar' },
+            { nombre: 'Melocotón', hex: '#FAD6B8', claves: 'Calidez · Amabilidad' },
+            { nombre: 'Marfil', hex: '#FFF8F0', claves: 'Luz · Limpieza' },
+        ],
+        secundaria: [
+            { nombre: 'Azul bebé', hex: '#BFD7F2', claves: 'Serenidad · Suavidad' },
+            { nombre: 'Amarillo vainilla', hex: '#F8E9A1', claves: 'Alegría · Ternura' },
+            { nombre: 'Verde agua', hex: '#CDEBD5', claves: 'Frescura · Calma' },
+            { nombre: 'Gris perla', hex: '#D9D9E0', claves: 'Neutralidad · Elegancia' },
+            { nombre: 'Ciruela', hex: '#8E6C8A', claves: 'Contraste · Profundidad' },
+        ],
+        uso: 'Usar los pastel en fondos y superficies, marfil como base y ciruela para los textos: los pastel solos no se leen bien sobre blanco.',
+    },
+    'Contraste y energía': {
+        principal: [
+            { nombre: 'Índigo', hex: '#4338CA', claves: 'Fuerza · Modernidad' },
+            { nombre: 'Naranja vivo', hex: '#F59E0B', claves: 'Energía · Acción' },
+            { nombre: 'Rojo intenso', hex: '#EF4444', claves: 'Pasión · Urgencia' },
+            { nombre: 'Negro tinta', hex: '#111827', claves: 'Contraste · Solidez' },
+            { nombre: 'Blanco', hex: '#FFFFFF', claves: 'Claridad · Espacio' },
+        ],
+        secundaria: [
+            { nombre: 'Fucsia', hex: '#DB2777', claves: 'Atrevimiento · Diversión' },
+            { nombre: 'Verde lima', hex: '#84CC16', claves: 'Vitalidad · Frescura' },
+            { nombre: 'Cian', hex: '#06B6D4', claves: 'Tecnología · Dinamismo' },
+            { nombre: 'Amarillo eléctrico', hex: '#FACC15', claves: 'Optimismo · Atención' },
+            { nombre: 'Gris grafito', hex: '#4B5563', claves: 'Equilibrio · Solidez' },
+        ],
+        uso: 'Usar índigo como color principal sobre fondo blanco y negro tinta para los textos. El naranja y el rojo, solo como acentos, para que no compitan entre sí.',
+    },
+    'Blanco y negro': {
+        principal: [
+            { nombre: 'Negro', hex: '#111827', claves: 'Elegancia · Autoridad' },
+            { nombre: 'Gris carbón', hex: '#374151', claves: 'Seriedad · Equilibrio' },
+            { nombre: 'Gris medio', hex: '#9CA3AF', claves: 'Neutralidad · Calma' },
+            { nombre: 'Gris claro', hex: '#E5E7EB', claves: 'Orden · Limpieza' },
+            { nombre: 'Blanco', hex: '#FFFFFF', claves: 'Pureza · Espacio' },
+        ],
+        secundaria: [
+            { nombre: 'Dorado suave', hex: '#C8A96A', claves: 'Lujo · Detalle' },
+            { nombre: 'Azul tinta', hex: '#1E3A5F', claves: 'Confianza · Seriedad' },
+            { nombre: 'Rojo burdeos', hex: '#7F1D1D', claves: 'Carácter · Elegancia' },
+            { nombre: 'Verde bosque', hex: '#1F4D3A', claves: 'Tradición · Naturaleza' },
+            { nombre: 'Beige papel', hex: '#F3EFE6', claves: 'Calidez · Clásico' },
+        ],
+        uso: 'Usar negro y blanco como base y los grises para crear jerarquía. Elegir solo un color secundario como acento para que la identidad siga siendo sobria.',
+    },
+};

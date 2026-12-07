@@ -3840,3 +3840,39 @@ h3 {
     min-height: 80px;
     cursor: text;
 }
+
+/* ---------- Resultados: pestaña Colores (Figma R02) ---------- */
+.res-subtitulo {
+    font-size: var(--fs-h2);
+    margin: var(--space-5) 0 var(--space-3);
+}
+
+.res-colores {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.res-color {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-caption);
+}
+
+.res-color-muestra {
+    height: 56px;
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 760px) {
+    .res-colores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

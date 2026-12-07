@@ -67,6 +67,51 @@ function pintarResumen(datos) {
     document.getElementById('res-porque').innerHTML =
         lineas.slice(1).map((l) => `<li>${escapar(l)}</li>`).join('');
 }
+// ---------- Pestaña Colores (Figma R02) ----------
+
+// "Tonos pastel (alternativa: tonos cálidos)" → "Tonos pastel"
+function nombreBase(valor) {
+    return (valor ?? '').split(' (')[0].trim();
+}
+
+// Una tarjeta por color: muestra, nombre, código hex y palabras clave
+function tarjetasColor(colores) {
+    return colores.map((c) => `
+        <article class="res-color">
+            <span class="res-color-muestra" style="background: ${c.hex}"></span>
+            <strong>${escapar(c.nombre)}</strong>
+            <span class="muted">${c.hex}</span>
+            <span class="muted">${escapar(c.claves)}</span>
+        </article>`).join('');
+}
+
+function pintarColores(rec) {
+    const nombre = nombreBase(rec.paletaColores);
+    const paleta = CATALOGO_PALETAS[nombre];
+    const panel = document.getElementById('tab-colores');
+
+    if (!paleta) {
+        panel.innerHTML = `
+            <h2>Paleta de colores</h2>
+            <p class="muted">Todavía no hay una paleta recomendada para este briefing.</p>`;
+        return;
+    }
+
+    panel.innerHTML = `
+        <h2>Paleta de colores recomendada: ${escapar(nombre)}</h2>
+        <p class="muted">Colores sugeridos según las respuestas del cliente.</p>
+
+        <h3 class="res-subtitulo">Paleta principal</h3>
+        <div class="res-colores">${tarjetasColor(paleta.principal)}</div>
+
+        <h3 class="res-subtitulo">Paleta secundaria</h3>
+        <div class="res-colores">${tarjetasColor(paleta.secundaria)}</div>
+
+        <div class="res-direccion">
+            <h3>Recomendación de uso</h3>
+            <p>${escapar(paleta.uso)}</p>
+        </div>`;
+}
 
 // ---------- Panel "Ver respuestas" ----------
 
@@ -168,6 +213,7 @@ async function iniciar() {
     ]);
     pintarRespuestas(contenido.ok ? contenido.secciones : [], resp.respuestas);
     pintarResumen(recomendacion);
+        if (recomendacion.ok) pintarColores(recomendacion.recomendacion);
 }
 
 iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));
