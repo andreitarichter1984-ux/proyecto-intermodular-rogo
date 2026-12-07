@@ -106,3 +106,55 @@ const CATALOGO_PALETAS = {
         uso: 'Usar negro y blanco como base y los grises para crear jerarquía. Elegir solo un color secundario como acento para que la identidad siga siendo sobria.',
     },
 };
+
+// Tipografía (Figma R04): 3 combinaciones de fuentes por cada tipo que puede recomendar el motor
+const CATALOGO_TIPOGRAFIAS = {
+    'Sans serif geométrica': {
+        combinaciones: [
+            { titulo: 'Montserrat', texto: 'Lora', rasgos: ['Moderna y legible', 'Buena legibilidad', 'Versátil y actual'] },
+            { titulo: 'Poppins', texto: 'Playfair Display', rasgos: ['Moderna y cercana', 'Contraste elegante', 'Ideal para títulos'] },
+            { titulo: 'Raleway', texto: 'Cormorant Garamond', rasgos: ['Moderna y sofisticada', 'Buena legibilidad', 'Estilo premium'] },
+        ],
+        orientacion: 'Combinar una sans serif geométrica para títulos con una serif cálida para mensajes destacados. Verificar licencias y legibilidad en tamaños pequeños.',
+    },
+    'Serif fina': {
+        combinaciones: [
+            { titulo: 'Playfair Display', texto: 'Lato', rasgos: ['Elegante y clásica', 'Gran contraste', 'Textos fáciles de leer'] },
+            { titulo: 'Cormorant Garamond', texto: 'Montserrat', rasgos: ['Refinada y ligera', 'Estilo editorial', 'Sensación premium'] },
+            { titulo: 'Libre Baskerville', texto: 'Source Sans 3', rasgos: ['Sobria y elegante', 'Muy legible', 'Equilibrada'] },
+        ],
+        orientacion: 'Usar la serif fina en títulos grandes, donde luce su detalle, y una sans serif sencilla para textos largos. Evitar la serif fina en tamaños muy pequeños.',
+    },
+    'Display expresiva': {
+        combinaciones: [
+            { titulo: 'Righteous', texto: 'Poppins', rasgos: ['Divertida y redondeada', 'Mucha personalidad', 'Textos claros'] },
+            { titulo: 'Abril Fatface', texto: 'Lato', rasgos: ['Impactante', 'Ideal para carteles', 'Contraste fuerte'] },
+            { titulo: 'Bebas Neue', texto: 'Montserrat', rasgos: ['Atrevida y compacta', 'Gran presencia', 'Moderna'] },
+        ],
+        orientacion: 'Reservar la display para el logotipo y titulares cortos, y acompañarla de una sans serif neutra para que el conjunto no resulte recargado.',
+    },
+    'Serif clásica': {
+        combinaciones: [
+            { titulo: 'Libre Baskerville', texto: 'Lato', rasgos: ['Tradicional y fiable', 'Buena legibilidad', 'Atemporal'] },
+            { titulo: 'Lora', texto: 'Raleway', rasgos: ['Clásica y cálida', 'Lectura cómoda', 'Toque actual'] },
+            { titulo: 'Merriweather', texto: 'Source Sans 3', rasgos: ['Sólida y seria', 'Pensada para pantalla', 'Muy legible'] },
+        ],
+        orientacion: 'Usar la serif clásica en títulos y textos destacados para transmitir confianza, y una sans serif para menús, botones y textos de apoyo.',
+    },
+    'Sans serif minimalista': {
+        combinaciones: [
+            { titulo: 'Inter', texto: 'Lora', rasgos: ['Limpia y neutra', 'Excelente en pantalla', 'Toque cálido'] },
+            { titulo: 'Work Sans', texto: 'Merriweather', rasgos: ['Sencilla y clara', 'Buena legibilidad', 'Equilibrada'] },
+            { titulo: 'DM Sans', texto: 'Playfair Display', rasgos: ['Discreta y actual', 'Contraste elegante', 'Versátil'] },
+        ],
+        orientacion: 'Mantener pocas variaciones de tamaño y peso, con mucho espacio en blanco. Una sola serif como acento basta para dar personalidad.',
+    },
+    'Caligráfica': {
+        combinaciones: [
+            { titulo: 'Dancing Script', texto: 'Lato', rasgos: ['Cercana y alegre', 'Trazo natural', 'Textos legibles'] },
+            { titulo: 'Great Vibes', texto: 'Raleway', rasgos: ['Elegante y fluida', 'Ideal para firmas', 'Sensación premium'] },
+            { titulo: 'Pacifico', texto: 'Poppins', rasgos: ['Desenfadada', 'Mucha personalidad', 'Moderna'] },
+        ],
+        orientacion: 'Usar la caligráfica solo en el logotipo o en palabras sueltas, nunca en textos largos, y combinarla con una sans serif clara.',
+    },
+};

@@ -112,6 +112,46 @@ function pintarColores(rec) {
             <p>${escapar(paleta.uso)}</p>
         </div>`;
 }
+// ---------- Pestaña Tipografía (Figma R04) ----------
+
+function pintarTipografia(rec, proyecto) {
+    const nombre = nombreBase(rec.tipografia);
+    const tipo = CATALOGO_TIPOGRAFIAS[nombre];
+    const panel = document.getElementById('tab-tipografia');
+
+    if (!tipo) {
+        panel.innerHTML = `
+            <h2>Tipografía</h2>
+            <p class="muted">Todavía no hay una tipografía recomendada para este briefing.</p>`;
+        return;
+    }
+
+    // Una tarjeta por combinación: "Aa", nombres, rasgos y el nombre del proyecto escrito con esas fuentes
+    const tarjetas = tipo.combinaciones.map((c) => `
+        <article class="res-tipo">
+            <span class="res-tipo-aa" style="font-family: '${c.titulo}'">Aa</span>
+            <strong class="res-tipo-nombre">${c.titulo} + ${c.texto}</strong>
+            <ul class="res-tipo-rasgos">
+                ${c.rasgos.map((r) => `<li>${escapar(r)}</li>`).join('')}
+            </ul>
+            <div class="res-tipo-muestra">
+                <strong style="font-family: '${c.titulo}'">${escapar(proyecto)}</strong>
+                <span style="font-family: '${c.texto}'">Así podría verse el texto de tu marca</span>
+            </div>
+        </article>`).join('');
+
+    panel.innerHTML = `
+        <h2>Tipografía recomendada: ${escapar(nombre)}</h2>
+        <p class="muted">Fuentes sugeridas según el estilo de marca y las preferencias del cliente.</p>
+
+        <h3 class="res-subtitulo">Combinaciones tipográficas sugeridas</h3>
+        <div class="res-tipos">${tarjetas}</div>
+
+        <div class="res-direccion">
+            <h3>Orientación</h3>
+            <p>${escapar(tipo.orientacion)}</p>
+        </div>`;
+}
 
 // ---------- Panel "Ver respuestas" ----------
 
@@ -213,7 +253,13 @@ async function iniciar() {
     ]);
     pintarRespuestas(contenido.ok ? contenido.secciones : [], resp.respuestas);
     pintarResumen(recomendacion);
-        if (recomendacion.ok) pintarColores(recomendacion.recomendacion);
+    if (recomendacion.ok) {
+        pintarColores(recomendacion.recomendacion);
+        pintarTipografia(recomendacion.recomendacion, proyecto?.nombre_logo ?? 'Tu marca');
+    }
 }
 
-iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));
+iniciar().catch((error) => {
+    console.error(error);   // el error real, para depurar en la Consola
+    mostrarError('No se pudo conectar con el servidor.');
+});
