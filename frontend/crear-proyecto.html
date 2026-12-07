@@ -91,6 +91,11 @@
                         </div>
                     </div>
 
+                    <div class="aviso-plan" id="aviso-plan" role="status" hidden>
+                        <p id="aviso-plan-texto"></p>
+                        <a href="planes.html">Ver planes</a>
+                    </div>
+
                     <div class="field">
                         <label for="descripcion">Descripción breve <span class="muted">(opcional)</span></label>
                         <textarea id="descripcion" rows="3" placeholder="Describe brevemente el proyecto y cualquier información inicial."></textarea>
@@ -133,7 +138,7 @@
                 <aside class="form-side">
                     <section class="side-info">
                         <h2>Tu briefing</h2>
-                        <p>ROGO generará un briefing estándar según el tipo de proyecto que elijas.</p>
+                        <p id="info-briefing">ROGO generará el briefing según tu plan.</p>
                         <ul>
                             <li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span>Preguntas estructuradas</li>
                             <li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span>Listo para compartir</li>
