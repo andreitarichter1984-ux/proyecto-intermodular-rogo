@@ -4095,3 +4095,17 @@ h3 {
     object-fit: cover;
     border-radius: var(--radius-sm);
 }
+
+/* ---------- Resultados: botones Atrás / Siguiente (Figma R02–R06) ---------- */
+.res-navegacion {
+    display: flex;
+    margin-top: var(--space-6);
+}
+
+.res-navegacion #res-siguiente {
+    margin-left: auto;
+}
+
+.res-navegacion [hidden] {
+    display: none;
+}

@@ -311,6 +311,10 @@ function cambiarPestana(nombre) {
     const numero = todas.findIndex((tab) => tab.dataset.tab === nombre) + 1;
     document.getElementById('res-progreso-texto').textContent = `Sección ${numero} de ${todas.length}`;
     document.getElementById('res-barra').style.width = `${(numero / todas.length) * 100}%`;
+
+    // Botones Atrás / Siguiente: escondidos en la primera y en la última sección
+    document.getElementById('res-atras').hidden = numero === 1;
+    document.getElementById('res-siguiente').hidden = numero === todas.length;
 }
 
 // ---------- Eventos ----------
@@ -326,6 +330,20 @@ document.getElementById('drawer-fondo').addEventListener('click', cerrarPanel);
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') cerrarPanel();
 });
+
+// Atrás / Siguiente: van a la pestaña de al lado (paso = -1 o +1)
+function moverPestana(paso) {
+    const todas = [...document.querySelectorAll('.res-tab')];
+    const actual = todas.findIndex((tab) => tab.classList.contains('active'));
+    const destino = todas[actual + paso];
+    if (destino) {
+        cambiarPestana(destino.dataset.tab);
+        document.querySelector('.res-tabs').scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+document.getElementById('res-atras').addEventListener('click', () => moverPestana(-1));
+document.getElementById('res-siguiente').addEventListener('click', () => moverPestana(1));
 
 // Al abrir la página, marcar la pestaña Resumen (sección 1)
 cambiarPestana('resumen');
