@@ -152,6 +152,55 @@ function pintarTipografia(rec, proyecto) {
             <p>${escapar(tipo.orientacion)}</p>
         </div>`;
 }
+// ---------- Pestaña Formas e iconos (Figma R05) ----------
+
+function pintarFormas(rec) {
+    const nombre = nombreBase(rec.estiloVisual);
+    const estilo = CATALOGO_FORMAS[nombre];
+    const panel = document.getElementById('tab-formas');
+
+    if (!estilo) {
+        panel.innerHTML = `
+            <h2>Formas e iconos</h2>
+            <p class="muted">Todavía no hay un estilo visual recomendado para este briefing.</p>`;
+        return;
+    }
+
+    // Las figuras se pintan con los colores de la paleta recomendada (si hay)
+    const paleta = CATALOGO_PALETAS[nombreBase(rec.paletaColores)];
+    const colores = paleta
+        ? [paleta.principal[0].hex, paleta.principal[1].hex, paleta.principal[3].hex]
+        : ['var(--primary)'];
+
+    const tarjetas = estilo.formas.map((f) => `
+        <article class="res-forma">
+            <div class="res-forma-dibujo">
+                ${f.piezas.map((p, i) => `<span class="forma forma-${p}" style="--c: ${colores[i % colores.length]}"></span>`).join('')}
+            </div>
+            <strong>${escapar(f.nombre)}</strong>
+            <ul class="res-tipo-rasgos">
+                ${f.rasgos.map((r) => `<li>${escapar(r)}</li>`).join('')}
+            </ul>
+        </article>`).join('');
+
+    const iconos = estilo.iconos.map((i) => `
+        <span class="res-icono-sugerido"><span class="icon" style="--icon: url('${rutaIcono(i)}')"></span></span>`).join('');
+
+    panel.innerHTML = `
+        <h2>Formas, iconos y elementos gráficos</h2>
+        <p class="muted">Elementos visuales recomendados para un estilo ${escapar(nombre.toLowerCase())}.</p>
+
+        <h3 class="res-subtitulo">Formas sugeridas</h3>
+        <div class="res-formas">${tarjetas}</div>
+
+        <h3 class="res-subtitulo">Iconos sugeridos</h3>
+        <div class="res-iconos">${iconos}</div>
+
+        <div class="res-direccion">
+            <h3>Criterio de diseño</h3>
+            <p>${escapar(estilo.criterio)}</p>
+        </div>`;
+}
 
 // ---------- Panel "Ver respuestas" ----------
 
@@ -256,6 +305,7 @@ async function iniciar() {
     if (recomendacion.ok) {
         pintarColores(recomendacion.recomendacion);
         pintarTipografia(recomendacion.recomendacion, proyecto?.nombre_logo ?? 'Tu marca');
+        pintarFormas(recomendacion.recomendacion);
     }
 }
 

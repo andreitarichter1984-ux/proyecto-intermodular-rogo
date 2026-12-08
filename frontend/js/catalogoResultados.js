@@ -158,3 +158,68 @@ const CATALOGO_TIPOGRAFIAS = {
         orientacion: 'Usar la caligráfica solo en el logotipo o en palabras sueltas, nunca en textos largos, y combinarla con una sans serif clara.',
     },
 };
+// Formas e iconos (Figma R05): según el estilo visual recomendado.
+// "piezas" son las figuras que se dibujan con CSS (clases .forma-circulo, .forma-hoja…);
+// "iconos" son nombres de archivos de img/icons.
+const CATALOGO_FORMAS = {
+    'Minimalista': {
+        formas: [
+            { nombre: 'Geometría pura', piezas: ['circulo', 'cuadrado'], rasgos: ['Orden', 'Claridad', 'Equilibrio'] },
+            { nombre: 'Líneas finas', piezas: ['linea', 'linea'], rasgos: ['Ligereza', 'Precisión', 'Sencillez'] },
+            { nombre: 'Espacio negativo', piezas: ['anillo'], rasgos: ['Aire', 'Calma', 'Elegancia'] },
+            { nombre: 'Bloques simples', piezas: ['cuadrado', 'cuadrado'], rasgos: ['Estructura', 'Firmeza', 'Modernidad'] },
+        ],
+        iconos: ['capas', 'diana', 'check', 'ojo', 'documento', 'columnas', 'enlace', 'estrella'],
+        criterio: 'Usar pocas formas, trazos finos y mucho espacio en blanco. Evitar adornos: cada elemento gráfico debe tener una función clara.',
+    },
+    'Moderno': {
+        formas: [
+            { nombre: 'Geometría precisa', piezas: ['cuadrado', 'triangulo'], rasgos: ['Precisión', 'Actualidad', 'Estructura'] },
+            { nombre: 'Formas redondeadas', piezas: ['redondeado', 'circulo'], rasgos: ['Amigable', 'Moderna', 'Equilibrio'] },
+            { nombre: 'Diagonales', piezas: ['rombo', 'linea'], rasgos: ['Dinamismo', 'Movimiento', 'Energía'] },
+            { nombre: 'Módulos', piezas: ['redondeado', 'redondeado'], rasgos: ['Sistema', 'Orden', 'Versátil'] },
+        ],
+        iconos: ['rayo', 'cohete', 'diana', 'capas', 'bombilla', 'compartir', 'enlace', 'ojo'],
+        criterio: 'Combinar geometría limpia con esquinas suaves y un grosor de trazo constante. Los iconos deben compartir la misma rejilla y estilo.',
+    },
+    'Elegante': {
+        formas: [
+            { nombre: 'Arcos', piezas: ['arco'], rasgos: ['Armonía', 'Sofisticación', 'Calma'] },
+            { nombre: 'Líneas finas', piezas: ['linea', 'linea'], rasgos: ['Delicadeza', 'Detalle', 'Lujo'] },
+            { nombre: 'Simetría', piezas: ['rombo', 'circulo'], rasgos: ['Equilibrio', 'Orden', 'Clase'] },
+            { nombre: 'Marcos', piezas: ['anillo'], rasgos: ['Exclusividad', 'Enfoque', 'Atemporal'] },
+        ],
+        iconos: ['corona', 'estrella', 'gota', 'diana', 'escudo', 'ojo', 'corazon', 'sol'],
+        criterio: 'Preferir trazos finos, proporciones cuidadas y composiciones simétricas. Usar los adornos con moderación para mantener la sensación premium.',
+    },
+    'Creativo': {
+        formas: [
+            { nombre: 'Formas orgánicas', piezas: ['blob', 'circulo'], rasgos: ['Expresión', 'Libertad', 'Cercanía'] },
+            { nombre: 'Contraste de tamaños', piezas: ['circulo', 'redondeado'], rasgos: ['Ritmo', 'Sorpresa', 'Energía'] },
+            { nombre: 'Formas libres', piezas: ['hoja', 'blob'], rasgos: ['Originalidad', 'Juego', 'Movimiento'] },
+            { nombre: 'Collage', piezas: ['triangulo', 'circulo'], rasgos: ['Atrevido', 'Dinámico', 'Diferente'] },
+        ],
+        iconos: ['bombilla', 'rayo', 'estrella', 'sonrisa', 'corazon', 'cohete', 'sol', 'lapiz'],
+        criterio: 'Mezclar formas libres y colores con contraste para dar personalidad. Mantener un mismo grosor de trazo para que el conjunto no se vea desordenado.',
+    },
+    'Artesanal': {
+        formas: [
+            { nombre: 'Formas orgánicas', piezas: ['blob', 'circulo'], rasgos: ['Naturaleza', 'Autenticidad', 'Cercanía'] },
+            { nombre: 'Formas redondeadas', piezas: ['redondeado', 'circulo'], rasgos: ['Amigable', 'Cálida', 'Equilibrio'] },
+            { nombre: 'Geometría suave', piezas: ['arco', 'arco'], rasgos: ['Estabilidad', 'Sencillez', 'Calma'] },
+            { nombre: 'Formas botánicas', piezas: ['hoja', 'hoja'], rasgos: ['Natural', 'Fresca', 'Versátil'] },
+        ],
+        iconos: ['hoja', 'sol', 'gota', 'corazon', 'sonrisa', 'persona', 'packaging', 'estrella'],
+        criterio: 'Priorizar trazos sencillos, formas orgánicas y símbolos inspirados en la naturaleza y el origen del producto. Evitar detalles finos en tamaños pequeños.',
+    },
+    'Clásico': {
+        formas: [
+            { nombre: 'Simetría', piezas: ['rombo', 'rombo'], rasgos: ['Orden', 'Confianza', 'Tradición'] },
+            { nombre: 'Arcos', piezas: ['arco'], rasgos: ['Solidez', 'Herencia', 'Armonía'] },
+            { nombre: 'Marcos', piezas: ['anillo'], rasgos: ['Sello', 'Calidad', 'Atemporal'] },
+            { nombre: 'Geometría equilibrada', piezas: ['cuadrado', 'circulo'], rasgos: ['Estabilidad', 'Seriedad', 'Claridad'] },
+        ],
+        iconos: ['escudo', 'corona', 'edificio', 'estrella', 'diana', 'documento', 'check', 'persona'],
+        criterio: 'Usar composiciones centradas y simétricas, con sellos y marcos como recurso gráfico. Mantener los iconos sobrios y de trazo uniforme.',
+    },
+};

@@ -3939,3 +3939,78 @@ h3 {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Resultados: pestaña Formas e iconos (Figma R05) ---------- */
+.res-formas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.res-forma {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.res-forma-dibujo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 110px;
+    margin-bottom: var(--space-2);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+}
+
+/* Figuras dibujadas solo con CSS. El color llega en la variable --c */
+.forma {
+    display: block;
+    width: 52px;
+    height: 52px;
+    background: var(--c);
+}
+
+.forma-circulo { border-radius: 50%; }
+.forma-cuadrado { border-radius: 4px; }
+.forma-redondeado { border-radius: 16px; }
+.forma-arco { width: 44px; height: 60px; border-radius: 22px 22px 0 0; }
+.forma-hoja { border-radius: 0 100% 0 100%; }
+.forma-blob { width: 64px; border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+.forma-triangulo { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.forma-rombo { width: 40px; height: 40px; border-radius: 4px; transform: rotate(45deg); }
+.forma-anillo { border-radius: 50%; background: transparent; border: 8px solid var(--c); }
+.forma-linea { width: 70px; height: 6px; border-radius: 3px; }
+
+.res-iconos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.res-icono-sugerido {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+.res-icono-sugerido .icon {
+    width: 24px;
+    height: 24px;
+}
+
+@media (max-width: 760px) {
+    .res-formas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
