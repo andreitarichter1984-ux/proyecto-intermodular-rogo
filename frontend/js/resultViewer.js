@@ -202,6 +202,69 @@ function pintarFormas(rec) {
         </div>`;
 }
 
+// ---------- Pestaña Estilo visual (Figma R03) ----------
+
+// Foto encima del moodboard. Si no carga (sin internet o enlace roto), se borra sola
+// y debajo se ve el moodboard de colores.
+function foto(url, texto) {
+    return url
+        ? `<img class="res-foto" src="${escapar(url)}" alt="${escapar(texto)}" loading="lazy" onerror="this.remove()">`
+        : '';
+}
+
+function pintarEstilo(rec) {
+    const nombre = nombreBase(rec.estiloVisual);
+    const estilos = CATALOGO_ESTILOS[nombre];
+    const panel = document.getElementById('tab-estilo');
+
+    if (!estilos) {
+        panel.innerHTML = `
+            <h2>Estilo visual</h2>
+            <p class="muted">Todavía no hay un estilo visual recomendado para este briefing.</p>`;
+        return;
+    }
+
+    // Los 10 colores de la paleta recomendada (principal + secundaria), o el morado de la app si no hay
+    const paleta = CATALOGO_PALETAS[nombreBase(rec.paletaColores)];
+    const colores = paleta
+        ? [...paleta.principal, ...paleta.secundaria].map((c) => c.hex)
+        : ['var(--primary)', 'var(--primary-soft)', 'var(--border)'];
+    const color = (i) => colores[i % colores.length];
+
+    // Cada tarjeta: mini moodboard con la paleta y, encima, la foto (si la hay)
+    const tarjetas = estilos.map((e, i) => `
+        <article class="res-estilo">
+            <div class="res-mood">
+                <span style="background: ${color(i)}"></span>
+                <span style="background: ${color(i + 1)}"></span>
+                <span style="background: ${color(i + 3)}"></span>
+                ${foto(e.imagen, e.nombre)}
+            </div>
+            <strong>${escapar(e.nombre)}</strong>
+            <span class="muted">✓ ${escapar(e.claves)}</span>
+        </article>`).join('');
+
+    // Referencias: degradado de la paleta con un icono y, encima, la foto (si la hay)
+    const iconos = CATALOGO_FORMAS[nombre]?.iconos ?? [];
+    const fotos = CATALOGO_REFERENCIAS[nombre] ?? [];
+    const referencias = iconos.slice(0, 6).map((icono, i) => `
+        <div class="res-referencia" style="background: linear-gradient(135deg, ${color(i)}, ${color(i + 5)})">
+            <span class="res-icono-sugerido"><span class="icon" style="--icon: url('${rutaIcono(icono)}')"></span></span>
+            ${foto(fotos[i], `Referencia visual ${i + 1}`)}
+        </div>`).join('');
+
+    panel.innerHTML = `
+        <h2>Estilo visual recomendado: ${escapar(nombre)}</h2>
+        <p class="muted">Dirección estética sugerida según las respuestas del cliente.</p>
+
+        <h3 class="res-subtitulo">Estilos que mejor se ajustan</h3>
+        <div class="res-estilos">${tarjetas}</div>
+
+        <h3 class="res-subtitulo">Referencias visuales</h3>
+        <div class="res-referencias">${referencias}</div>
+        <p class="muted res-nota">Referencias de inspiración inicial, no una propuesta final de identidad. Fotos: Unsplash.</p>`;
+}
+
 // ---------- Panel "Ver respuestas" ----------
 
 function textoRespuesta(r) {
@@ -306,6 +369,7 @@ async function iniciar() {
         pintarColores(recomendacion.recomendacion);
         pintarTipografia(recomendacion.recomendacion, proyecto?.nombre_logo ?? 'Tu marca');
         pintarFormas(recomendacion.recomendacion);
+        pintarEstilo(recomendacion.recomendacion);
     }
 }
 

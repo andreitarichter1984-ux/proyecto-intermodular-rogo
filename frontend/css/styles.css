@@ -4014,3 +4014,84 @@ h3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* ---------- Resultados: pestaña Estilo visual (Figma R03) ---------- */
+.res-estilos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.res-estilo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-caption);
+}
+
+.res-estilo strong {
+    font-size: var(--fs-small);
+}
+
+/* Mini moodboard: el primer bloque ocupa las dos filas de la izquierda */
+.res-mood {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--space-1);
+    height: 120px;
+    margin-bottom: var(--space-2);
+}
+
+.res-mood span {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.res-mood span:first-child {
+    grid-row: span 2;
+}
+
+.res-referencias {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.res-referencia {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+@media (max-width: 760px) {
+    .res-estilos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .res-referencias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Fotos de Estilo visual: tapan el moodboard o el degradado; si no cargan, se ve lo de debajo */
+.res-mood,
+.res-referencia {
+    position: relative;
+    overflow: hidden;
+}
+
+.res-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}

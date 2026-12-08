@@ -223,3 +223,57 @@ const CATALOGO_FORMAS = {
         criterio: 'Usar composiciones centradas y simétricas, con sellos y marcos como recurso gráfico. Mantener los iconos sobrios y de trazo uniforme.',
     },
 };
+
+// Estilo visual (Figma R03): 4 estilos cercanos al recomendado, con dos palabras clave cada uno.
+// En vez de fotos (las de Figma son de stock), la app dibuja un mini moodboard con la paleta del cliente.
+const CATALOGO_ESTILOS = {
+    'Minimalista': [
+        { nombre: 'Minimalista puro', claves: 'Espacio en blanco · Orden' },
+        { nombre: 'Escandinavo', claves: 'Luz · Calidez' },
+        { nombre: 'Monocromo', claves: 'Contraste · Sobriedad' },
+        { nombre: 'Geométrico limpio', claves: 'Precisión · Estructura' },
+    ],
+    'Moderno': [
+        { nombre: 'Moderno y limpio', claves: 'Líneas limpias · Contemporáneo' },
+        { nombre: 'Tecnológico', claves: 'Innovación · Precisión' },
+        { nombre: 'Flat colorido', claves: 'Color · Simplicidad' },
+        { nombre: 'Corporativo actual', claves: 'Confianza · Claridad' },
+    ],
+    'Elegante': [
+        { nombre: 'Lujo discreto', claves: 'Detalles finos · Premium' },
+        { nombre: 'Editorial', claves: 'Tipografía · Composición' },
+        { nombre: 'Art déco', claves: 'Simetría · Glamour' },
+        { nombre: 'Clásico refinado', claves: 'Atemporal · Sobrio' },
+    ],
+    'Creativo': [
+        { nombre: 'Expresivo', claves: 'Color · Personalidad', imagen: 'https://images.unsplash.com/photo-1532540983331-3260f8487880?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Ilustrado', claves: 'Dibujo · Cercanía', imagen: 'https://images.unsplash.com/photo-1611150257812-e2296b43202b?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Collage', claves: 'Mezcla · Sorpresa', imagen: 'https://images.unsplash.com/photo-1697224687385-5a6263118fbc?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Pop', claves: 'Energía · Atrevimiento', imagen: 'https://images.unsplash.com/photo-1756421637139-3f717f5e8410?w=800&q=60&auto=format&fit=crop' },
+    ],
+    'Artesanal': [
+        { nombre: 'Natural y orgánico', claves: 'Texturas naturales · Botánica' },
+        { nombre: 'Minimalista cálido', claves: 'Simplicidad · Espacios amplios' },
+        { nombre: 'Rústico', claves: 'Madera · Tradición' },
+        { nombre: 'Hecho a mano', claves: 'Trazos · Autenticidad' },
+    ],
+    'Clásico': [
+        { nombre: 'Tradicional', claves: 'Herencia · Confianza' },
+        { nombre: 'Vintage', claves: 'Nostalgia · Carácter' },
+        { nombre: 'Institucional', claves: 'Seriedad · Solidez' },
+        { nombre: 'Heráldico', claves: 'Sellos · Prestigio' },
+    ],
+};
+
+// Fotos de referencia (Unsplash) por estilo: 6 enlaces cada uno.
+// Si un estilo no tiene fotos (o no cargan), se ven los degradados de la paleta.
+const CATALOGO_REFERENCIAS = {
+    'Creativo': [
+        'https://images.unsplash.com/photo-1613463639651-4aca3f3dd83e?w=800&q=60&auto=format&fit=crop',  // creative studio
+        'https://images.unsplash.com/photo-1716147182002-8a6b1430a760?w=800&q=60&auto=format&fit=crop',  // pastel colors
+        'https://images.unsplash.com/photo-1665933078635-0a7cd3487bf3?w=800&q=60&auto=format&fit=crop',  // bakery colorful
+        'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=60&auto=format&fit=crop',  // art supplies
+        'https://images.unsplash.com/photo-1669328598481-2d514b77c771?w=800&q=60&auto=format&fit=crop',  // colorful pattern
+        'https://images.unsplash.com/photo-1780736309258-2587e2821123?w=800&q=60&auto=format&fit=crop',  // handmade
+    ],
+};
