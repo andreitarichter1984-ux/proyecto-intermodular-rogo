@@ -300,6 +300,55 @@ if ($accion === 'list') {
     responder(200, ['ok' => true, 'briefings' => $stmt->fetchAll()]);
 }
 
+// Respuestas del cliente, con el texto de cada opción (pantalla Resultados)
+if ($accion === 'respuestas') {
+    $idProyecto = (int) ($_GET['id_proyecto'] ?? 0);
+    proyectoDelUsuario($pdo, $idProyecto, $usuarioId, $condicionAccesoBriefing);
+
+    // El briefing del proyecto
+    $stmt = $pdo->prepare(
+        'SELECT id, tipo_briefing, estado FROM briefing WHERE id_proyecto = ? ORDER BY id DESC LIMIT 1'
+    );
+    $stmt->execute([$idProyecto]);
+    $briefing = $stmt->fetch();
+    if (!$briefing) {
+        fallo(404, 'Este proyecto todavía no tiene briefing.');
+    }
+
+    // Las respuestas guardadas
+    $stmt = $pdo->prepare('SELECT id_pregunta, valor FROM respuesta WHERE id_briefing = ? ORDER BY id_pregunta');
+    $stmt->execute([$briefing['id']]);
+    $filas = $stmt->fetchAll();
+
+    // Consulta preparada para traducir el número de cada opción a su texto
+    $stmtOpcion = $pdo->prepare('SELECT texto FROM opciones_pregunta WHERE id = ?');
+
+    $respuestas = [];
+    foreach ($filas as $fila) {
+        $valor = json_decode($fila['valor'] ?? '', true);
+        if (!is_array($valor)) {
+            $valor = ['opciones' => [], 'texto' => $fila['valor'] ?? ''];
+        }
+
+        $opciones = [];
+        foreach ($valor['opciones'] ?? [] as $idOpcion) {
+            $stmtOpcion->execute([(int) $idOpcion]);
+            $texto = $stmtOpcion->fetchColumn();
+            if ($texto !== false) {
+                $opciones[] = $texto;
+            }
+        }
+
+        $respuestas[] = [
+            'id_pregunta' => (int) $fila['id_pregunta'],
+            'opciones'    => $opciones,
+            'texto'       => $valor['texto'] ?? '',
+        ];
+    }
+
+    responder(200, ['ok' => true, 'briefing' => $briefing, 'respuestas' => $respuestas]);
+}
+
 // Contenido del briefing por secciones, para que el diseñador lo revise antes de generar el enlace
 if ($accion === 'contenido') {
     $tipo = $_GET['tipo_briefing'] ?? 'completo';

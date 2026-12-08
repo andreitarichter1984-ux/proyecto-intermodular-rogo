@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROGO · Resultados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Poppins:wght@400;700&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;700&family=Merriweather:wght@400;700&family=Work+Sans:wght@400;700&family=DM+Sans:wght@400;700&family=Dancing+Script:wght@400;700&family=Righteous&family=Abril+Fatface&family=Bebas+Neue&family=Great+Vibes&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="img/logo.svg" alt="Soluciones ROGO" class="brand-img">
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <a href="dashboard.html" class="nav-link"><span class="icon"
+                    style="--icon:url('../img/icons/inicio.svg')"></span>Inicio</a>
+            <a href="proyectos.html" class="nav-link"><span class="icon"
+                    style="--icon:url('../img/icons/proyectos.svg')"></span>Proyectos</a>
+            <a href="briefings.html" class="nav-link"><span class="icon"
+                    style="--icon:url('../img/icons/briefings.svg')"></span>Briefings</a>
+            <a href="clientes.html" class="nav-link"><span class="icon"
+                    style="--icon:url('../img/icons/clientes.svg')"></span>Clientes</a>
+            <a href="#" class="nav-link active" aria-current="page"><span class="icon"
+                    style="--icon:url('../img/icons/resultados.svg')"></span>Resultados</a>
+        </nav>
+
+        <div class="plan-card">
+            <strong>Plan <span id="user-plan">—</span></strong>
+            <a class="plan-link" href="planes.html">Gestionar plan</a>
+        </div>
+
+        <div class="user-box">
+            <span class="avatar" id="user-initials">…</span>
+            <div class="user-box-text">
+                <strong id="user-name-side">…</strong>
+                <span class="muted">Diseñador</span>
+            </div>
+            <button id="logout" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">Salir</button>
+        </div>
+    </aside>
+
+    <div class="dash-main">
+        <header class="topbar">
+            <span class="muted" id="user-name-top"></span>
+            <span class="avatar" id="user-initials-top">…</span>
+        </header>
+
+        <main class="content">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="briefings.html">Briefings</a><span aria-hidden="true">›</span><span
+                    id="miga-proyecto">…</span><span aria-hidden="true">›</span><strong>Resultados</strong>
+            </nav>
+
+            <!-- Pantalla R01: resultados del briefing -->
+            <div class="dash-head">
+                <div>
+                    <h1>Resultados del briefing</h1>
+                    <p class="muted dash-sub">Análisis de las respuestas del cliente y recomendaciones generadas por
+                        ROGO.</p>
+                </div>
+            </div>
+
+            <section class="res-proyecto">
+                <div class="cliente-celda">
+                    <span class="avatar avatar-soft" id="res-iniciales">…</span>
+                    <div class="cliente-texto">
+                        <strong id="res-nombre">…</strong>
+                        <span class="muted" id="res-detalle"></span>
+                    </div>
+                </div>
+                <button type="button" class="btn-secundario" id="ver-respuestas">Ver respuestas</button>
+            </section>
+
+            <nav class="res-tabs" aria-label="Secciones de los resultados">
+                <button type="button" class="res-tab active" data-tab="resumen">Resumen</button>
+                <button type="button" class="res-tab" data-tab="colores">Colores</button>
+                <button type="button" class="res-tab" data-tab="estilo">Estilo visual</button>
+                <button type="button" class="res-tab" data-tab="tipografia">Tipografía</button>
+                <button type="button" class="res-tab" data-tab="formas">Formas e iconos</button> <button type="button"
+                    class="res-tab" data-tab="pdf">Informe en PDF</button>
+                <span class="res-progreso">
+                    <span id="res-progreso-texto">Sección 1 de 6</span>
+                    <span class="res-barra"><span class="res-barra-relleno" id="res-barra"></span></span>
+                </span>
+            </nav>
+
+            <!-- Pestaña Resumen -->
+            <section class="res-panel" id="tab-resumen">
+                <h2>Resumen del análisis</h2>
+                <p class="muted">Síntesis de las respuestas del cliente y orientación inicial para el diseño.</p>
+
+                <div class="res-tarjetas" id="res-tarjetas"></div>
+
+                <div class="res-direccion">
+                    <h3>Dirección creativa sugerida</h3>
+                    <p id="res-direccion"></p>
+                </div>
+
+                <div class="res-porque">
+                    <h3>Por qué estas recomendaciones</h3>
+                    <ul id="res-porque"></ul>
+                </div>
+            </section>
+            <!-- Pestañas R02–R05: el contenido lo pinta resultViewer.js -->
+            <section class="res-panel" id="tab-colores" hidden>
+                <h2>Colores</h2>
+            </section>
+            <section class="res-panel" id="tab-estilo" hidden>
+                <h2>Estilo visual</h2>
+            </section>
+            <section class="res-panel" id="tab-tipografia" hidden>
+                <h2>Tipografía</h2>
+            </section>
+            <section class="res-panel" id="tab-formas" hidden>
+                <h2>Formas e iconos</h2>
+            </section>
+
+            <!-- Pestaña Informe en PDF -->
+            <section class="res-panel" id="tab-pdf" hidden>
+                <h2>Informe en PDF</h2>
+                <p class="muted">Incluye las respuestas del cliente y las recomendaciones con su explicación.</p>
+                <button type="button" class="btn-primary" disabled title="Próximamente">↓ Descargar informe en
+                    PDF</button>
+                <p class="muted res-nota">La descarga estará disponible muy pronto.</p>
+            </section>
+            
+            <!-- Botones para pasar de una sección a otra (Figma R02–R06) -->
+            <div class="res-navegacion">
+                <button type="button" class="btn-outline" id="res-atras">← Atrás</button>
+                <button type="button" class="btn-primary" id="res-siguiente">Siguiente →</button>
+            </div>
+            <p class="muted" id="dash-error" hidden></p>
+        </main>
+    </div>
+
+    <!-- Panel lateral "Respuestas del cliente" -->
+    <div class="drawer-fondo" id="drawer-fondo" hidden></div>
+    <aside class="drawer" id="drawer" aria-labelledby="drawer-titulo" hidden>
+        <div class="drawer-cabecera">
+            <h2 id="drawer-titulo">Respuestas del cliente</h2>
+            <button type="button" class="drawer-cerrar" id="drawer-cerrar" aria-label="Cerrar">×</button>
+        </div>
+        <div class="res-respuestas" id="lista-respuestas"></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="js/comun.js"></script>
+    <script src="js/catalogoResultados.js"></script>
+    <script src="js/resultViewer.js"></script>
+</body>
+
+</html>
