@@ -251,19 +251,7 @@ function comprobarTipoPermitido(string $tipo, int $nivelMaximo): void
     }
 }
 
-function proyectoDelUsuario(PDO $pdo, int $idProyecto, int $usuarioId, string $condicionAccesoBriefing): array
-{
-    $stmt = $pdo->prepare(
-        'SELECT id, nombre_logo, estado FROM proyecto
-         WHERE id = ? AND ' . $condicionAccesoBriefing
-    );
-    $stmt->execute([$idProyecto, $usuarioId]);
-    $proyecto = $stmt->fetch();
-    if (!$proyecto) {
-        fallo(404, 'Proyecto no encontrado.');
-    }
-    return $proyecto;
-}
+require_once __DIR__ . '/../includes/proyectos.php';
 
 if ($accion === 'enlace') {
     $idProyecto = (int) ($_GET['id_proyecto'] ?? 0);
