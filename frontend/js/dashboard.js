@@ -76,6 +76,11 @@ function pintarConProyectos(proyectos) {
         document.getElementById('notice-title').textContent =
             `${ultimo.cliente || ultimo.nombre_logo} ha completado su briefing`;
         document.getElementById('notice').hidden = false;
+
+        // Al pulsar "Ver resultados", abre los resultados de ese proyecto
+        document.getElementById('notice-ver').addEventListener('click', () => {
+            window.location.href = `resultados.html?id=${ultimo.id}`;
+        });
     }
 
     // Actividad reciente: se deduce de los proyectos más recientes.

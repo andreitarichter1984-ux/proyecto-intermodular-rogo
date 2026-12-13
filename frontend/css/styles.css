@@ -4136,6 +4136,10 @@ h3 {
     object-fit: cover;
     border-radius: var(--radius-sm);
 }
+/* ---------- Resultados: botón Descargar informe en PDF ---------- */
+#btn-pdf {
+    margin-top: var(--space-4);
+}
 
 /* ---------- Resultados: botones Atrás / Siguiente (Figma R02–R06) ---------- */
 .res-navegacion {

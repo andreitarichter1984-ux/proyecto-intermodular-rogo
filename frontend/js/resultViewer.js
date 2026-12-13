@@ -364,6 +364,10 @@ async function iniciar() {
         return;
     }
 
+        // Enlace del botón "Descargar informe en PDF" (lo genera ExportController con Dompdf)
+    document.getElementById('btn-pdf').href =
+        `../backend/controllers/ExportController.php?action=pdf&id_proyecto=${id}`;
+
     // 1) El proyecto (de la lista de briefings) y las respuestas, a la vez
     const [lista, resp] = await Promise.all([
         pedir(`${API_BRIEFINGS}?action=list`),
