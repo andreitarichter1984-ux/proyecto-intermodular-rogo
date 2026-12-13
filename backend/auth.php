@@ -23,7 +23,7 @@ function verificarContrasena(PDO $pdo, array $usuario, string $contrasena): bool
     // Compatibilidad con cuentas antiguas que almacenaban SHA-256.
     if (preg_match('/^[a-f0-9]{64}$/i', (string) $usuario['contrasena'])
         && hash_equals(strtolower($usuario['contrasena']), hash('sha256', $contrasena))) {
-        $actualizar = $pdo->prepare('UPDATE Usuario SET contrasena = ? WHERE id = ?');
+        $actualizar = $pdo->prepare('UPDATE usuario SET contrasena = ? WHERE id = ?');
         $actualizar->execute([password_hash($contrasena, PASSWORD_DEFAULT), (int) $usuario['id']]);
         return true;
     }
@@ -66,7 +66,7 @@ try {
                 responder(400, ['ok' => false, 'error' => 'La contraseña debe tener al menos 8 caracteres.']);
             }
 
-            $comprobar = $pdo->prepare('SELECT id FROM Usuario WHERE email = ? LIMIT 1');
+            $comprobar = $pdo->prepare('SELECT id FROM usuario WHERE email = ? LIMIT 1');
             $comprobar->execute([$email]);
             if ($comprobar->fetch()) {
                 responder(409, ['ok' => false, 'error' => 'Ya existe una cuenta con ese correo.']);
@@ -75,7 +75,7 @@ try {
             // El plan contratado comienza en Basic (id_plan=1).
             // La prueba Premium finaliza automáticamente 30 días después.
             $insertar = $pdo->prepare(
-                "INSERT INTO Usuario
+                "INSERT INTO usuario
                     (id_plan, nombre, email, contrasena, rol, activo, fecha_fin_prueba)
                  VALUES
                     (1, ?, ?, ?, 'disenador', 1, DATE_ADD(NOW(), INTERVAL 30 DAY))"
@@ -110,7 +110,7 @@ try {
 
             $consulta = $pdo->prepare(
                 'SELECT id, nombre, email, contrasena, rol, activo
-                 FROM Usuario WHERE email = ? LIMIT 1'
+                 FROM usuario WHERE email = ? LIMIT 1'
             );
             $consulta->execute([$email]);
             $usuario = $consulta->fetch(PDO::FETCH_ASSOC);
@@ -145,7 +145,7 @@ try {
             $usuarioId = (int) $_SESSION['usuario_id'];
             $consulta = $pdo->prepare(
                 'SELECT id, nombre, email, rol, activo
-                 FROM Usuario WHERE id = ? LIMIT 1'
+                 FROM usuario WHERE id = ? LIMIT 1'
             );
             $consulta->execute([$usuarioId]);
             $usuario = $consulta->fetch(PDO::FETCH_ASSOC);

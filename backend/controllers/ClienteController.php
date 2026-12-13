@@ -24,7 +24,7 @@ $accion = $_GET['action'] ?? 'list';
 
 // Comprobar que el usuario es diseñador
 $stmt = $pdo->prepare(
-    'SELECT rol FROM Usuario WHERE id = ? AND activo = 1'
+    'SELECT rol FROM usuario WHERE id = ? AND activo = 1'
 );
 
 $stmt->execute([$usuarioId]);
@@ -56,8 +56,8 @@ if ($accion === 'list') {
             c.empresa,
             COUNT(p.id) AS num_proyectos,
             MIN(p.fecha_creacion) AS fecha_alta
-         FROM Cliente c
-         INNER JOIN Proyecto p
+         FROM cliente c
+         INNER JOIN proyecto p
             ON p.id_cliente = c.id
          WHERE p.id_disenador = ?
          GROUP BY c.id
@@ -104,7 +104,7 @@ if ($accion === 'update') {
 
     // Comprobar que el cliente tiene algún proyecto de esta diseñadora
     $stmt = $pdo->prepare(
-        'SELECT COUNT(*) FROM Proyecto WHERE id_cliente = ? AND id_disenador = ?'
+        'SELECT COUNT(*) FROM proyecto WHERE id_cliente = ? AND id_disenador = ?'
     );
     $stmt->execute([$id, $usuarioId]);
 
@@ -121,7 +121,7 @@ if ($accion === 'update') {
 
     // Guardar los cambios del cliente
     $stmt = $pdo->prepare(
-        'UPDATE Cliente
+        'UPDATE cliente
             SET nombre = ?, email = ?, telefono = ?, empresa = ?
           WHERE id = ?'
     );

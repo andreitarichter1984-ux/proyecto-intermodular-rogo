@@ -21,7 +21,7 @@ try {
     if ($accion === 'list') {
         $consulta = $pdo->query(
             'SELECT id, nombre, descripcion, precio_mensual, nivel_briefing
-             FROM Plan ORDER BY id ASC'
+             FROM plan ORDER BY id ASC'
         );
         $planes = $consulta->fetchAll(PDO::FETCH_ASSOC);
 

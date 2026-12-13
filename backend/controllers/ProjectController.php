@@ -21,7 +21,7 @@ $pdo= getConnection();
 $usuarioId = (int) $_SESSION['usuario_id'];
 
 // Recuperar el rol y comprobar que la cuenta sigue activa.
-$stmtUsuario = $pdo->prepare('SELECT rol FROM Usuario WHERE id = ? AND activo = 1');
+$stmtUsuario = $pdo->prepare('SELECT rol FROM usuario WHERE id = ? AND activo = 1');
 $stmtUsuario->execute([$usuarioId]);
 $usuarioActual = $stmtUsuario->fetch(PDO::FETCH_ASSOC);
 
@@ -47,8 +47,8 @@ if($accion=='list'){
     $stmt = $pdo->prepare(
         'SELECT p.id, p.nombre_logo, p.descripcion, p.sector, p.estilo, p.estado,
                 p.fecha_creacion, c.nombre AS cliente
-         FROM Proyecto p
-         LEFT JOIN Cliente c ON c.id = p.id_cliente
+         FROM proyecto p
+         LEFT JOIN cliente c ON c.id = p.id_cliente
          WHERE ' . $condicionAccesoProyecto . '
          ORDER BY p.fecha_creacion DESC'
     );
@@ -91,7 +91,7 @@ if ($accion === 'create') {
 
         // Rol del usuario
         $stmt = $pdo->prepare(
-            'SELECT rol FROM Usuario WHERE id = ? AND activo = 1'
+            'SELECT rol FROM usuario WHERE id = ? AND activo = 1'
         );
         $stmt->execute([$usuarioId]);
         $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -113,7 +113,7 @@ if ($accion === 'create') {
 
         // Crear cliente
         $stmt = $pdo->prepare(
-            'INSERT INTO Cliente (nombre, email, telefono, empresa)
+            'INSERT INTO cliente (nombre, email, telefono, empresa)
              VALUES (?, ?, ?, ?)'
         );
 
@@ -128,7 +128,7 @@ if ($accion === 'create') {
 
         // Crear proyecto relacionado con el cliente
         $stmt = $pdo->prepare(
-            'INSERT INTO Proyecto
+            'INSERT INTO proyecto
              (id_usuario, id_disenador, id_cliente,
               nombre_logo, descripcion, colores,
               sector, estilo, referencias, estado)
@@ -201,8 +201,8 @@ if ($accion === 'detail') {
             c.email AS cliente_email,
             c.telefono AS cliente_telefono,
             c.empresa AS cliente_empresa
-         FROM Proyecto p
-         LEFT JOIN Cliente c ON c.id = p.id_cliente
+         FROM proyecto p
+         LEFT JOIN cliente c ON c.id = p.id_cliente
          WHERE p.id = ?
          AND ' . $condicionAccesoProyecto
     );
@@ -255,8 +255,8 @@ if ($accion === 'update') {
                     c.email AS cliente_email,
                     c.telefono AS cliente_telefono,
                     c.empresa AS cliente_empresa
-             FROM Proyecto p
-             LEFT JOIN Cliente c ON c.id = p.id_cliente
+             FROM proyecto p
+             LEFT JOIN cliente c ON c.id = p.id_cliente
              WHERE p.id = ?
              AND ' . $condicionAccesoProyecto
         );
@@ -315,7 +315,7 @@ if ($accion === 'update') {
 
         // Actualizar cliente
         $stmt = $pdo->prepare(
-            'UPDATE Cliente
+            'UPDATE cliente
              SET nombre = ?, email = ?, telefono = ?, empresa = ?
              WHERE id = ?'
         );
@@ -330,7 +330,7 @@ if ($accion === 'update') {
 
         // Actualizar proyecto
         $stmt = $pdo->prepare(
-            'UPDATE Proyecto
+            'UPDATE proyecto
              SET nombre_logo = ?,
                  descripcion = ?,
                  colores = ?,

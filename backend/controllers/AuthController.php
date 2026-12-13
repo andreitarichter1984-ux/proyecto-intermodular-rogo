@@ -64,7 +64,7 @@ try {
 
         $stmt = $pdo->prepare(
             'SELECT id, nombre, email, rol, activo
-             FROM Usuario
+             FROM usuario
              WHERE id = ?
              LIMIT 1'
         );
@@ -119,7 +119,7 @@ try {
 
         $stmt = $pdo->prepare(
             'SELECT id, nombre, email, contrasena, rol, activo
-             FROM Usuario
+             FROM usuario
              WHERE email = ?
              LIMIT 1'
         );
@@ -139,7 +139,7 @@ try {
             $contrasenaCorrecta = hash_equals(strtolower($hashGuardado), hash('sha256', $contrasena));
             if ($contrasenaCorrecta) {
                 $nuevoHash = password_hash($contrasena, PASSWORD_DEFAULT);
-                $actualizar = $pdo->prepare('UPDATE Usuario SET contrasena = ? WHERE id = ?');
+                $actualizar = $pdo->prepare('UPDATE usuario SET contrasena = ? WHERE id = ?');
                 $actualizar->execute([$nuevoHash, (int) $usuario['id']]);
             }
         }
@@ -173,7 +173,7 @@ try {
             responder(['ok' => false, 'error' => 'La contraseña debe tener al menos 8 caracteres, una mayúscula y un número.'], 400);
         }
 
-        $comprobar = $pdo->prepare('SELECT id FROM Usuario WHERE email = ? LIMIT 1');
+        $comprobar = $pdo->prepare('SELECT id FROM usuario WHERE email = ? LIMIT 1');
         $comprobar->execute([$email]);
         if ($comprobar->fetch()) {
             responder(['ok' => false, 'error' => 'Este correo ya está registrado.'], 409);
@@ -182,7 +182,7 @@ try {
         $hash = password_hash($contrasena, PASSWORD_DEFAULT);
         // El rol se fija en el servidor: el registro público siempre crea usuarios normales.
         $insertar = $pdo->prepare(
-            "INSERT INTO Usuario (id_plan, nombre, email, contrasena, rol, activo)
+            "INSERT INTO usuario (id_plan, nombre, email, contrasena, rol, activo)
              VALUES (1, ?, ?, ?, 'usuario', 1)"
         );
         $insertar->execute([$nombre, $email, $hash]);
