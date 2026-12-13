@@ -131,7 +131,6 @@ try {
         .response { margin-left: 8px; white-space: pre-wrap; }
         .recommendation { page-break-inside: avoid; background: #f7f7fb; padding: 9px 11px; margin: 8px 0; }
         .footer { position: fixed; bottom: -37px; left: 0; right: 0; text-align: center; font-size: 8px; color: #9292a2; }
-        .page:after { content: counter(page) " / " counter(pages); }
         .muted { color: #77778a; }
     </style></head><body>';
 
@@ -204,24 +203,38 @@ try {
     $html .= '<h3>Enfoque conceptual y explicación</h3><div class="panel">' . nl2br($e($recomendacion['enfoqueConceptual'] ?? 'No hay explicación disponible.')) . '</div>';
 
     if ($mostrarMarca) {
-        $html .= '<div class="footer">Generado con ROGO <span class="page"></span></div>';
+        $html .= '<div class="footer">Generado con ROGO</div>';
     } else {
-        $html .= '<div class="footer"><span class="page"></span></div>';
+        $html .= '<div class="footer"></div>';
     }
     $html .= '</body></html>';
 
     $opciones = new Options();
     $opciones->set('defaultFont', 'DejaVu Sans');
     $opciones->set('isRemoteEnabled', false);
+    // Carpeta temporal donde Dompdf prepara las fuentes. En XAMPP (Mac) puede
+    // no tener permisos de escritura: en ese caso se usa /tmp.
+    $carpetaTemporal = sys_get_temp_dir();
+    if (!is_writable($carpetaTemporal)) {
+        $carpetaTemporal = '/tmp';
+    }
+    $opciones->set('tempDir', $carpetaTemporal);
     $dompdf = new Dompdf($opciones);
     $dompdf->loadHtml($html, 'UTF-8');
     $dompdf->setPaper('A4', 'portrait');
     $dompdf->render();
 
+    // Número de página abajo a la derecha. Se escribe después de render(),
+    // cuando Dompdf ya sabe cuántas páginas tiene el PDF.
+    $lienzo = $dompdf->getCanvas();
+    $fuente = $dompdf->getFontMetrics()->getFont('DejaVu Sans');
+    $lienzo->page_text($lienzo->get_width() - 90, $lienzo->get_height() - 30,
+        'Página {PAGE_NUM} de {PAGE_COUNT}', $fuente, 8, [0.57, 0.57, 0.64]);
+
     $nombre = 'ROGO_briefing_proyecto_' . (int) $idProyecto . '.pdf';
     $dompdf->stream($nombre, ['Attachment' => true]);
     exit;
 } catch (Throwable $e) {
-    error_log('[ROGO PDF] ' . $e->getMessage());
+    error_log('[ROGO PDF] ' . $e->getMessage() . ' en ' . $e->getFile() . ':' . $e->getLine());
     responderErrorPdf(500, 'No se pudo generar el PDF. Revisa el registro de errores de PHP para más información.');
 }
