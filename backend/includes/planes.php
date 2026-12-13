@@ -16,8 +16,8 @@ function planEfectivo(PDO $pdo, int $usuarioId): array
                 contratado.descripcion AS contratado_descripcion,
                 contratado.precio_mensual AS contratado_precio,
                 contratado.nivel_briefing AS contratado_nivel
-         FROM Usuario u
-         INNER JOIN Plan contratado ON contratado.id = u.id_plan
+         FROM usuario u
+         INNER JOIN plan contratado ON contratado.id = u.id_plan
          WHERE u.id = ? AND u.activo = 1
          LIMIT 1'
     );
@@ -40,7 +40,7 @@ function planEfectivo(PDO $pdo, int $usuarioId): array
     if ($pruebaActiva) {
         $premium = $pdo->prepare(
             'SELECT id, nombre, descripcion, precio_mensual, nivel_briefing
-             FROM Plan
+             FROM plan
              WHERE nombre = ? LIMIT 1'
         );
         $premium->execute(['Premium']);
