@@ -50,20 +50,19 @@ function mostrarError(mensaje) {
         </section>`;
 }
 
-// Pantalla de invitación
+// Pantalla de invitación (Figma B00)
 function mostrarInvitacion() {
     const total = cuestionario.preguntas.length;
     const minutos = Math.ceil(total / 2);   // calculamos unos 30 segundos por pregunta
-    const saludo = cuestionario.cliente ? `Hola, ${escapar(cuestionario.cliente)}` : 'Hola';
 
     app.innerHTML = `
-        <section class="cliente-card">
-            <span class="brand-logo">R</span>
-            <h1>${saludo} 👋</h1>
-            <p>Tu diseñador te ha preparado un briefing para el proyecto
-               <strong>${escapar(cuestionario.proyecto)}</strong>.</p>
-            <p class="muted">${total} preguntas · unos ${minutos} minutos · no necesitas crear una cuenta</p>
-            <button type="button" class="btn-primary" id="empezar">Empezar</button>
+        <section class="cliente-card invitacion">
+            <span class="confirmacion-icono invitacion-icono"><span class="icon" style="--icon: url('${rutaIcono('enviar')}')"></span></span>
+            <h1>Tu diseñador te ha invitado a responder un breve briefing</h1>
+            <p class="muted invitacion-proyecto">Para el proyecto «${escapar(cuestionario.proyecto)}»</p>
+            <p class="invitacion-texto">Tus respuestas ayudarán al equipo de diseño a entender mejor tu marca. No necesitas conocimientos de diseño: elige la opción que más se parezca a lo que imaginas.</p>
+            <p class="invitacion-pastilla"><span class="icon" style="--icon: url('${rutaIcono('reloj')}')"></span>${total} preguntas · unos ${minutos} minutos</p>
+            <button type="button" class="btn-primary invitacion-boton" id="empezar">Comenzar →</button>
         </section>`;
 
     document.getElementById('empezar').addEventListener('click', () => {
@@ -72,18 +71,60 @@ function mostrarInvitacion() {
     });
 }
 
+// Muestras de la B13 (colores) y la B15 (tipografías): en la base de datos estas opciones no tienen icono.
+// La clave es el id de la opción en la tabla opciones_pregunta.
+const MUESTRAS_COLOR = {
+    59: ['#6B8F4E', '#A7B48F', '#D2B48C'],   // Tonos naturales
+    60: ['#F2C14E', '#EF8B3C', '#E0483E'],   // Tonos cálidos
+    61: ['#6EC1E4', '#3B82F6', '#6D5BD0'],   // Tonos fríos
+    62: ['#F7C5D5', '#D9C9F2', '#A8E6D8'],   // Tonos pastel
+    63: ['#4338CA', '#F59E0B', '#EF4444'],   // Contraste y energía
+    64: ['#111827', '#9CA3AF', '#FFFFFF'],   // Blanco y negro
+};
+
+const FUENTES_AA = {
+    70: "'Poppins', sans-serif",            // Moderna
+    71: "'Playfair Display', serif",        // Elegante
+    72: "'Righteous', sans-serif",          // Creativa
+    73: "'Libre Baskerville', serif",       // Clásica
+    74: "'Inter', sans-serif",              // Minimalista
+    75: "'Dancing Script', cursive",        // Manuscrita
+};
+
+// Lo que va arriba de la tarjeta: muestras de color, "Aa" o el icono de siempre
+function dibujoOpcion(opcion) {
+    if (MUESTRAS_COLOR[opcion.id]) {
+        const cuadros = MUESTRAS_COLOR[opcion.id]
+            .map(color => `<span style="background: ${color}"></span>`)
+            .join('');
+        return `<span class="opcion-colores">${cuadros}</span>`;
+    }
+    if (FUENTES_AA[opcion.id]) {
+        return `<span class="opcion-aa" style="font-family: ${FUENTES_AA[opcion.id]}">Aa</span>`;
+    }
+    const icono = rutaIcono(opcion.icono);
+    return icono ? `<span class="opcion-icono"><span class="icon" style="--icon: url('${icono}')"></span></span>` : '';
+}
+
 // Una tarjeta de opción. El <label> envuelve al input: pulsar en cualquier parte de la tarjeta la marca.
 function pintarOpcion(opcion, tipoInput, guardada) {
     const marcada = guardada.opciones.includes(opcion.id) ? 'checked' : '';
-    const icono = rutaIcono(opcion.icono);
+    // quitamos la nota interna "(Aa en una …)" de las descripciones de tipografía
+    const descripcion = (opcion.descripcion ?? '').replace(/\s*\(Aa en[^)]*\)/, '');
+    // en la B15 el nombre de la opción también va con su tipo de letra
+    const fuente = FUENTES_AA[opcion.id] ? ` style="font-family: ${FUENTES_AA[opcion.id]}"` : '';
 
     return `
         <label class="opcion-card">
             <input type="${tipoInput}" name="opcion" value="${opcion.id}"
                    data-personalizada="${opcion.personalizada}" ${marcada}>
-                ${icono ? `<span class="opcion-icono"><span class="icon" style="--icon: url('${icono}')"></span></span>` : ''}
-            <span class="opcion-texto">${escapar(opcion.texto)}</span>
-            ${opcion.descripcion ? `<span class="opcion-desc muted">${escapar(opcion.descripcion)}</span>` : ''}
+            ${dibujoOpcion(opcion)}
+            <span class="opcion-texto"${fuente}>${escapar(opcion.texto)}</span>
+            ${descripcion ? `<span class="opcion-desc muted">${escapar(descripcion)}</span>` : ''}
+            ${opcion.personalizada ? `
+                <textarea id="texto-libre" class="respuesta-texto" rows="3" maxlength="1000"
+                    placeholder="Escribe tu propia respuesta…"
+                    ${marcada ? '' : 'hidden'}>${escapar(guardada.texto)}</textarea>` : ''}
         </label>`;
 }
 
@@ -101,13 +142,31 @@ function actualizarNinguna(evento) {
     });
 }
 
+// Barra de pasos de arriba (Figma B02): un círculo por cada sección del briefing
+function pintarPasos(secciones, pasoActual) {
+    const pasos = secciones.map((nombre, i) => {
+        let estado = '';
+        if (i < pasoActual) estado = 'done';        // secciones ya terminadas
+        if (i === pasoActual) estado = 'current';   // la sección en la que está
+
+        return `
+            <li class="${estado}">
+                ${i === pasoActual ? `<span class="pasos-etiqueta">${escapar(nombre)}</span>` : ''}
+                <span class="step-dot">${i < pasoActual ? '' : i + 1}</span>
+                <span class="paso-nombre">${escapar(nombre)}</span>
+            </li>`;
+    });
+    return `<ol class="pasos-cliente">${pasos.join('')}</ol>`;
+}
+
 // Pantalla de una pregunta
 function mostrarPregunta() {
     const pregunta = cuestionario.preguntas[indice];
     const total = cuestionario.preguntas.length;
     const guardada = respuestas[pregunta.id] ?? { opciones: [], texto: '', campos: [] };
-    const porcentaje = Math.round(((indice + 1) / total) * 100);
-
+    // Secciones del briefing, en orden y sin repetir (salen de la columna "seccion" de cada pregunta)
+    const secciones = [...new Set(cuestionario.preguntas.map(p => p.seccion))];
+    const pasoActual = secciones.indexOf(pregunta.seccion);
     // El tipo de pregunta lo decide la base de datos (columna tipo_respuesta), no el código
     const esTexto = pregunta.tipo_respuesta === 'texto';
     const esMultiple = pregunta.tipo_respuesta === 'multiple';
@@ -116,17 +175,11 @@ function mostrarPregunta() {
     let cuerpo;
 
     if (!esTexto) {
-        // Tarjetas de opciones (+ cuadro de texto si se marca "Ninguna de estas opciones")
-        const personalizadaMarcada = pregunta.opciones.some(
-            op => op.personalizada && guardada.opciones.includes(op.id)
-        );
+        // Tarjetas de opciones (el cuadro de texto va dentro de la tarjeta "Ninguna de estas opciones")
         cuerpo = `
             <div class="opciones">
                 ${pregunta.opciones.map(op => pintarOpcion(op, tipoInput, guardada)).join('')}
-            </div>
-            <textarea id="texto-libre" class="respuesta-texto" rows="4" maxlength="1000"
-                placeholder="Escribe tu propia respuesta…"
-                ${personalizadaMarcada ? '' : 'hidden'}>${escapar(guardada.texto)}</textarea>`;
+            </div>`;
 
     } else if (pregunta.opciones.some(op => !op.personalizada)) {
         // Pregunta de texto con varios campos (ej.: marcas de referencia 1, 2 y 3)
@@ -161,11 +214,7 @@ function mostrarPregunta() {
 
     app.innerHTML = `
         <section class="cliente-card pregunta">
-            <div class="progreso" aria-hidden="true">
-                <div class="progreso-barra" style="width: ${porcentaje}%"></div>
-            </div>
-            
-
+            ${pintarPasos(secciones, pasoActual)}            
             <h1>${escapar(pregunta.pregunta)}</h1>
             <div class="pregunta-subtitulo">
                 <p class="muted">${escapar(pregunta.descripcion)}</p>
@@ -177,20 +226,24 @@ function mostrarPregunta() {
             <p class="form-error" id="error-pregunta" role="alert" hidden></p>
 
             <div class="pregunta-acciones">
-                ${indice > 0 ? '<button type="button" class="btn-outline" id="anterior">Anterior</button>' : ''}
-                <button type="button" class="btn-primary" id="siguiente">
-                    ${indice === total - 1 ? 'Enviar respuestas' : 'Siguiente'}
-                </button>
-            </div>
-        </section>`;
+                ${indice > 0 ? '<button type="button" class="btn-outline" id="anterior">← Atrás</button>' : ''}
+                <div class="siguiente-grupo">
+                    <p class="siguiente-aviso muted" id="aviso-siguiente" hidden>Elige una opción para continuar</p>
+                    <button type="button" class="btn-primary" id="siguiente">
+                        ${indice === total - 1 ? 'Enviar respuestas' : 'Siguiente →'}
+                    </button>
+                </div>
+            </div>       
+            </section>`;
 
     document.getElementById('cabecera-progreso').textContent = `Pregunta ${indice + 1} de ${total}`;
+
 
     // Esconder el aviso de error en cuanto el cliente elige o escribe algo
     const seccion = app.querySelector('.pregunta');
     seccion.addEventListener('change', ocultarError);
     seccion.addEventListener('input', ocultarError);
-    
+
     // Eventos según el tipo de pregunta
     if (!esTexto) {
         app.querySelectorAll('input[name="opcion"]').forEach(input => {
@@ -205,6 +258,20 @@ function mostrarPregunta() {
     if (indice > 0) {
         document.getElementById('anterior').addEventListener('click', irAnterior);
     }
+
+    // "Siguiente" en gris hasta que se elija una opción (Figma B02)
+    seccion.addEventListener('change', actualizarSiguiente);
+    actualizarSiguiente();
+}
+
+// Activa o desactiva "Siguiente" según si hay alguna opción marcada
+function actualizarSiguiente() {
+    const pregunta = cuestionario.preguntas[indice];
+    if (pregunta.tipo_respuesta === 'texto') return;   // las preguntas de texto son opcionales
+
+    const hayMarcada = app.querySelector('input[name="opcion"]:checked') !== null;
+    document.getElementById('siguiente').disabled = !hayMarcada;
+    document.getElementById('aviso-siguiente').hidden = hayMarcada;
 }
 
 // Esconde el aviso de error en cuanto el cliente elige o escribe algo

@@ -3478,3 +3478,675 @@ h3 {
     background: var(--success-light);
     color: var(--success);
 }
+
+/* ========================================
+   Resultados (pantalla R01)
+   ======================================== */
+.res-proyecto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.res-tabs {
+    display: flex;
+    gap: var(--space-5);
+    border-bottom: 1px solid var(--border);
+    margin-top: var(--space-5);
+    overflow-x: auto;
+}
+
+.res-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: var(--space-3) 0;
+    font: inherit;
+    font-size: var(--fs-small);
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.res-tab.active {
+    color: var(--primary);
+    font-weight: var(--fw-semibold);
+    border-bottom-color: var(--primary);
+}
+
+.res-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.res-progreso {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.res-barra {
+    width: 64px;
+    height: 4px;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.res-barra-relleno {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: var(--radius-full);
+    transition: width 0.2s;
+}
+
+.res-panel {
+    margin-top: var(--space-5);
+}
+
+.res-panel h2 {
+    font-size: var(--fs-h2);
+    margin: 0 0 var(--space-1);
+}
+
+.res-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.res-tarjeta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+}
+
+.res-tarjeta h3 {
+    font-size: var(--fs-h3);
+    margin: var(--space-3) 0 var(--space-1);
+}
+
+.res-tarjeta p {
+    margin: 0;
+}
+
+.res-icono {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.res-direccion {
+    background: var(--primary-soft);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-top: var(--space-5);
+}
+
+.res-direccion h3 {
+    color: var(--primary);
+    font-size: var(--fs-h2);
+    margin: 0 0 var(--space-2);
+}
+
+.res-direccion p {
+    margin: 0;
+}
+
+.res-porque {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.res-porque h3 {
+    font-size: var(--fs-h2);
+    margin: 0 0 var(--space-3);
+}
+
+.res-porque ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding-left: var(--space-5);
+}
+
+.res-porque li::marker {
+    color: var(--success);
+}
+
+.res-nota {
+    font-size: var(--fs-small);
+    margin-top: var(--space-3);
+}
+
+/* Panel "Ver respuestas" */
+.res-respuestas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.res-seccion-titulo {
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-semibold);
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-2);
+}
+
+.res-item {
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-2) 0;
+}
+
+.res-pregunta {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    margin: 0 0 var(--space-1);
+}
+
+.res-valor {
+    font-weight: var(--fw-semibold);
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .res-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .res-proyecto {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* --- Briefing del cliente: invitación (Figma B00) --- */
+.invitacion {
+    max-width: 600px;
+    margin: var(--space-7) auto;
+    padding: var(--space-7) var(--space-6);
+    text-align: center;
+}
+
+.invitacion h1 {
+    color: var(--text);
+    font-size: 1.375rem;
+    line-height: 1.3;
+    margin: 0 0 var(--space-2);
+}
+
+.invitacion-icono {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.invitacion-proyecto {
+    font-size: var(--fs-h3);
+    margin: 0 0 var(--space-4);
+}
+
+.invitacion-texto {
+    font-size: var(--fs-h3);
+    line-height: 1.6;
+    max-width: 460px;
+    margin: 0 auto var(--space-5);
+}
+
+.invitacion-pastilla {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-full);
+    margin: 0 0 var(--space-5);
+}
+
+.invitacion-pastilla .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.invitacion-boton {
+    display: block;
+    min-width: 280px;
+    margin: 0 auto;
+}
+
+/* ---------- Briefing cliente: pasos por sección (Figma B02) ---------- */
+.pasos-cliente {
+    display: flex;
+    margin: 0 calc(var(--space-6) * -1) var(--space-7);
+    padding: 22px 0 0;
+    list-style: none;
+}
+
+.pasos-cliente li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-caption);
+    text-align: center;
+}
+
+.pasos-cliente li + li::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+.pasos-cliente .step-dot {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+}
+
+.pasos-cliente li.current {
+    color: var(--primary);
+    font-weight: var(--fw-semibold);
+}
+
+.pasos-cliente li.current .step-dot {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.pasos-cliente li.done .step-dot {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.pasos-cliente li.done .step-dot::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: url('../img/icons/check.svg') center / contain no-repeat;
+    mask: url('../img/icons/check.svg') center / contain no-repeat;
+}
+
+.pasos-cliente li.done::before,
+.pasos-cliente li.current::before {
+    background: var(--primary);
+}
+
+.pasos-etiqueta {
+    position: absolute;
+    top: -22px;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .paso-nombre {
+        display: none;
+    }
+
+    .pasos-cliente {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+/* ---------- Briefing cliente: muestras de color (B13) y "Aa" (B15) ---------- */
+.opcion-colores {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.opcion-colores span {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.opcion-aa {
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+/* ---------- Briefing cliente: barra de abajo (Figma B02) ---------- */
+.pregunta-acciones {
+    align-items: flex-end;
+}
+
+.siguiente-grupo {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+}
+
+.siguiente-aviso {
+    margin: 0;
+    font-size: var(--fs-caption);
+}
+
+.siguiente-aviso[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
+#siguiente:disabled {
+    background: var(--border);
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* ---------- Briefing cliente: cuadro de texto dentro de "Ninguna de estas opciones" ---------- */
+.opcion-card .respuesta-texto {
+    grid-column: 1 / -1;
+    margin-top: var(--space-3);
+    min-height: 80px;
+    cursor: text;
+}
+
+/* ---------- Resultados: pestaña Colores (Figma R02) ---------- */
+.res-subtitulo {
+    font-size: var(--fs-h2);
+    margin: var(--space-5) 0 var(--space-3);
+}
+
+.res-colores {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.res-color {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-caption);
+}
+
+.res-color-muestra {
+    height: 56px;
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 760px) {
+    .res-colores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Resultados: pestaña Tipografía (Figma R04) ---------- */
+.res-tipos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.res-tipo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.res-tipo-aa {
+    align-self: flex-end;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.res-tipo-nombre {
+    font-size: var(--fs-h3);
+}
+
+.res-tipo-rasgos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-caption);
+    color: var(--muted);
+}
+
+.res-tipo-rasgos li::before {
+    content: "✓ ";
+}
+
+.res-tipo-muestra {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-3);
+}
+
+.res-tipo-muestra strong {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.res-tipo-muestra span {
+    font-size: var(--fs-small);
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .res-tipos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Resultados: pestaña Formas e iconos (Figma R05) ---------- */
+.res-formas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.res-forma {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.res-forma-dibujo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 110px;
+    margin-bottom: var(--space-2);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+}
+
+/* Figuras dibujadas solo con CSS. El color llega en la variable --c */
+.forma {
+    display: block;
+    width: 52px;
+    height: 52px;
+    background: var(--c);
+}
+
+.forma-circulo { border-radius: 50%; }
+.forma-cuadrado { border-radius: 4px; }
+.forma-redondeado { border-radius: 16px; }
+.forma-arco { width: 44px; height: 60px; border-radius: 22px 22px 0 0; }
+.forma-hoja { border-radius: 0 100% 0 100%; }
+.forma-blob { width: 64px; border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+.forma-triangulo { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.forma-rombo { width: 40px; height: 40px; border-radius: 4px; transform: rotate(45deg); }
+.forma-anillo { border-radius: 50%; background: transparent; border: 8px solid var(--c); }
+.forma-linea { width: 70px; height: 6px; border-radius: 3px; }
+
+.res-iconos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.res-icono-sugerido {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+.res-icono-sugerido .icon {
+    width: 24px;
+    height: 24px;
+}
+
+@media (max-width: 760px) {
+    .res-formas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Resultados: pestaña Estilo visual (Figma R03) ---------- */
+.res-estilos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.res-estilo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-caption);
+}
+
+.res-estilo strong {
+    font-size: var(--fs-small);
+}
+
+/* Mini moodboard: el primer bloque ocupa las dos filas de la izquierda */
+.res-mood {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--space-1);
+    height: 120px;
+    margin-bottom: var(--space-2);
+}
+
+.res-mood span {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.res-mood span:first-child {
+    grid-row: span 2;
+}
+
+.res-referencias {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.res-referencia {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+@media (max-width: 760px) {
+    .res-estilos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .res-referencias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Fotos de Estilo visual: tapan el moodboard o el degradado; si no cargan, se ve lo de debajo */
+.res-mood,
+.res-referencia {
+    position: relative;
+    overflow: hidden;
+}
+
+.res-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- Resultados: botones Atrás / Siguiente (Figma R02–R06) ---------- */
+.res-navegacion {
+    display: flex;
+    margin-top: var(--space-6);
+}
+
+.res-navegacion #res-siguiente {
+    margin-left: auto;
+}
+
+.res-navegacion [hidden] {
+    display: none;
+}
