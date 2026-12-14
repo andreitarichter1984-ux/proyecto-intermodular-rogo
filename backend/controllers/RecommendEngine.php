@@ -127,7 +127,7 @@ function recomendacion_reglas(): array
     ];
 }
 
-// Une una lista de frases: "a", "a y b", "a, b y c".
+// Une una lista de frases: "a", "a y b", "a, b y c". Delante de "i" o "hi" usa "e" ("elegante e innovadora").
 function recomendacion_unir(array $frases): string
 {
     $frases = array_values($frases);
@@ -138,7 +138,41 @@ function recomendacion_unir(array $frases): string
     if ($n === 1) {
         return $frases[0];
     }
-    return implode(', ', array_slice($frases, 0, $n - 1)) . ' y ' . $frases[$n - 1];
+    $ultima = $frases[$n - 1];
+    $conjuncion = preg_match('/^h?i(?!e)/iu', $ultima) ? ' e ' : ' y ';
+    return implode(', ', array_slice($frases, 0, $n - 1)) . $conjuncion . $ultima;
+}
+
+// Comienzos de motivo que se pueden juntar en una sola frase:
+// "describe su marca como profesional" + "describe su marca como elegante"
+// -> "describe su marca como profesional y elegante".
+const REC_PREFIJOS_AGRUPABLES = ['describe su marca como ', 'quiere evitar una imagen ', 'quiere diferenciarse por una ', 'le encajan '];
+
+// Junta los motivos que empiezan igual para no repetir el comienzo de la frase.
+function recomendacion_agrupar(array $motivos): array
+{
+    $grupos = [];
+    foreach ($motivos as $motivo) {
+        $clave = $motivo;
+        $resto = null;
+        foreach (REC_PREFIJOS_AGRUPABLES as $prefijo) {
+            if (str_starts_with($motivo, $prefijo)) {
+                $clave = $prefijo;
+                $resto = substr($motivo, strlen($prefijo));
+                break;
+            }
+        }
+        if ($resto === null) {
+            $grupos[$clave] = null;           // motivo que no se agrupa
+        } else {
+            $grupos[$clave][] = $resto;       // mismo comienzo: se guarda solo el final
+        }
+    }
+    $frases = [];
+    foreach ($grupos as $clave => $restos) {
+        $frases[] = $restos === null ? $clave : $clave . recomendacion_unir($restos);
+    }
+    return $frases;
 }
 
 // Elige el ganador de una categoría. Devuelve [nombre, alternativa|null, motivos que sumaron al ganador].
@@ -209,8 +243,18 @@ function recomendacion_calcular(array $elegidas): array
     }
 
     $explicacion = [];
-    $porque = function (array $motivos): string {
-        return count($motivos) ? ' porque el cliente ' . recomendacion_unir(array_slice($motivos, 0, 3)) : '';
+    $yaDichos = []; // motivos que ya salen en una frase anterior: no se repiten
+    $porque = function (array $motivos) use (&$yaDichos): string {
+        if (!count($motivos)) {
+            return '';
+        }
+        $nuevos = array_values(array_diff($motivos, $yaDichos));
+        if (!count($nuevos)) {
+            return ' por los mismos motivos';
+        }
+        $nuevos = array_slice($nuevos, 0, 3);
+        $yaDichos = array_merge($yaDichos, $nuevos);
+        return ' porque el cliente ' . recomendacion_unir(recomendacion_agrupar($nuevos));
     };
     if ($estilo !== null) {
         $explicacion[] = 'Estilo ' . mb_strtolower($estilo) . $porque($estiloMotivos) . '.';
