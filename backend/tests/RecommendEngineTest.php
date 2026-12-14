@@ -83,5 +83,12 @@ foreach (recomendacion_reglas() as $pregunta => $opciones) {
 }
 comprobar('Las reglas usan candidatos que existen y todas tienen motivo', $bien);
 
+// 7. La explicación no repite frases
+$r = recomendacion_calcular([op(4, 'Profesional'), op(4, 'Elegante'), op(4, 'Innovadora'), op(12, 'Moderno')]);
+comprobar('No repite el comienzo "describe su marca como"', substr_count($r['enfoque'], 'describe su marca como') === 1, $r['enfoque']);
+comprobar('Usa "e" delante de "innovadora"', str_contains($r['enfoque'], 'elegante e innovadora') || str_contains($r['enfoque'], 'profesional e innovadora'), $r['enfoque']);
+$r = recomendacion_calcular([op(4, 'Cercana'), op(4, 'Natural')]);
+comprobar('Un motivo ya dicho no se repite en otra frase', str_contains($r['enfoque'], 'por los mismos motivos'), $r['enfoque']);
+
 echo "\n" . ($total - $fallos) . " de $total pruebas correctas\n";
 exit($fallos === 0 ? 0 : 1);
