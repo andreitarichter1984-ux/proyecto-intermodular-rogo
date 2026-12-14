@@ -224,26 +224,26 @@ const CATALOGO_FORMAS = {
     },
 };
 
-// Estilo visual (Figma R03): 4 estilos cercanos al recomendado, con dos palabras clave cada uno.
-// En vez de fotos (las de Figma son de stock), la app dibuja un mini moodboard con la paleta del cliente.
+// Estilo visual (Figma R03): 4 estilos cercanos al recomendado, con dos palabras clave y una foto (Unsplash) cada uno.
+// Si una foto no carga, se ve el mini moodboard con la paleta del cliente.
 const CATALOGO_ESTILOS = {
     'Minimalista': [
-        { nombre: 'Minimalista puro', claves: 'Espacio en blanco · Orden' },
-        { nombre: 'Escandinavo', claves: 'Luz · Calidez' },
-        { nombre: 'Monocromo', claves: 'Contraste · Sobriedad' },
-        { nombre: 'Geométrico limpio', claves: 'Precisión · Estructura' },
+        { nombre: 'Minimalista puro', claves: 'Espacio en blanco · Orden', imagen: 'https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Escandinavo', claves: 'Luz · Calidez', imagen: 'https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Monocromo', claves: 'Contraste · Sobriedad', imagen: 'https://images.unsplash.com/photo-1507421056395-518dddcab93c?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Geométrico limpio', claves: 'Precisión · Estructura', imagen: 'https://images.unsplash.com/photo-1515155075601-23009d0cb6d4?w=800&q=60&auto=format&fit=crop' },
     ],
     'Moderno': [
-        { nombre: 'Moderno y limpio', claves: 'Líneas limpias · Contemporáneo' },
-        { nombre: 'Tecnológico', claves: 'Innovación · Precisión' },
-        { nombre: 'Flat colorido', claves: 'Color · Simplicidad' },
-        { nombre: 'Corporativo actual', claves: 'Confianza · Claridad' },
+        { nombre: 'Moderno y limpio', claves: 'Líneas limpias · Contemporáneo', imagen: 'https://images.unsplash.com/photo-1774953037913-af0cf688491a?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Tecnológico', claves: 'Innovación · Precisión', imagen: 'https://images.unsplash.com/photo-1757466762489-52fea38071ad?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Flat colorido', claves: 'Color · Simplicidad', imagen: 'https://images.unsplash.com/photo-1758035453674-f9091ea34c3f?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Corporativo actual', claves: 'Confianza · Claridad', imagen: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=60&auto=format&fit=crop' },
     ],
     'Elegante': [
-        { nombre: 'Lujo discreto', claves: 'Detalles finos · Premium' },
-        { nombre: 'Editorial', claves: 'Tipografía · Composición' },
-        { nombre: 'Art déco', claves: 'Simetría · Glamour' },
-        { nombre: 'Clásico refinado', claves: 'Atemporal · Sobrio' },
+        { nombre: 'Lujo discreto', claves: 'Detalles finos · Premium', imagen: 'https://images.unsplash.com/photo-1549439602-43ebca2327af?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Editorial', claves: 'Tipografía · Composición', imagen: 'https://images.unsplash.com/photo-1592966719124-2ca2978ba325?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Art déco', claves: 'Simetría · Glamour', imagen: 'https://images.unsplash.com/photo-1681057575281-e6a14449e0c5?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Clásico refinado', claves: 'Atemporal · Sobrio', imagen: 'https://images.unsplash.com/photo-1561047741-8999b48b20d2?w=800&q=60&auto=format&fit=crop' },
     ],
     'Creativo': [
         { nombre: 'Expresivo', claves: 'Color · Personalidad', imagen: 'https://images.unsplash.com/photo-1532540983331-3260f8487880?w=800&q=60&auto=format&fit=crop' },
@@ -252,22 +252,46 @@ const CATALOGO_ESTILOS = {
         { nombre: 'Pop', claves: 'Energía · Atrevimiento', imagen: 'https://images.unsplash.com/photo-1756421637139-3f717f5e8410?w=800&q=60&auto=format&fit=crop' },
     ],
     'Artesanal': [
-        { nombre: 'Natural y orgánico', claves: 'Texturas naturales · Botánica' },
-        { nombre: 'Minimalista cálido', claves: 'Simplicidad · Espacios amplios' },
-        { nombre: 'Rústico', claves: 'Madera · Tradición' },
-        { nombre: 'Hecho a mano', claves: 'Trazos · Autenticidad' },
+        { nombre: 'Natural y orgánico', claves: 'Texturas naturales · Botánica', imagen: 'https://images.unsplash.com/photo-1525498128493-380d1990a112?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Minimalista cálido', claves: 'Simplicidad · Espacios amplios', imagen: 'https://images.unsplash.com/photo-1772442364639-20fe5e5438a1?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Rústico', claves: 'Madera · Tradición', imagen: 'https://images.unsplash.com/photo-1774621205274-3b1e348261ad?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Hecho a mano', claves: 'Trazos · Autenticidad', imagen: 'https://images.unsplash.com/photo-1609881583302-61548332039c?w=800&q=60&auto=format&fit=crop' },
     ],
     'Clásico': [
-        { nombre: 'Tradicional', claves: 'Herencia · Confianza' },
-        { nombre: 'Vintage', claves: 'Nostalgia · Carácter' },
-        { nombre: 'Institucional', claves: 'Seriedad · Solidez' },
-        { nombre: 'Heráldico', claves: 'Sellos · Prestigio' },
+        { nombre: 'Tradicional', claves: 'Herencia · Confianza', imagen: 'https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Vintage', claves: 'Nostalgia · Carácter', imagen: 'https://images.unsplash.com/photo-1518893883800-45cd0954574b?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Institucional', claves: 'Seriedad · Solidez', imagen: 'https://images.unsplash.com/photo-1764345090443-6c45ed9f41e6?w=800&q=60&auto=format&fit=crop' },
+        { nombre: 'Heráldico', claves: 'Sellos · Prestigio', imagen: 'https://images.unsplash.com/photo-1646568779353-b9d2b903b3e1?w=800&q=60&auto=format&fit=crop' },
     ],
 };
 
 // Fotos de referencia (Unsplash) por estilo: 6 enlaces cada uno.
 // Si un estilo no tiene fotos (o no cargan), se ven los degradados de la paleta.
 const CATALOGO_REFERENCIAS = {
+    'Minimalista': [
+        'https://images.unsplash.com/photo-1784012980517-005c26585344?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1783685157642-ec5a1b54b922?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1763046289892-857b83dc070f?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1765498069015-aaf7e6bc1759?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=800&q=60&auto=format&fit=crop',
+    ],
+    'Moderno': [
+        'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1770575472023-e123684a315a?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1531972111231-7482a960e109?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1760784016748-79421d6f8e74?w=800&q=60&auto=format&fit=crop',
+    ],
+    'Elegante': [
+        'https://images.unsplash.com/photo-1738664926458-d8ca7f56549f?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1653823357555-ca67b53821be?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1630587148265-761cbd139043?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1758915753451-b478b4e6f920?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1613235120967-e2c32a7da2c7?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1700221458834-e0ba7b3849a2?w=800&q=60&auto=format&fit=crop',
+    ],
     'Creativo': [
         'https://images.unsplash.com/photo-1613463639651-4aca3f3dd83e?w=800&q=60&auto=format&fit=crop',  // creative studio
         'https://images.unsplash.com/photo-1716147182002-8a6b1430a760?w=800&q=60&auto=format&fit=crop',  // pastel colors
@@ -275,5 +299,21 @@ const CATALOGO_REFERENCIAS = {
         'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=60&auto=format&fit=crop',  // art supplies
         'https://images.unsplash.com/photo-1669328598481-2d514b77c771?w=800&q=60&auto=format&fit=crop',  // colorful pattern
         'https://images.unsplash.com/photo-1780736309258-2587e2821123?w=800&q=60&auto=format&fit=crop',  // handmade
+    ],
+    'Artesanal': [
+        'https://images.unsplash.com/photo-1631125915902-d8abe9225ff2?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1618574760337-2750f6251d20?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1744104135578-6768f2061be1?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1503149779833-1de50ebe5f8a?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1537165924986-cc3568f5d454?w=800&q=60&auto=format&fit=crop',
+    ],
+    'Clásico': [
+        'https://images.unsplash.com/photo-1521920592574-49e0b121c964?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1757368080834-6a46c46f41a0?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1774891937579-53b8cd45516f?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1759732419233-5b84c4cb5a9c?w=800&q=60&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1676517201570-beb8e2f36ede?w=800&q=60&auto=format&fit=crop',
     ],
 };
