@@ -18,6 +18,7 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/planes.php';
 
 const TIPOS_BRIEFING = ['sencillo', 'intermedio', 'completo'];
 
@@ -221,21 +222,23 @@ $condicionAccesoBriefing = ($usuarioActual['rol'] === 'disenador')
 // Devuelve el proyecto únicamente si el usuario tiene permisos sobre él.
 function obtenerNivelPlanProyecto(PDO $pdo, int $idProyecto): int
 {
+    // Dueño del proyecto (cuenta activa).
     $stmt = $pdo->prepare(
-        'SELECT pl.nivel_briefing
+        'SELECT p.id_usuario
          FROM proyecto p
          INNER JOIN usuario u ON u.id = p.id_usuario
-         INNER JOIN plan pl ON pl.id = u.id_plan
          WHERE p.id = ? AND u.activo = 1'
     );
     $stmt->execute([$idProyecto]);
-    $nivel = $stmt->fetchColumn();
+    $idPropietario = $stmt->fetchColumn();
 
-    if ($nivel === false || $nivel === null) {
+    if ($idPropietario === false || $idPropietario === null) {
         fallo(403, 'No se ha podido determinar el plan del propietario del proyecto.');
     }
 
-    return (int) $nivel;
+    // Plan efectivo: durante la prueba de 30 días cuenta como Premium.
+    $plan = planEfectivo($pdo, (int) $idPropietario);
+    return (int) $plan['nivel_briefing'];
 }
 
 function comprobarTipoPermitido(string $tipo, int $nivelMaximo): void
