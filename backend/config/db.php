@@ -20,6 +20,9 @@ function getConnection(): PDO
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ]
         );
+        // Hora de España para NOW() y las fechas (invierno +01:00, verano +02:00).
+        $desfase = (new DateTime('now', new DateTimeZone('Europe/Madrid')))->format('P');
+        $pdo->exec("SET time_zone = '$desfase'");
     }
     return $pdo;
 }
