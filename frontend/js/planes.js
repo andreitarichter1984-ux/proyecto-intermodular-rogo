@@ -6,9 +6,9 @@ const API_PLANES = '../backend/controllers/PlanController.php';
 
 // Lo que añade cada plan, aparte del tipo de briefing (sale de la planificación del lanzamiento).
 const EXTRAS = {
-    Basic: ['Recomendaciones básicas', 'Número de briefings limitado al mes'],
-    Medium: ['Referencias visuales con imágenes', 'Descarga del informe en PDF', 'Más briefings al mes'],
-    Premium: ['Recomendaciones completas', 'Informe PDF con tu marca', 'Briefings ilimitados'],
+    Basic: ['Preguntas esenciales: objetivo, marca, público, estilo y colores', 'Recomendaciones de estilo y paleta', 'Informe PDF con el pie "Generado con ROGO"'],
+    Medium: ['Añade personalidad de marca, clientes y diferenciación', 'Recomendaciones más precisas', 'Informe PDF sin la marca de ROGO'],
+    Premium: ['Añade tipografía, logotipo, ambiente y referencias visuales', 'Recomendaciones completas', 'Informe PDF sin la marca de ROGO'],
 };
 
 function precio(plan) {
