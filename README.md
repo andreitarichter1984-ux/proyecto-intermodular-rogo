@@ -53,14 +53,14 @@ Soluciones ROGO es un proyecto académico del Ciclo Formativo de Grado Superior 
 
 El objetivo es desarrollar una aplicación web que permita a diseñadores gráficos crear briefings guiados, compartirlos con sus clientes y obtener recomendaciones para definir la identidad visual de sus proyectos.
 
-## Funcionalidades previstas
+## Funcionalidades 
 
 - Creación de briefings guiados para clientes.
 - Gestión y consulta de proyectos.
 - Selección de tres niveles de servicio: Basic, Medium y Premium.
 - Generación de recomendaciones de identidad visual a partir de las respuestas del cliente.
 
-## Tecnologías previstas
+## Tecnologías 
 
 - Frontend: HTML, CSS y JavaScript.
 - Backend: PHP.
@@ -68,6 +68,7 @@ El objetivo es desarrollar una aplicación web que permita a diseñadores gráfi
 - Entorno de desarrollo: Visual Studio Code y XAMPP.
 - Diseño: Figma.
 - Control de versiones: Git y GitHub.
+- Dompdf (PDF) y Composer.
 
 ## Equipo de trabajo
 
