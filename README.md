@@ -3,6 +3,24 @@
 ## Prototipo navegable (Figma)
 [Abrir el prototipo](https://www.figma.com/proto/ygfcfIKq2HGcSJ9i9ytJ9V/Pantallas-Soluciones-Rogo?node-id=0-1&t=6ixCrIz7B3LhyuE6-1)
 
+## Aplicación desplegada
+
+La aplicación está publicada en un hosting gratuito (InfinityFree):
+
+**https://soluciones-rogo.infinityfreeapp.com**
+
+### Usuarios de prueba
+
+| Usuario | Contraseña | Rol | Plan |
+|---|---|---|---|
+| carlos@rogo.com | rogo1234 | Diseñador | Basic (8 preguntas) |
+| ana@test.com | test1234 | Usuario | Premium (20 preguntas) |
+| prueba.premium@rogo.com | Prueba2026 | Usuario | Premium, prueba gratuita de 30 días |
+
+El **cliente** no tiene cuenta: responde el briefing desde el enlace único que genera el diseñador (Proyectos → Briefing → Generar enlace).
+
+> **Aviso:** Chrome puede mostrar la página "Sitio peligroso". Es un falso positivo de Google Safe Browsing, habitual en los subdominios de hosting gratuito, y ya se ha notificado a Google. Para entrar, pulsa **Detalles** → **visitar este sitio no seguro**.
+
 ## Documentación de prototipado
 
 - [Documento Tareas 2.1 y 2.2](docs/docPrototipado/Tarea_2_1_y_2_2_Fase_Prototipado.pdf)
@@ -60,16 +78,19 @@ El objetivo es desarrollar una aplicación web que permita a diseñadores gráfi
 
 ## Estado del proyecto
 
-Fase de testeo completada sobre el prototipo y la aplicación en local. Primeras iteraciones de desarrollo en curso.
+Aplicación completa, probada en local y desplegada en un servidor público.
 
 | Módulo | Estado |
 |---|---|
-| Base de datos (`database/briefingtool.sql`, 8 tablas y datos de prueba) | Implementado y probado |
+| Base de datos (`database/briefingtool.sql`) | Implementado y probado |
 | Registro, inicio y cierre de sesión | Implementado y probado |
-| Panel del diseñador con sus proyectos | Primera versión |
-| Formulario de briefing para el cliente (enlace único) | Pendiente |
-| Motor de recomendaciones de identidad visual | Pendiente |
-| Exportación del briefing a PDF | Pendiente |
+| Panel del diseñador, proyectos y clientes | Implementado y probado |
+| Formulario de briefing para el cliente (enlace único) | Implementado y probado |
+| Motor de recomendaciones de identidad visual | Implementado y probado (19 pruebas automáticas) |
+| Pantalla de resultados | Implementado y probado |
+| Exportación del informe a PDF (Dompdf) | Implementado y probado |
+| Planes Basic, Medium y Premium, con prueba de 30 días | Implementado y probado |
+| Despliegue en servidor público (InfinityFree) | Implementado |
 
 ## Estructura del repositorio
 
