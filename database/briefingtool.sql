@@ -31,6 +31,7 @@ CREATE TABLE `briefing` (
   `id` int(11) NOT NULL,
   `id_proyecto` int(11) NOT NULL,
   `titulo` varchar(150) NOT NULL,
+  `tipo_briefing` enum('sencillo','intermedio','completo') NOT NULL DEFAULT 'sencillo',
   `enlaceUnico` varchar(64) NOT NULL,
   `estado` varchar(50) DEFAULT 'pendiente',
   `fechaEnvio` timestamp NULL DEFAULT NULL,
@@ -420,7 +421,8 @@ CREATE TABLE `usuario` (
   `rol` enum('usuario','disenador') NOT NULL DEFAULT 'usuario',
   `portafolio_url` varchar(255) DEFAULT NULL,
   `fecha_registro` timestamp NULL DEFAULT current_timestamp(),
-  `activo` tinyint(1) DEFAULT 1
+  `activo` tinyint(1) DEFAULT 1,
+  `fecha_fin_prueba` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
