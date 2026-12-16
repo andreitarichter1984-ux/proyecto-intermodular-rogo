@@ -9,6 +9,11 @@ La aplicación está publicada en un hosting gratuito (InfinityFree):
 
 **https://soluciones-rogo.infinityfreeapp.com**
 
+## Manual de usuario
+
+El manual de usuario está publicado en GitBook:
+https://andrea-amador-dam.gitbook.io/rogo-manual-de-usuario
+
 ### Usuarios de prueba
 
 | Usuario | Contraseña | Rol | Plan |
