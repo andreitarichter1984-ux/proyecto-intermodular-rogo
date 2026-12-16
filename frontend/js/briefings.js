@@ -74,7 +74,7 @@ function pintarLista() {
         const info = ESTADOS_BRIEFING[estadoDe(b)];
         return `
         <tr>
-            <td>
+            <td class="celda-principal">
                 <div class="cliente-celda">
                     <span class="avatar avatar-soft">${escapar(iniciales(b.nombre_logo))}</span>
                     <div class="cliente-texto">
@@ -83,9 +83,9 @@ function pintarLista() {
                     </div>
                 </div>
             </td>
-            <td><span class="badge badge-${info.clase}">${escapar(info.texto)}</span></td>
-            <td>${escapar(fecha(b.fechaEnvio))}</td>
-            <td>${escapar(fecha(b.fechaRespuesta))}</td>
+            <td data-label="Estado"><span class="badge badge-${info.clase}">${escapar(info.texto)}</span></td>
+            <td data-label="Enviado">${escapar(fecha(b.fechaEnvio))}</td>
+            <td data-label="Respondido">${escapar(fecha(b.fechaRespuesta))}</td>
             <td class="celda-acciones">${acciones(b)}</td>
         </tr>`;
     }).join('');
@@ -152,4 +152,4 @@ async function iniciar() {
     repintar();
 }
 
-iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));
+iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));

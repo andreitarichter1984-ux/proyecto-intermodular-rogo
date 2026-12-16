@@ -4161,3 +4161,144 @@ h3 {
 .res-navegacion [hidden] {
     display: none;
 }
+
+/* ---------- Menú lateral compacto en móvil ---------- */
+@media (max-width: 760px) {
+    .dashboard-page {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .sidebar,
+    .dashboard-page .sidebar {
+        padding: var(--space-3) var(--space-4);
+        gap: var(--space-3);
+    }
+
+    .sidebar nav {
+        flex: none;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .sidebar .nav-link {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 4px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .sidebar .nav-link .icon {
+        display: none;
+    }
+
+    .plan-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .user-box {
+        padding-top: var(--space-3);
+    }
+
+    .topbar {
+        display: none;
+    }
+}
+
+/* ---------- Móvil: pasos del formulario y tablas en tarjetas ---------- */
+@media (max-width: 760px) {
+    .stepper {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .stepper ol {
+        gap: var(--space-2);
+        justify-content: space-between;
+    }
+
+    .stepper li {
+        gap: var(--space-1);
+    }
+
+    .stepper li+li::before {
+        width: 12px;
+        margin-right: 0;
+    }
+
+    .tabla-wrap {
+        background: none;
+        border: none;
+        overflow: visible;
+    }
+
+    .tabla-clientes,
+    .tabla-clientes tbody,
+    .tabla-clientes tr,
+    .tabla-clientes td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-clientes thead {
+        display: none;
+    }
+
+    .tabla-clientes tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-3) var(--space-4);
+        margin-bottom: var(--space-3);
+    }
+
+    .tabla-clientes td,
+    .tabla-clientes tbody tr:last-child td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-2) 0;
+        border-bottom: 1px solid var(--border);
+        white-space: normal;
+        text-align: right;
+    }
+
+    .tabla-clientes td::before {
+        content: attr(data-label);
+        flex: none;
+        color: var(--muted);
+        font-size: var(--fs-caption);
+        font-weight: var(--fw-semibold);
+        text-align: left;
+    }
+
+    .tabla-clientes td.celda-principal,
+    .tabla-clientes tbody tr:last-child td.celda-principal {
+        padding-top: 0;
+        text-align: left;
+    }
+
+    .tabla-clientes td.celda-principal::before {
+        content: none;
+    }
+
+    .tabla-clientes td.celda-acciones,
+    .tabla-clientes tbody tr:last-child td.celda-acciones {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: var(--space-3) var(--space-4);
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .tabla-clientes td.celda-acciones::before {
+        content: none;
+    }
+}
