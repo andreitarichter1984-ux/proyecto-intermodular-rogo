@@ -29,7 +29,7 @@ function pintarLista() {
 
     document.getElementById('lista-clientes').innerHTML = lista.map((c) => `
         <tr>
-            <td>
+            <td class="celda-principal">
                 <div class="cliente-celda">
                     <span class="avatar avatar-soft">${escapar(iniciales(c.nombre))}</span>
                     <div class="cliente-texto">
@@ -38,10 +38,10 @@ function pintarLista() {
                     </div>
                 </div>
             </td>
-            <td>${escapar(c.email || '—')}</td>
-            <td>${escapar(c.telefono || '—')}</td>
-            <td>${Number(c.num_proyectos)}</td>
-            <td>${escapar(formatearFecha(c.fecha_alta))}</td>
+            <td data-label="Email">${escapar(c.email || '—')}</td>
+            <td data-label="Teléfono">${escapar(c.telefono || '—')}</td>
+            <td data-label="Proyectos">${Number(c.num_proyectos)}</td>
+            <td data-label="Alta">${escapar(formatearFecha(c.fecha_alta))}</td>
             <td class="celda-acciones">
                 <button type="button" class="btn-editar" data-editar="${Number(c.id)}"><span class="icon" style="--icon:url('../img/icons/lapiz.svg')"></span>Editar datos</button>
                 <a class="link-btn" href="crear-proyecto.html">Crear proyecto →</a>
