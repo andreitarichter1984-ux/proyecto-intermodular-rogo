@@ -162,4 +162,4 @@ async function iniciar() {
     pintarLista();
 }
 
-iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));
+iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));

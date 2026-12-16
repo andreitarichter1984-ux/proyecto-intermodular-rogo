@@ -152,4 +152,4 @@ async function iniciar() {
     repintar();
 }
 
-iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));
+iniciar().catch(() => mostrarError('No se pudo conectar con el servidor.'));
