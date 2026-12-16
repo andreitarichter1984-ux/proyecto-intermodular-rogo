@@ -24,7 +24,22 @@ function textoBriefing(plan) {
     return `Briefing ${lista} (hasta ${plan.preguntas_disponibles} preguntas)`;
 }
 
-function pintarPlanes(planes, planUsuario) {
+// Días que le quedan a la prueba Premium (0 si no tiene prueba o ya ha terminado).
+function diasDePrueba(finPrueba) {
+    if (!finPrueba) return 0;
+    const fin = new Date(finPrueba.replace(' ', 'T'));
+    const dias = Math.ceil((fin - new Date()) / 86400000);
+    return dias > 0 ? dias : 0;
+}
+
+function textoPrueba(dias) {
+    if (!dias) return 'Incluye prueba gratuita';
+    if (dias === 1) return 'Prueba activa · queda 1 día';
+    return `Prueba activa · quedan ${dias} días`;
+}
+
+function pintarPlanes(planes, planUsuario, finPrueba) {
+    const prueba = textoPrueba(diasDePrueba(finPrueba));
     document.getElementById('planes').innerHTML = planes.map((plan) => {
         const esActual = plan.nombre === planUsuario;
         const esPremium = plan.nombre === 'Premium';
@@ -45,7 +60,7 @@ function pintarPlanes(planes, planUsuario) {
             <ul class="plan-lista">
                 ${lineas.map((l) => `<li><span class="icon" style="--icon:url('../img/icons/check.svg')"></span>${escapar(l)}</li>`).join('')}
             </ul>
-            ${esPremium ? '<p class="plan-prueba"><span class="icon" style="--icon:url(\'../img/icons/estrella.svg\')"></span>Incluye prueba gratuita</p>' : ''}
+            ${esPremium ? '<p class="plan-prueba"><span class="icon" style="--icon:url(\'../img/icons/estrella.svg\')"></span>' + prueba + '</p>' : ''}
             ${esActual
                 ? '<button type="button" class="btn-outline" disabled>Plan actual</button>'
                 : '<button type="button" class="btn-primary" disabled title="Próximamente">Elegir plan</button>'}
@@ -69,7 +84,7 @@ async function iniciar() {
         mostrarError(datos.error);
         return;
     }
-    pintarPlanes(datos.planes, usuario.plan);
+    pintarPlanes(datos.planes, usuario.plan, usuario.fin_prueba);
 }
 
 activarSalir();
