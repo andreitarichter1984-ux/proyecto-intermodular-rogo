@@ -14,6 +14,10 @@ La aplicación está publicada en un hosting gratuito (InfinityFree):
 El manual de usuario está publicado en GitBook:
 https://andrea-amador-dam.gitbook.io/rogo-manual-de-usuario
 
+## Vídeo de presentación
+
+[Ver el vídeo de presentación del proyecto](https://youtu.be/ORKB8Ru-63A)
+
 ### Usuarios de prueba
 
 | Usuario | Contraseña | Rol | Plan |
